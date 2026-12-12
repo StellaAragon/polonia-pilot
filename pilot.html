@@ -3593,9 +3593,9 @@ const qb=TR.q&&TR.q.length?'<div class="c"><b>Мой рассказ: фраза 
 return '<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик для рассказа. Пары хранятся только на этом устройстве, отдельно от прогресса.</div>'
 +'<div class="c"><div class="ccrow"><button class="'+(ru?'p':'')+'" onclick="trDir(\'ru\')">RU → PL</button><button class="'+(ru?'':'p')+'" onclick="trDir(\'pl\')">PL → RU</button></div>'
 +'<b>'+(ru?'Текст по-русски':'Tekst po polsku')+'</b><textarea id="trs" placeholder="'+(ru?'Например: Я живу в Москве.':'Np.: Mieszkam w Moskwie.')+'" oninput="TRx.src=this.value">'+E2(TR.src)+'</textarea>'
-+'<button onclick="trDict()">🎤 Диктовать</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
++'<div id="trm" role="status" class="mu">'+E2(TR.msg)+'</div><button id="dictBtn" onclick="trDict()">🎤 Диктовать</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
 +'<b>'+(ru?'Перевод по-польски':'Перевод по-русски')+'</b><textarea id="trd" oninput="TRx.dst=this.value">'+E2(TR.dst)+'</textarea>'
-+'<button class="p" onclick="trAdd()">Сохранить пару</button><button onclick="trPlay()">🔊 Прослушать польский</button><div id="trm" class="mu">'+E2(TR.msg)+'</div></div>'
++'<button class="p" onclick="trAdd()">Сохранить пару</button><button onclick="trPlay()">🔊 Прослушать польский</button></div>'
 +'<h2>Мои пары ('+a.length+')</h2>'+(a.length?a.map((x,i)=>'<div class="c"><div><b>'+E2(x.p)+'</b></div><div class="mu">'+E2(x.r)+'</div><button onclick="sp(TRx.get('+i+').p)">🔊</button><button onclick="trUp('+i+')">↑</button><button onclick="trDel('+i+')">Удалить</button></div>').join(''):'<div class="mu">Пока пусто.</div>')
 +(a.length?'<h2>Мой рассказ</h2><div class="c" style="line-height:1.7">'+a.map(x=>E2(x.p)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать рассказ</button>':'')
 +'<button onclick="go(\'say\')">Назад к Wymowa</button>'};
@@ -3645,13 +3645,43 @@ if(TR.src.trim()!==s||TR.dir!==dir||TR.dst!==old){trM('Текст изменён
 TR.dst=result;TR.msg='Проверьте машинный перевод.';R(1)}
 catch(e){trM(e instanceof TypeError?'Нет связи с переводчиком.':e.message)}
 finally{TR.busy=0}};
-window.trDict=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){trM('Диктовка в этом браузере недоступна. Можно диктовать клавиатурой телефона (значок микрофона на клавиатуре) прямо в поле.');return}
-if(TR.rec){try{TR.rec.stop()}catch(e){}return}
-try{const r=new SR();r.lang=TR.dir==='ru'?'ru-RU':'pl-PL';r.interimResults=false;TR.rec=r;
-r.onresult=ev=>{const t=Array.from(ev.results).map(x=>x[0].transcript).join(' ');TR.src=(TR.src?TR.src+' ':'')+t;const e=document.getElementById('trs');if(e)e.value=TR.src};
-r.onerror=ev=>{TR.rec=null;trM(ev.error==='not-allowed'||ev.error==='service-not-allowed'?'Нет доступа к микрофону'+(inFrame()?' (внутри встроенной страницы он закрыт; откройте приложение отдельно или диктуйте клавиатурой телефона).':': разрешите его в настройках сайта или диктуйте клавиатурой телефона.'):'Диктовка не удалась. Можно использовать микрофон клавиатуры телефона.')};
-r.onend=()=>{TR.rec=null;if(!TR.msg||TR.msg==='Слушаю…')trM('')};trM('Слушаю…');r.start()}catch(e){TR.rec=null;trM('Диктовка не запустилась. Используйте микрофон клавиатуры телефона.')}};
+window.trDict=()=>{
+ const field=document.getElementById('trs'),button=document.getElementById('dictBtn');
+ if(TR.rec){TR.rec.stopNow();return}
+ const hint='Коснитесь поля и нажмите микрофон на клавиатуре iPhone. Выберите '+(TR.dir==='ru'?'русскую':'польскую')+' раскладку.';
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){trM('Браузер не поддерживает диктовку. '+hint);field.focus();return}
+ let r,timer,heard=false,done=false,watch;
+ const initial=field.value.trimEnd(),label=button.textContent;
+ const controls=[...document.querySelectorAll('button[onclick="trOnline()"],button[onclick="trAdd()"]')];
+ const finish=msg=>{
+  if(done)return;done=true;clearTimeout(timer);watch?.disconnect();
+  window.removeEventListener('pagehide',leave);field.removeEventListener('input',edited);
+  TR.rec=null;button.textContent=label;controls.forEach(b=>b.disabled=false);
+  if(field.isConnected)trM(msg);
+  try{r.abort()}catch{}
+ };
+ const leave=()=>finish(''),edited=()=>finish('Можно продолжить ввод вручную.');
+ const end=()=>finish(heard?'Проверьте текст и нажмите «Перевести онлайн».':'Речь не распознана. '+hint);
+ try{
+  r=new SR();r.lang=TR.dir==='ru'?'ru-RU':'pl-PL';r.interimResults=true;r.continuous=false;
+  TR.rec={stopNow(){clearTimeout(timer);timer=setTimeout(end,2500);trM('Завершаю диктовку…');try{r.stop()}catch{end()}}};
+  watch=new MutationObserver(()=>{if(!field.isConnected)leave()});
+  watch.observe(document.body,{childList:true,subtree:true});
+  window.addEventListener('pagehide',leave);field.addEventListener('input',edited);
+  controls.forEach(b=>b.disabled=true);button.textContent='■ Стоп';
+  r.onstart=()=>{if(!done)trM(TR.dir==='ru'?'Слушаю. Говорите по-русски.':'Слушаю. Говорите по-польски.')};
+  r.onresult=e=>{
+   if(done||!field.isConnected)return;
+   const t=Array.from(e.results,x=>x[0].transcript.trim()).filter(Boolean).join(' ');
+   if(!t)return;
+   heard=true;TR.src=field.value=[initial,t].filter(Boolean).join(' ');field.scrollTop=field.scrollHeight;
+   if(Array.from(e.results).every(x=>x.isFinal))end();
+  };
+  r.onend=end;r.onerror=e=>finish(({'not-allowed':'Нет разрешения на диктовку.','network':'Нет связи с сервисом распознавания.','no-speech':'Не слышно речи.','audio-capture':'Микрофон недоступен.'}[e.error]||'Не удалось распознать речь.')+' '+hint);
+  timer=setTimeout(end,45000);trM('Подключаю микрофон…');r.start();
+ }catch{finish('Диктовка не запустилась. '+hint)}
+};
 
 /* ---- Рассказ о себе и семье: вопросы приложения -> переводчик ---- */
 const SK='polonia_story';
