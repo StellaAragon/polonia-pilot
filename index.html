@@ -3592,8 +3592,8 @@ W.tr=function(){const ru=TR.dir==='ru',a=trLoad();
 const qb=TR.q&&TR.q.length?'<div class="c"><b>Мой рассказ: фраза '+((TR.qi||0)+1)+' из '+TR.q.length+'</b><div class="mu">Переведите фразу и сохраните пару — появится следующая.</div><button onclick="trSkip()">Пропустить фразу</button></div>':'';
 return '<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик для рассказа. Пары хранятся только на этом устройстве, отдельно от прогресса.</div>'
 +'<div class="c"><div class="ccrow"><button class="'+(ru?'p':'')+'" onclick="trDir(\'ru\')">RU → PL</button><button class="'+(ru?'':'p')+'" onclick="trDir(\'pl\')">PL → RU</button></div>'
-+'<b>'+(ru?'Текст по-русски':'Tekst po polsku')+'</b><textarea id="trs" placeholder="'+(ru?'Например: Я живу в Москве.':'Np.: Mieszkam w Moskwie.')+'" oninput="TRx.src=this.value">'+E2(TR.src)+'</textarea>'
-+'<div id="trm" role="status" class="mu">'+E2(TR.msg)+'</div><button id="dictBtn" onclick="trDict()">🎤 Диктовать</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
++'<b>'+(ru?'Текст по-русски':'Tekst po polsku')+'</b><textarea id="trs" lang="'+(ru?'ru':'pl')+'" placeholder="'+(ru?'Например: Я живу в Москве.':'Np.: Mieszkam w Moskwie.')+'" oninput="trTyped(this.value)">'+E2(TR.src)+'</textarea>'
++'<div id="trm" role="status" class="mu">'+E2(TR.msg)+'</div>'+(trApple?'<button id="keyboardDict" onclick="trKeyboard()">🎤 Диктовка с клавиатуры</button>':'')+'<button id="dictBtn" onclick="trDict()">'+(trApple?'Через браузер':'🎤 Диктовать')+'</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
 +'<b>'+(ru?'Перевод по-польски':'Перевод по-русски')+'</b><textarea id="trd" oninput="TRx.dst=this.value">'+E2(TR.dst)+'</textarea>'
 +'<button class="p" onclick="trAdd()">Сохранить пару</button><button onclick="trPlay()">🔊 Прослушать польский</button></div>'
 +'<h2>Мои пары ('+a.length+')</h2>'+(a.length?a.map((x,i)=>'<div class="c"><div><b>'+E2(x.p)+'</b></div><div class="mu">'+E2(x.r)+'</div><button onclick="sp(TRx.get('+i+').p)">🔊</button><button onclick="trUp('+i+')">↑</button><button onclick="trDel('+i+')">Удалить</button></div>').join(''):'<div class="mu">Пока пусто.</div>')
@@ -3645,6 +3645,15 @@ if(TR.src.trim()!==s||TR.dir!==dir||TR.dst!==old){trM('Текст изменён
 TR.dst=result;TR.msg='Проверьте машинный перевод.';R(1)}
 catch(e){trM(e instanceof TypeError?'Нет связи с переводчиком.':e.message)}
 finally{TR.busy=0}};
+const trApple=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.trKeyboard=()=>{
+ const field=document.getElementById('trs');
+ if(!field||TR.rec)return;
+ field.focus();
+ field.setSelectionRange(field.value.length,field.value.length);
+ trM('Выберите '+(TR.dir==='ru'?'русскую':'польскую')+' клавиатуру и нажмите на ней значок микрофона. Затем нажмите «Перевести онлайн».');
+};
+window.trTyped=value=>{TR.src=value;if(!TR.rec)trM('')};
 window.trDict=()=>{
  const field=document.getElementById('trs'),button=document.getElementById('dictBtn');
  if(TR.rec){TR.rec.stopNow();return}
@@ -3653,7 +3662,7 @@ window.trDict=()=>{
  if(!SR){trM('Браузер не поддерживает диктовку. '+hint);field.focus();return}
  let r,timer,heard=false,done=false,watch;
  const initial=field.value.trimEnd(),label=button.textContent;
- const controls=[...document.querySelectorAll('button[onclick="trOnline()"],button[onclick="trAdd()"]')];
+ const controls=[...document.querySelectorAll('#keyboardDict,button[onclick="trOnline()"],button[onclick="trAdd()"]')];
  const finish=msg=>{
   if(done)return;done=true;clearTimeout(timer);watch?.disconnect();
   window.removeEventListener('pagehide',leave);field.removeEventListener('input',edited);
@@ -3678,7 +3687,7 @@ window.trDict=()=>{
    heard=true;TR.src=field.value=[initial,t].filter(Boolean).join(' ');field.scrollTop=field.scrollHeight;
    if(Array.from(e.results).every(x=>x.isFinal))end();
   };
-  r.onend=end;r.onerror=e=>finish(({'not-allowed':'Нет разрешения на диктовку.','network':'Нет связи с сервисом распознавания.','no-speech':'Не слышно речи.','audio-capture':'Микрофон недоступен.'}[e.error]||'Не удалось распознать речь.')+' '+hint);
+  r.onend=end;r.onerror=e=>finish(({'not-allowed':'Нет разрешения на диктовку.','network':'Нет связи с сервисом распознавания.','no-speech':'Не слышно речи.','audio-capture':'Микрофон недоступен.','service-not-allowed':'Браузер запретил сервис распознавания.','aborted':'Диктовка прервалась.','language-not-supported':'Выбранный язык недоступен.'}[e.error]||'Не удалось распознать речь.')+' ('+(e.error||'unknown')+'). '+hint);
   timer=setTimeout(end,45000);trM('Подключаю микрофон…');r.start();
  }catch{finish('Диктовка не запустилась. '+hint)}
 };
