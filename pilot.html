@@ -155,7 +155,7 @@ function chk(){const v=$('#wr').value.trim();ui.wr=v;if(v.split(/\s+/).filter(Bo
 function iv(m){ui.iv={m,q:IQ.map(x=>[x[0],x[1],0]),i:0,A:[]};R()}
 const ev=(it,a)=>({f:CK(a),fact:it[1]?(it[1].test(a)?1:-1):0});
 const evH=e=>`<div class="c"><b>Язык:</b> ${e.f.length?e.f.map(fH).join(''):`<span class="mu">${NF}</span>`}</div>`+(e.fact?`<div class="c"><b>Факт:</b> ${e.fact>0?'совпадает с ожидаемым ответом':'ожидалось упоминание Narodowe Święto Niepodległości'}</div>`:'')+'<div class="mu">Сведения о вашей семье и происхождении не проверяются.</div>';
-function iAns(){const v=ui.iv,a=$('#ia').value.trim();if(!a)return;const it=v.q[v.i];v.A.push([it,a]);{const e=ev(it,a);S.iv.a++;S.iv.e+=e.f.length;if(e.fact){S.iv.ft++;if(e.fact>0)S.iv.fc++}sv()}if(!it[2]){const f=FU.find(x=>x[0].test(a));if(f)v.q.splice(v.i+1,0,[f[1],0,1])}if(v.m=='train'){const e=ev(it,a);recF(e.f,a);v.fb=evH(e)}else v.i++;R()}
+function iAns(){const v=ui.iv,a=$('#ia').value.trim();if(!a)return;const it=v.q[v.i];v.A.push([it,a]);{const e=ev(it,a);S.iv.a++;S.iv.e+=e.f.length;if(e.fact){S.iv.ft++;if(e.fact>0)S.iv.fc++}sv()}if(!it[2]){const f=FU.find(x=>x[0].test(a));if(f)v.q.splice(v.i+1,0,[bioForm(f[1]),0,1])}if(v.m=='train'){const e=ev(it,a);recF(e.f,a);v.fb=evH(e)}else v.i++;R()}
 function iNext(){ui.iv.fb=null;ui.iv.i++;R()}
 const W={
 home(){const d=S.diag.at(-1),[c,t]=agg(Object.keys(CN)),du=dueW().length,e=S.errs.at(-1),r=!d?['Пройти демонстрационную диагностику','diag()']:du?['Повторить слова: '+du,'rv()']:dqn()?['Повторить правила: '+dqn(),'adapt()']:e?['Закрепить: '+e.tag,`drill('${e.tag}')`]:['Прочитать текст о Wigilii',"go('read')"];
@@ -1031,12 +1031,12 @@ const EQ=[
 {id:'E5',pl:'Jak obchodzi Pan/Pani Boże Narodzenie?',ru:'Как вы отмечаете Рождество?',ex:/obchodz|boże\s+narodzenie|wigili|święta/iu,model:['W naszej rodzinie obchodzimy Boże Narodzenie [jak].'],gram:['«Obchodzić» + винительный: obchodzimy Boże Narodzenie.']},
 {id:'E6',pl:'Które polskie święto jest dla Pana/Pani najważniejsze i dlaczego?',ru:'Какой польский праздник для вас самый важный и почему?',ex:/najważn|ponieważ|(?:^|\s)bo(?:\s|,)|dlatego/iu,model:['Dla mnie najważniejsze jest [święto], ponieważ [powód].'],gram:['«Najważniejsze» — превосходная степень: самый важный.','«Ponieważ» — потому что.']},
 {id:'E7',pl:'Co Pan/Pani wie o historii Polski?',ru:'Что вы знаете об истории Польши?',ex:/wiem|historia|polsk/iu,model:['Wiem, że [fakt]. Na przykład [wydarzenie] miało miejsce w [rok].'],gram:['«Wiem, że…» — придаточное; «miało miejsce» — «имело место».']}];
-const MQX=id=>MQ.concat(EQ).find(x=>x.id==id);
+const MQX=id=>bioModel(MQ.concat(EQ).find(x=>x.id==id));
 const myA=id=>S.my.a[id]||{at:[]},myIn=a=>a.at.filter(x=>!x.hint),myLast=a=>a.at.length?a.at[a.at.length-1].t:0;
 const dAgo=t=>Math.floor((Date.now()-t)/864e5);
 const HL={sample:'после просмотра образца (подсказка)',tr:'после просмотра перевода (подсказка)',text:'на слух, затем показан текст вопроса',again:'на слух, после повторного прослушивания',first:'на слух, после первого прослушивания',read:'без подсказки (вопрос виден)'};
 const hintTxt=x=>HL[x.lv]||'без подсказки';
-function myList(){const T=MQ.map(q=>{const a=myA(q.id),i=myIn(a);return `<div class="c"><b>${q.pl}</b> <button onclick="sp('${q.pl}')" aria-label="Слушать">🔊</button><div class="mu">${q.nm} · попыток: ${a.at.length} (без подсказки: ${i.length})${a.at.length?' · последняя: '+ld(myLast(a))+' ('+dAgo(myLast(a))+' дн. назад)':' · нет данных'}${a.fin?' · есть ваша редакция':''}${a.rv?' · <span class="bad">нужна проверка преподавателем</span>':''}${a.due&&a.at.length?' · повторить: '+(a.due<=Date.now()?'пора':ld(a.due)):''}</div><button class="p" onclick="myOpen('${q.id}')">${a.at.length?'Тренироваться ещё':'Ответить'}</button></div>`}).join('');
+function myList(){const T=MQ.map(bioModel).map(q=>{const a=myA(q.id),i=myIn(a);return `<div class="c"><b>${q.pl}</b> <button onclick="sp('${q.pl}')" aria-label="Слушать">🔊</button><div class="mu">${q.nm} · попыток: ${a.at.length} (без подсказки: ${i.length})${a.at.length?' · последняя: '+ld(myLast(a))+' ('+dAgo(myLast(a))+' дн. назад)':' · нет данных'}${a.fin?' · есть ваша редакция':''}${a.rv?' · <span class="bad">нужна проверка преподавателем</span>':''}${a.due&&a.at.length?' · повторить: '+(a.due<=Date.now()?'пора':ld(a.due)):''}</div><button class="p" onclick="myOpen('${q.id}')">${a.at.length?'Тренироваться ещё':'Ответить'}</button></div>`}).join('');
 return `<h1>Moje odpowiedzi</h1><div class="c"><span class="bd">Тренировка</span> Учимся отвечать на реальные вопросы. Вы вводите сведения о себе сами: приложение не подставляет вымышленных фактов, образцы содержат только шаблоны в скобках.<div class="mu">Ответы хранятся только в этом браузере. Они попадают в экспорт, только если вы нажмёте «Показать» в разделе «Postęp». Никуда не отправляются.</div></div>`+T+`<button onclick="go('learn')">Назад</button>`}
 function myOpen(id){ui.my={id,s:0,t:0,rp:0,pl:0,fb:null,hide:0};tab='my';R()}
 function myBack(){ui.my=null;R()}
@@ -1083,7 +1083,7 @@ cand.forEach(q=>{if(st.filter(x=>x.sec==5).length>=n[5])return;const g=q[7].vari
 return{steps:st,fu:n[6]||0}}
 function exStart(mode,sc){if(S.ex.cur&&!ui.exc){ui.exc=1;toast('Есть незаконченное собеседование. Нажмите ещё раз, чтобы начать новое (старое будет отменено).');return}ui.exc=0;const t=Date.now(),seed=hs(t+mode+sc),sc2=sc=='R'?['A','B','C'][seed%3]:sc,b=exBuild(seed,mode,sc2);S.ex.cur={u:t+':'+mode,t0:t,mode,sc:sc2,seed,steps:b.steps,fu:b.fu,fud:0,i:0,ans:[]};delete ui.exr;sv();R()}
 function exStep(c,i){return c.steps[i]}
-function exQ(s){if(s.t=='fact')return QBY(s.bid);const m=s.qid?MQX(s.qid):null;return m||{pl:s.pl,ru:s.ru||'(уточняющий вопрос)',model:s.model||[],gram:[],ex:null}}
+function exQ(s){if(s.t=='fact')return QBY(s.bid);const m=s.qid?MQX(s.qid):null;return m||{pl:window.bioReady?bioForm(s.pl):s.pl,ru:s.ru||'(уточняющий вопрос)',model:s.model||[],gram:[],ex:null}}
 function exFU(c){if(c.fud)return;c.fud=1;const fr=c.steps.map((s,i)=>({s,i})).filter(x=>x.s.t=='free'&&!x.s.fu&&c.ans[x.i]&&!c.ans[x.i].skip),used=new Set(),out=[];
 for(const rule of FUR){if(out.length>=c.fu)break;const hit=fr.find(x=>rule[0].test(c.ans[x.i].txt));if(hit&&!used.has(rule[1])){used.add(rule[1]);out.push({sec:6,t:'free',fu:1,from:hit.i,pl:rule[1]})}}
 FUD[c.sc].forEach(p=>{if(out.length<c.fu)out.push({sec:6,t:'free',fu:1,from:-1,pl:p})});c.steps.push(...out.slice(0,c.fu))}
@@ -3315,7 +3315,7 @@ const workedOnTopics=LS.progAll().done>0||Object.values(S.ah||{}).some(attempts=
 const stages=[
   ['Диагностика',S.diag.length>0,'dgStart()'],
   ['Работа по темам',workedOnTopics,"go('learn')"],
-  ['Составлен рассказ о себе и семье',!!window.hasSavedStory?.(),"ui.rm='mine';go('read')"],
+  ['Составлен рассказ о себе и семье',!!window.hasSavedStory?.()||!!window.hasBio?.(),"stBegin()"],
   ['Проверка',!!P().interviewCheck,"diag('control')"],
   ['Собеседование',(S.ex?.sess||[]).some(x=>x.done),"go('ex')"]
 ];
@@ -3621,8 +3621,8 @@ return '<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик д�
 +'<div id="trm" role="status" class="mu">'+E2(TR.msg)+'</div>'+(trApple?'<button id="keyboardDict" onclick="trKeyboard()">🎤 Диктовка с клавиатуры</button>':'')+'<button id="dictBtn" onclick="trDict()">'+(trApple?'Через браузер':'🎤 Диктовать')+'</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
 +'<b>'+(ru?'Перевод по-польски':'Перевод по-русски')+'</b><textarea id="trd" oninput="TRx.dst=this.value">'+E2(TR.dst)+'</textarea>'
 +'<button class="p" onclick="trAdd()">Сохранить пару</button><button onclick="trPlay()">🔊 Прослушать польский</button></div>'
-+'<h2>Мои пары ('+a.length+')</h2>'+(a.length?a.map((x,i)=>'<div class="c"><div><b>'+E2(x.p)+'</b></div><div class="mu">'+E2(x.r)+'</div><button onclick="sp(TRx.get('+i+').p)">🔊</button><button onclick="trUp('+i+')">↑</button><button onclick="trDel('+i+')">Удалить</button></div>').join(''):'<div class="mu">Пока пусто.</div>')
-+(a.length?'<h2>Мой рассказ</h2><div class="c" style="line-height:1.7">'+a.map(x=>E2(x.p)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать рассказ</button>':'')
++'<h2>Мои пары ('+a.length+')</h2>'+(a.length?a.map((x,i)=>'<div class="c"><div><b>'+E2(x.p)+'</b></div><div class="mu">'+E2(x.r)+'</div><button onclick="sp(TRx.get('+i+').p)">🔊</button><button onclick="trUp('+i+')">↑</button>'+(x.fullStory?'<button onclick="bioEdit()">Редактировать</button>':'<button onclick="trDel('+i+')">Удалить</button>')+'</div>').join(''):'<div class="mu">Пока пусто.</div>')
++(a.length?'<h2>Мой рассказ</h2><div class="c" style="line-height:1.7">'+a.map(x=>E2(x.p)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать рассказ</button><button onclick="bioEdit()">Редактировать</button>':'')
 +'<button onclick="go(\'say\')">Назад к Wymowa</button>'};
 window.TRx={get:i=>trLoad()[i],get src(){return TR.src},set src(v){TR.src=v},get dst(){return TR.dst},set dst(v){TR.dst=v}};
 const trM=t=>{TR.msg=t;const e=document.getElementById('trm');if(e)e.textContent=t};
@@ -3636,10 +3636,10 @@ window.trPlay=()=>{const t=trPl().trim();if(!t){trM('Нет польского �
 const activeStoryText=()=>{const a=trLoad();return a.find(x=>x.fullStory)?.p||a.map(x=>x.p).join(' ')};
 window.trStory=()=>{const t=activeStoryText();if(t)sp(t)};
 window.trCopy=()=>{const t=activeStoryText();try{navigator.clipboard.writeText(t).then(()=>trM('Рассказ скопирован.'),()=>trM('Не удалось скопировать: выделите текст вручную.'))}catch(e){trM('Не удалось скопировать: выделите текст вручную.')}};
-const translateStory=async (text,from='ru')=>{
+const translateStory=async (text,from='ru',confirmed=false)=>{
 if(text.length>10000)throw Error('Разделите текст на части до 10 000 знаков.');
 if(azureHost)return (await (await azureCall({mode:'translate',from,text})).json()).text;
-if(!confirm('Отправить текст для перевода в MyMemory? Удалите имена, адреса и другие личные сведения.'))throw Error('Отправка отменена.');
+if(!confirmed&&!confirm('Отправить текст для перевода в MyMemory? Удалите имена, адреса и другие личные сведения.'))throw Error('Отправка отменена.');
 
 const length=value=>new TextEncoder().encode(value).length;
 const chunks=[];
@@ -3732,90 +3732,253 @@ const QS=[
 ['Какие у вас планы, связанные с Польшей?','Jakie ma Pan/Pani plany związane z Polską?','W przyszłości chcę …']];
 const stLoad=()=>{try{const o=JSON.parse((window.poloniaPilot?pilot.stories[SK]:localStorage.getItem(SK))||'null');if(o&&Array.isArray(o.a))return o}catch(e){}return{m:null,a:[],i:0}};
 const stSave=o=>{try{if(window.poloniaPilot){pilot.stories[SK]=JSON.stringify(o);pilotSave()}else localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
-const STORY={ru:'',pl:'',busy:false,message:''};
-const storyMessage=text=>{
-STORY.message=text;
-const output=document.getElementById('story-message');
-if(output)output.textContent=text;
-};
-window.stBegin=()=>{ui.storyQuestions=false;ui.rm='mine';tab='st';R()};
-window.storyQuestions=()=>{ui.storyQuestions=true;R()};
-window.storyInput=(lang,value)=>{
-STORY[lang]=value;
-};
-window.storyFile=async input=>{
-const file=input.files?.[0];
-if(!file)return;
-if(file.size>100000||!file.name.toLowerCase().endsWith('.txt')){
-  storyMessage('Выберите текстовый файл .txt размером до 100 КБ.');return;
+const BIOKEY='polonia_bio_v1';
+const baseStory=trLoad().find(x=>x.fullStory)||{};
+let draft={};
+try{draft=JSON.parse(localStorage.getItem(BIOKEY)||'{}')||{}}catch{}
+const STORY={ru:baseStory.r||'',pl:baseStory.p||'',extra:'',name:'',age:'',gender:'',city:'',origin:'',family:'',roots:'',job:'',synced:baseStory.r||'',...draft,busy:false,message:''};
+let bioOpen=false;
+const storyMessage=t=>{STORY.message=t;const el=$('#story-message');if(el)el.textContent=t};
+function bioPersist(msg='Сохранено в этом браузере.'){
+ try{
+ const {busy,message,...data}=STORY;
+ localStorage.setItem(BIOKEY,JSON.stringify(data));
+ storyMessage(msg);return true
+ }catch{storyMessage('Сохранить не удалось. Скопируйте текст в заметки и проверьте свободное место.');return false}
 }
-const previous=STORY.ru;
-try{
-  const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()).trim();
-  if(!text){storyMessage('Файл пуст.');return}
-  if(STORY.ru!==previous)return;
-  STORY.ru=text;STORY.pl='';STORY.message='Текст загружен.';
-  if(tab==='st'&&!ui.storyQuestions)R(1);
-}catch(e){storyMessage('Не удалось прочитать файл. Сохраните его как .txt в кодировке UTF-8.')}
+function bioSync(msg){
+ for(const k of ['ru','pl','extra']){const f=$('#story-'+k);if(f&&f.value!==STORY[k])f.value=STORY[k]}
+ const ok=bioPersist(msg);
+ const button=$('#bioTranslate');if(button)button.disabled=STORY.busy;
+ return ok
+}
+window.storyInput=(k,v)=>{
+ STORY[k]=v;
+ if(k==='pl')STORY.synced=STORY.ru.trim();
+ bioPersist(k==='ru'&&STORY.pl?'Сохранено. Проверьте, нужно ли обновить перевод.':undefined)
 };
-window.storyTranslate=async()=>{
-const source=STORY.ru.trim(),previous=STORY.pl;
-if(!source){storyMessage('Вставьте русский текст или загрузите файл.');return}
-if(STORY.busy)return;
-STORY.busy=true;
-storyMessage('Перевожу рассказ…');
-try{
-  const result=await translateStory(source);
-  if(STORY.ru.trim()!==source||STORY.pl!==previous){
-    storyMessage('Текст изменился во время перевода. При необходимости запустите перевод снова.');return
-  }
-  STORY.pl=result;
-  const field=document.getElementById('story-pl');
-  if(field)field.value=result;
-  storyMessage('Перевод готов. Проверьте его перед сохранением.');
-}catch(e){storyMessage(e instanceof TypeError||e.name==='TimeoutError'?'Сервис перевода недоступен. Попробуйте позже или вставьте перевод.':e.message)}
-finally{STORY.busy=false}
+window.stBegin=()=>{bioOpen=true;go('home');$('#bioPanel')?.scrollIntoView({block:'start'})};
+window.bioToggle=el=>{if(el.isConnected)bioOpen=el.open};
+const joinBio=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join('\n\n');
+function fixFields(){
+ if(!STORY.ru.trim()&&/[а-яё]/i.test(STORY.pl)&&!/[a-ząćęłńóśźż]/i.test(STORY.pl)){
+ STORY.ru=STORY.pl;STORY.pl='';STORY.synced='';bioSync('Русский текст перенесён в верхнее поле.');
+ }
+}
+window.bioAppend=()=>{
+ fixFields();
+ if(!STORY.extra.trim()){storyMessage('Введите дополнение.');return}
+ STORY.ru=joinBio(STORY.ru,STORY.extra);STORY.extra='';
+ bioSync('Абзац добавлен. Можно добавить ещё или перевести дополнение.')
 };
-window.storySave=()=>{
-const r=STORY.ru.trim(),p=STORY.pl.trim();
-if(!r||!p){storyMessage('Для сохранения нужны русский рассказ и польский перевод.');return}
-const pairs=trLoad().filter(x=>!x.fullStory);
-pairs.push({r,p,fullStory:true,t:Date.now()});
-if(!trSave(pairs)){storyMessage(TR.msg);return}
-STORY.message='';ui.rm='mine';go('read');
+window.bioSwap=()=>{[STORY.ru,STORY.pl]=[STORY.pl,STORY.ru];STORY.synced='';bioSync('Тексты поменялись местами.')};
+window.storyFile=async el=>{
+ const f=el.files?.[0];if(!f)return;
+ try{if(!/\.txt$/i.test(f.name))throw Error();
+ const t=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+ STORY.ru=joinBio(STORY.ru,t);bioSync('Текст файла добавлен.')}catch{storyMessage('Выберите файл .txt в кодировке UTF-8.')}finally{el.value=''}
 };
-const storyPage=()=>{
-const saved=trLoad().find(x=>x.fullStory);
-if(saved&&!STORY.ru&&!STORY.pl){STORY.ru=saved.r;STORY.pl=saved.p}
-return `<h1>Рассказ о себе и семье</h1><div class="c">
-<label for="story-ru"><b>Рассказ на русском</b></label>
-<textarea id="story-ru" oninput="storyInput('ru',this.value)" placeholder="Вставьте готовый текст или напишите его здесь">${E2(STORY.ru)}</textarea>
-<label for="story-file">Загрузить текстовый файл (.txt)</label>
-<input id="story-file" type="file" accept=".txt,text/plain" onchange="storyFile(this)" style="display:block;max-width:100%;margin:6px 0">
-<details style="margin:10px 0"><summary>О чём рассказать?</summary><ul>${QS.map(([question])=>'<li>'+E2(question)+'</li>').join('')}</ul><button onclick="storyQuestions()">Ответить по одному вопросу</button></details>
-<button onclick="storyTranslate()">Перевести на польский</button>
-<div class="mu">Кнопка отправляет русский текст в сервис ${azureHost?'Azure Translator':'MyMemory'}. Можно вписать готовый перевод вручную.</div>
-<label for="story-pl"><b>Польский перевод</b></label>
-<textarea id="story-pl" oninput="storyInput('pl',this.value)">${E2(STORY.pl)}</textarea>
-<div id="story-message" role="status" class="mu">${E2(STORY.message)}</div>
-<button class="p" onclick="storySave()">Сохранить рассказ</button></div>`;
+const bioFields=[['name','Как вас зовут?'],['age','Сколько вам лет?'],['origin','Где вы родились?'],['city','Где вы живёте сейчас?'],['job','Чем вы занимаетесь?'],['family','Расскажите о своей семье'],['roots','Кто из ваших предков был поляком? Что вы о них знаете?']];
+function years(n,pl=false){const few=n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14);return pl?(n===1?'rok':few?'lata':'lat'):(n%10===1&&n%100!==11?'год':few?'года':'лет')}
+function bioAge(){const n=Number(STORY.age);return Number.isInteger(n)&&n>0&&n<=120?n:0}
+window.bioCompose=()=>{
+ const b=STORY,n=bioAge();
+ if(b.age&&!n)return storyMessage('Проверьте возраст. Укажите число полных лет.');
+ const parts=[b.name&&'Меня зовут '+b.name,n&&'Мне '+n+' '+years(n),b.origin&&'Место моего рождения — '+b.origin,b.city&&'Мой город сейчас — '+b.city,b.job&&'Моё занятие — '+b.job,b.family,b.roots];
+ const t=parts.filter(Boolean).map(s=>s.trim().replace(/([^.!?])$/,'$1.')).filter(s=>!b.ru.includes(s)).join(' ');
+ if(!t)return storyMessage('Заполните анкету или добавьте новые сведения.');
+ b.ru=joinBio(b.ru,t);bioSync('Ответы добавлены. Перед переводом проверьте текст.');
 };
+window.storySave=(auto=false)=>{
+ fixFields();if(!auto&&STORY.extra.trim())bioAppend();
+ const r=STORY.ru.trim(),p=STORY.pl.trim();
+ if(!bioPersist())return;
+ if(p&&/[а-яё]/i.test(p)&&!/[a-ząćęłńóśźż]/i.test(p))return storyMessage('Черновик сохранён. В польском поле русский текст. Поменяйте поля местами или обновите перевод.');
+ if(!r&&!p)return storyMessage('Анкета сохранена. Добавьте рассказ на любом языке.');
+ const a=trLoad().filter(x=>!x.fullStory);
+ if(!p&&trLoad().some(x=>x.fullStory)&&!confirm('Убрать прежний польский текст из тренировок и оставить русский рассказ?'))return;
+ if(p)a.push({r,p,fullStory:true,t:Date.now()});
+ if(!trSave(a))return storyMessage('Черновик сохранён, но обновить упражнения не удалось.');
+ MT.mode=null;
+ bioSync(p?'Рассказ сохранён. Можно дополнить его или начать тренировку.':'Рассказ сохранён на русском. Перевод можно добавить позже.');
+};
+const bioCache=new Map();
+window.storyTranslate=async (all=false)=>{
+ if(STORY.busy)return;
+ fixFields();if(STORY.extra.trim())bioAppend();
+ const src=STORY.ru.trim(),prev=STORY.pl,old=STORY.synced||'';
+ if(!src)return storyMessage('Добавьте русский текст или поменяйте поля местами.');
+ const append=!all&&prev.trim()&&old&&src.startsWith(old)&&/^\s/.test(src.slice(old.length));
+ if(!all&&prev.trim()&&src===old&&!/[а-яё]/i.test(prev))return storyMessage('Перевод уже есть. Для замены выберите «Перевести заново».');
+ const source=append?src.slice(old.length).trim():src;
+ if(!confirm('Отправить '+(append?'новые абзацы':'русский текст')+' в '+(azureHost?'Azure Translator':'MyMemory')+'? Удалите персональные данные. '+(!append&&prev.trim()?'При успехе польский текст будет заменён.':'')))return;
+ STORY.busy=true;bioSync('Перевожу…');
+ try{
+ const out=[],chunks=[];
+ for(const para of source.split(/\n+/).filter(p=>p.trim())){
+ let t='';
+ for(const w of para.trim().split(/\s+/)){
+ if(new TextEncoder().encode(w).length>450)throw Error('Слишком длинное слово или ссылка. Разделите его.');
+ if(new TextEncoder().encode(t+' '+w).length>450){chunks.push([t,false]);t=''}
+ t+=(t?' ':'')+w;
+ }
+ chunks.push([t,true]);
+ }
+ for(const [i,[part,last]] of chunks.entries()){
+ if(STORY.ru.trim()!==src||STORY.pl!==prev)throw Error('Текст изменён. Повторите перевод.');
+ storyMessage('Перевожу фрагмент '+(i+1)+' из '+chunks.length+'…');
+ let result=all?null:bioCache.get(part);
+ if(!result){
+ result=await translateStory(part,'ru',true);
+ if(!result.trim()||(/[а-яё]/i.test(part)&&(!/[a-ząćęłńóśźż]/i.test(result)||result.trim()===part)))throw Error('Сервис не вернул польский перевод. Попробуйте позже.');
+ bioCache.set(part,result);
+ }
+ out.push(result+(last?'\n\n':' '));
+ }
+ if(STORY.ru.trim()!==src||STORY.pl!==prev)throw Error('Ответ не заменён, поскольку текст изменился.');
+ STORY.pl=joinBio(append?prev:'',out.join(''));STORY.synced=src;bioSync();storySave(true);
+ }catch(e){storyMessage((e.name==='TimeoutError'||e instanceof TypeError?'Нет связи с переводчиком. Повторите позже.':e.message)+' Исходный текст оставлен без изменений.')}
+ finally{STORY.busy=false;const b=$('#bioTranslate');if(b)b.disabled=false}
+};
+
+window.bioEdit=()=>{
+ if(!STORY.pl&&!STORY.ru){const pairs=trLoad();STORY.pl=pairs.map(x=>x.p).filter(Boolean).join(' ');STORY.ru=pairs.map(x=>x.r).filter(Boolean).join(' ')}
+ stBegin();
+ const f=$('#story-'+(STORY.pl?'pl':'ru'));if(f){f.focus();f.scrollIntoView({block:'center'})}
+};
+window.bioRead=()=>{ui.rm='mine';go('read')};
+window.bioQuestions=()=>{ui.storyQuestions=true;go('st')};
+function storyPage(){
+ const field=(key,title,rows=1)=>{
+ const attrs=' id="story-'+key+'" lang="'+(key==='pl'?'pl':'ru')+'" oninput="storyInput(this.id.slice(6),this.value)" style="box-sizing:border-box;width:100%;font-size:17px;padding:10px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--tx);margin:4px 0 12px"';
+ return '<label for="story-'+key+'"><b>'+title+'</b></label>'+(rows===1?'<input'+attrs+(key==='age'?' inputmode="numeric"':'')+' value="'+E2(STORY[key])+'">':'<textarea'+attrs+' rows="'+rows+'">'+E2(STORY[key])+'</textarea>')
+ };
+ return '<details class="c" style="scroll-margin-top:10px" id="bioPanel" ontoggle="bioToggle(this)" '+(bioOpen?'open':'')+'><summary style="font-weight:700;font-size:19px;line-height:1.3;cursor:pointer">Составьте рассказ о себе и своих польских предках</summary>'+
+ '<p class="mu">Анкета и черновик сохраняются в этом браузере. Все поля необязательны. Можно использовать вымышленные данные.</p>'+
+ '<details style="margin:12px 0"><summary><b>Анкета ученика</b> · для вопросов и собеседования</summary><p>Как к вам обращаться?</p>'+
+ '<select aria-label="Пол и обращение" id="story-gender" onchange="storyInput(this.id.slice(6),this.value)" style="width:100%;font-size:17px;padding:10px;margin-bottom:10px">'+[['','Не указывать'],['f','Женский · Pani'],['m','Мужской · Pan']].map(([k,v])=>'<option value="'+k+'" '+(STORY.gender===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
+ bioFields.map(([k,v])=>field(k,v,['family','roots'].includes(k)?3:1)).join('')+'<button onclick="bioCompose()">Добавить ответы в рассказ</button></details>'+
+ '<button onclick="bioQuestions()">Ответить по одному вопросу</button>'+field('ru','Рассказ на русском',6)+
+ '<label>Добавить файл .txt<input type="file" accept=".txt,text/plain" style="display:block;max-width:100%" onchange="storyFile(this)"></label><br>'+
+ field('extra','Новый абзац на русском',3)+'<button onclick="bioAppend()">Добавить абзац</button><button onclick="bioSwap()">Поменять языковые поля местами</button>'+
+ '<p class="mu">При переводе текст отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные данные. Если вы только дописали рассказ, переведутся новые абзацы.</p>'+
+ '<button id="bioTranslate" onclick="storyTranslate()" '+(STORY.busy?'disabled':'')+'>Перевести на польский</button><button onclick="storyTranslate(true)">Перевести заново</button>'+
+ field('pl','Польский перевод',8)+'<div id="story-message" role="status" class="mu">'+E2(STORY.message)+'</div>'+
+ '<button class="p" onclick="storySave()">Сохранить рассказ</button><button onclick="bioRead()">Открыть рассказ</button><button onclick="go(&quot;mt&quot;)">Тренироваться</button>'+
+ (ui.afterDg?'<button onclick="ui.afterDg=0;dgSkip()">Перейти к диагностике</button>':'')+'</details>'
+}
+function bioForm(s){
+ const g=STORY.gender;
+ return !g?s:s.replaceAll('Pana/Pani',g==='m'?'Pana':'Pani').replaceAll('Pan/Pani',g==='m'?'Pan':'Pani').replaceAll('Urodziłem się / Urodziłam się',g==='m'?'Urodziłem się':'Urodziłam się')
+}
+function bioList(){
+ const b=STORY,n=bioAge(),list=[];
+ function add(v,pl,ru,start,ma=''){if(String(v||'').trim())list.push({pl:bioForm(pl),ru,start,ma:ma||String(v),mr:ma?String(v):''})}
+ add(b.name,'Jak ma Pan/Pani na imię?','Как вас зовут?','Mam na imię…','Mam na imię '+b.name+'.');
+ add(n,'Ile ma Pan/Pani lat?','Сколько вам лет?','Mam…','Mam '+n+' '+years(n,true)+'.');
+ add(b.origin,b.gender==='f'?'Gdzie się Pani urodziła?':b.gender==='m'?'Gdzie się Pan urodził?':'Skąd Pan/Pani pochodzi?','Откуда вы родом?',b.gender==='f'?'Urodziłam się w…':b.gender==='m'?'Urodziłem się w…':'Pochodzę z…');
+ for(const [key,i] of [['city',2],['family',3],['job',7]])add(b[key],QS[i][1],QS[i][0],QS[i][2]);
+ add(b.roots,'Co Pan/Pani wie o swoich polskich przodkach?','Что вы знаете о своих польских предках?','Moi przodkowie…');
+ return list
+}
+function bioModel(q){
+ if(!q||!window.bioReady)return q;
+ const m={...q,pl:bioForm(q.pl),model:q.model.map(bioForm)};
+ if(q.id==='M1'&&STORY.name)m.model.unshift('Mam na imię '+STORY.name+'.');
+ if(q.id==='M3'&&STORY.city)m.ru+=' Ваше место проживания: '+STORY.city;
+ if(q.id==='M2'&&STORY.origin)m.ru+=' Место рождения: '+STORY.origin;
+ return m
+}
+function bioPractice(i){
+ const list=bioList();if(!list.length)return '';
+ const q=list[i%list.length];
+ return '<details class="c"><summary><b>Вопрос о вас</b> · устная практика</summary><p lang="pl">'+E2(q.pl)+'</p><button onclick="sp(this.previousElementSibling.textContent)">🔊 Слушать</button><details><summary>Сверить с анкетой</summary>'+E2(q.ru)+'<p>'+E2(q.mr?q.ma:q.start+' · '+q.ma)+'</p></details></details>'
+}
+Object.assign(window,{bioReady:true,bioForm,bioModel,bioPractice,storyPage,hasBio:()=>!!STORY.ru.trim()});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 window.stMode=m=>{const o=stLoad();o.m=m;o.i=o.i||0;stSave(o);R(1)};
 window.stIn=v=>{const o=stLoad();o.a[o.i||0]=v;stSave(o)};
 window.stGo=d=>{const o=stLoad();o.i=Math.max(0,Math.min(QS.length,(o.i||0)+d));stSave(o);R()};
 window.stReset=()=>{stSave({m:null,a:[],i:0});R()};
 window.stEdit=i=>{const o=stLoad();o.i=i;stSave(o);R()};
 window.stSend=()=>{const o=stLoad(),idx=[],ans=[];o.a.forEach((x,j)=>{const t=String(x||'').trim();if(t){idx.push(j);ans.push(t)}});if(!ans.length)return;
-if(o.m==='pl'){const a=trLoad();ans.forEach((x,k)=>a.push({r:'',p:x,j:idx[k],t:Date.now()}));if(trSave(a)){ui.rm='mine';tab='read';R()}return}
-TR.dir='ru';TR.q=ans;TR.qj=idx;TR.qi=0;TR.src=ans[0];TR.dst='';TR.msg='';tab='tr';R()};
+const k=o.m==='pl'?'pl':'ru';const fresh=ans.filter(x=>!STORY[k].includes(x));if(fresh.length)STORY[k]=joinBio(STORY[k],fresh.join(' '));bioPersist('Ответы добавлены в рассказ.');stBegin()};
+
 window.trPaste=()=>{TR.dir='pl';TR.src='';TR.dst='';TR.q=null;TR.msg='';go('tr')};
 window.trSkip=()=>{if(!TR.q)return;TR.qi=(TR.qi||0)+1;if(TR.qi<TR.q.length){TR.src=TR.q[TR.qi];TR.dst=''}else{TR.q=null;TR.src='';TR.dst=''}R(1)};
 W.st=function(){if(!ui.storyQuestions)return storyPage();const o=stLoad();
 if(!o.m)return '<h1>Рассказ о себе и семье</h1><div class="c"><div>Я задам несколько вопросов, как на собеседовании. Ваши ответы станут основой рассказа, который можно выучить.</div><div class="mu" style="margin-top:6px">К каждому вопросу есть начало фразы по-польски. Тексты на польском не проверены носителем языка.</div></div><h2>Как вам удобнее отвечать?</h2><button class="p" onclick="stMode(\'ru\')">По-русски, перевод сделаем в переводчике</button><button onclick="stMode(\'pl\')">По-польски (с польскими буквами)</button><button onclick="ui.rm=null;go(\'read\')">Назад</button>';
 const i=o.i||0;
 if(i>=QS.length){const done=o.a.map((x,j)=>x&&String(x).trim()?'<div style="margin:8px 0"><span class="mu">'+E2(QS[j][0])+'</span><div>'+E2(x)+'</div><button style="min-height:36px" onclick="stEdit('+j+')">Изменить</button></div>':'').join('');
-return '<h1>Ваш рассказ</h1><div class="c">'+(done||'<div class="mu">Вы пока ничего не ответили.</div>')+'</div>'+(o.m==='pl'?'<button class="p" onclick="stSend()">Сохранить в «Мой рассказ»</button>':'<button class="p" onclick="stSend()">Перевести по фразам в переводчике</button>')+'<button onclick="stGo(-1)">Назад к вопросам</button><button onclick="stReset()">Начать заново</button>'}
-const q=QS[i],v=o.a[i]||'';
+return '<h1>Ваш рассказ</h1><div class="c">'+(done||'<div class="mu">Вы пока ничего не ответили.</div>')+'</div>'+(o.m==='pl'?'<button class="p" onclick="stSend()">Добавить ответы в рассказ</button>':'<button class="p" onclick="stSend()">Добавить ответы в рассказ</button>')+'<button onclick="stGo(-1)">Назад к вопросам</button><button onclick="stReset()">Начать заново</button>'}
+const q=QS[i].map(bioForm),v=o.a[i]||'';
 return '<span class="mu">Вопрос '+(i+1)+' из '+QS.length+'</span><div class="pb" style="margin:6px 0"><i style="width:'+(i/QS.length*100)+'%"></i></div>'
 +'<h2 style="margin-top:8px">'+E2(q[0])+'</h2><div class="c"><b>'+E2(q[1])+'</b> <button style="min-height:36px" onclick="sp(\''+q[1].replace(/\//g,' ').replace(/'/g,'')+'\')">🔊</button><div class="mu" style="margin-top:6px">Начало ответа: <i>'+E2(q[2])+'</i> <button style="min-height:36px" onclick="sp(\''+q[2].replace('…','').replace(/'/g,'')+'\')">🔊</button></div></div>'
 +'<textarea id="sta" placeholder="'+(o.m==='pl'?'Odpowiedź po polsku…':'Ответ по-русски…')+'" onfocus="ui.fe=this" oninput="stIn(this.value)">'+E2(v)+'</textarea>'+(o.m==='pl'?pkb():'')
@@ -3827,10 +3990,10 @@ if(!mine)return r1().replace('<h1>Czytanie</h1>','<h1>Czytanie</h1>'+sw);
 const stored=trLoad(),whole=stored.find(x=>x.fullStory);
 const a=whole?[whole]:stored,pt=a.map(x=>x.p).filter(Boolean);
 let h='<h1>Czytanie</h1>'+sw;
-h+=(mtCount().n||mtCount().q?'<button class="p" onclick="go(\'mt\')">Тренировка по моему рассказу</button>':'')+'<button class="'+(mtCount().n||mtCount().q?'':'p')+'" onclick="stBegin()">Составить рассказ о себе и семье</button><button onclick="trPaste()">Вставить свой текст на польском</button>';
+h+=(mtCount().n||mtCount().q?'<button class="p" onclick="go(\'mt\')">Тренировка по моему рассказу</button>':'')+'<button class="'+(mtCount().n||mtCount().q?'':'p')+'" onclick="stBegin()">Открыть анкету и рассказ</button><button onclick="trPaste()">Вставить свой текст на польском</button>';
 if(ui.afterDg)h+='<button class="p" onclick="ui.afterDg=0;dgSkip()">Перейти к диагностике</button>';
-if(!pt.length)return h+'<div class="c"><div>Пока рассказа нет.</div><div class="mu">Нажмите «Составить рассказ…»: приложение задаст вопросы, а ответы можно перевести в переводчике. Или вставьте готовый текст.</div></div>';
-h+='<div class="c" style="font-size:22px;line-height:1.8">'+pt.map(x=>E2(x)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать</button><h2>По предложениям</h2>'+
+if(!pt.length)return h+'<div class="c" style="white-space:pre-wrap">'+E2(STORY.ru||'Добавьте свой рассказ на главной странице.')+'</div><button onclick="bioEdit()">Редактировать</button>';
+h+='<div class="c" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;line-height:1.8">'+pt.map(x=>E2(x)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать</button><button onclick="bioEdit()">Редактировать</button><h2>По предложениям</h2>'+
 pt.flatMap(x=>x.match(/[^.!?]+[.!?]*\s*/g)||[x]).map(x=>x.trim()).filter(Boolean).map((x,i)=>'<div class="c" style="padding:8px 12px"><span class="sx">'+E2(x)+'</span> <button style="min-height:40px" onclick="sp(document.querySelectorAll(\'.sx\')['+i+'].textContent)">🔊</button></div>').join('')
 +'<div class="mu">Разбор слов по нажатию есть только у образцов текстов. Ваш рассказ редактируется в переводчике. Текст не проверен носителем языка.</div>';
 return h}}
@@ -3848,13 +4011,13 @@ const pl=sentsOf(x.p),ru=sentsOf(x.r);
 return pl.map((p,i)=>({p,r:pl.length===ru.length?ru[i]:pl.length===1?(x.r||''):''}));
 });
 };
-const mtCount=()=>{const m=mtPairs();return{n:m.length,r:m.filter(x=>x.r).length,q:stLoad().a.filter(x=>x&&String(x).trim()).length}};
+const mtCount=()=>{const m=mtPairs();return{n:m.length,r:m.filter(x=>x.r).length,q:bioList().length+stLoad().a.filter(x=>x&&String(x).trim()).length}};
 const clozeOf=s=>{const w=[...s.matchAll(/[\p{L}]+/gu)].filter(m=>m[0].length>=4);if(!w.length)return null;const m=w.reduce((a,b)=>b[0].length>a[0].length?b:a);return{pre:s.slice(0,m.index),ans:m[0],post:s.slice(m.index+m[0].length)}};
 window.mtStart=mode=>{const P=mtPairs();let it=[];
 if(mode==='cloze')it=P.map(x=>({...x,c:clozeOf(x.p)})).filter(x=>x.c);
 else if(mode==='dict')it=P.slice();
 else if(mode==='tr')it=P.filter(x=>x.r);
-else if(mode==='iv'){const o=stLoad();it=QS.map((q,j)=>({q,a:o.a[j]})).filter(x=>x.a&&String(x.a).trim())}
+else if(mode==='iv'){const o=stLoad();it=QS.map((q,j)=>({q:q.map(bioForm),a:o.a[j]})).filter(x=>x.a&&String(x.a).trim()).concat(bioList().map(x=>({q:[x.ru,x.pl],a:x.ma})))}
 for(let k=it.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[it[k],it[j]]=[it[j],it[k]]}
 Object.assign(MT,{mode,items:it.slice(0,10),i:0,val:'',res:null,ok:0,done:0});tab='mt';R()};
 window.mtIn=v=>{MT.val=v};
@@ -3874,7 +4037,7 @@ const it=MT.items[MT.i];
 if(!it)return h+(MT.items.length?'<div class="c"><b>Готово: '+MT.ok+' из '+MT.done+'</b><div class="mu">Это сеанс тренировки, он не влияет на прогресс. Ошибки — повод повторить фразы, а не оценка.</div></div><button class="p" onclick="mtStart(\''+MT.mode+'\')">Ещё раз</button>':'<div class="c">Для этого вида пока нет материала.</div>')+'<button onclick="ui.rm=\'mine\';go(\'read\')">К рассказу</button>';
 const prog='<div class="mu" style="margin-top:8px">Задание '+(MT.i+1)+' из '+MT.items.length+'</div><div class="pb" style="margin:6px 0"><i style="width:'+(MT.i/MT.items.length*100)+'%"></i></div>';
 const inp='<input id="mti" autocomplete="off" autocapitalize="off" value="'+E2(MT.val)+'" onfocus="ui.fe=this" oninput="mtIn(this.value)" style="width:100%;box-sizing:border-box;font:inherit;min-height:48px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)">'+pkb();
-const sp1=t=>'<button onclick="sp(\''+String(t).replace(/['\\]/g,'')+'\')">🔊 Слушать</button>';
+const sp1=t=>'<button data-speech="'+E2(t)+'" onclick="sp(this.dataset.speech)">🔊 Слушать</button>';
 let body='';
 if(MT.mode==='iv'){body='<h2>'+E2(it.q[0])+'</h2><div class="c"><b>'+E2(it.q[1])+'</b> '+sp1(it.q[1])+'<div class="mu">Ответьте вслух по-польски, затем сравните с вашим рассказом.</div></div>'+(MT.res?'<div class="c"><span class="mu">Ваш ответ в рассказе</span><div>'+E2(it.a)+'</div>'+sp1(it.a)+'</div><button class="p" onclick="mtNext()">Дальше</button>':'<button class="p" onclick="mtShow()">Показать мой ответ</button>');return h+prog+body}
 if(MT.mode==='cloze')body='<div class="c" style="font-size:22px;line-height:1.7">'+E2(it.c.pre)+'<b>＿＿＿＿</b>'+E2(it.c.post)+'</div>'+sp1(it.p)+(it.r?'<div class="mu">'+E2(it.r)+'</div>':'')+'<div class="mu" style="margin-top:6px">Впишите пропущенное слово.</div>'+inp;
@@ -3887,14 +4050,15 @@ return h+prog+body};
 /* ---- Консул задаёт вопросы из рассказа пользователя ---- */
 window.stPersonal=(n,r)=>{
 const whole=trLoad().find(x=>x.fullStory);
-if(whole)return [{pl:'Proszę opowiedzieć o sobie i swojej rodzinie.',ru:'Расскажите о себе и своей семье.',start:'Nazywam się…',ma:whole.p,mr:whole.r}].slice(0,n);
-const o=stLoad();let L=[];QS.forEach((q,j)=>{if(j>=2&&o.a[j]&&String(o.a[j]).trim()){const raw=String(o.a[j]).trim(),pr=trLoad().filter(x=>x.j===j&&x.p).pop(),pol=pr?pr.p:'';L.push({j,pl:q[1],ru:q[0],start:q[2],ma:pol||raw,mr:pol&&pol!==raw?raw:''})}});
-if(r){L=L.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}return L.slice(0,n)};
+
+const o=stLoad();let L=bioList();QS.forEach((q,j)=>{if(j>=2&&o.a[j]&&String(o.a[j]).trim()){const raw=String(o.a[j]).trim(),pr=trLoad().filter(x=>x.j===j&&x.p).pop(),pol=pr?pr.p:'';L.push({j,pl:bioForm(q[1]),ru:q[0],start:q[2],ma:pol||raw,mr:pol&&pol!==raw?raw:''})}});
+if(whole)L.push({pl:'Proszę opowiedzieć o sobie i swojej rodzinie.',ru:'Расскажите о себе и своей семье.',start:'Nazywam się…',ma:whole.p,mr:whole.r});
+if(r)L=shf(L,r);return L.slice(0,n)};
 window.stNum=()=>{try{return stPersonal(99).length}catch(e){return 0}};
 {const eb0=exBuild;exBuild=function(seed,mode,sc){const b=eb0(seed,mode,sc);let P=[];try{P=stPersonal(mode==='short'?2:4,rng(seed+13))}catch(e){}
 if(P.length){let at=0;b.steps.forEach((x,i)=>{if(x.sec<=2)at=i+1});b.steps.splice(at,0,...P.map(x=>({sec:8,t:'free',pl:x.pl,ru:x.ru,model:[x.start],me:1,ma:x.ma,mr:x.mr})))}return b}}
 {const iv0=iv;iv=function(m){let P=[];try{P=stPersonal(4,Math.random)}catch(e){}
-if(!P.length)return iv0(m);ui.iv={m,q:IQ.map(x=>[x[0],x[1],0]).concat(P.map(x=>[x.pl,0,0,x.ma,x.mr])),i:0,A:[]};R()}}
+if(!P.length&&!STORY.gender)return iv0(m);ui.iv={m,q:IQ.map(x=>[bioForm(x[0]),x[1],0]).concat(P.map(x=>[x.pl,0,0,x.ma,x.mr])),i:0,A:[]};R()}}
 {const ia0=iAns;iAns=function(){const v=ui.iv,it=v&&v.q[v.i];const had=!!$('#ia')&&$('#ia').value.trim();ia0.apply(this,arguments);if(v&&had&&v.fb&&it&&it[3]){v.fb+='<div class="c"><b>Ваш ответ из рассказа</b><div>'+E2(it[3])+(it[4]?' <span class="mu">('+E2(it[4])+')</span>':'')+'</div><div class="mu">Сравните со своим ответом выше.</div></div>';R(1)}}}
 {const w0=W.ex;W.ex=function(){const h=w0(),n=stNum();return n&&!S.ex.cur&&!ui.exr?h.replace('<h1>Egzamin próbny</h1>','<h1>Egzamin próbny</h1><div class="c"><b>Консул спросит и о вашем рассказе</b><div class="mu">В собеседование войдут вопросы из вашего рассказа о себе и семье (до 4), на них вы отвечаете своими словами. Подсказка покажет ваш ответ из рассказа.</div></div>'):h}}
 
@@ -3912,7 +4076,7 @@ const R1=R;R=function(k){R1(k);try{const sg=sigNow();if(H[H.length-1]!==sg){H.pu
 const m=$('#m');if(m&&H.length>1&&tab!=='home'&&!m.querySelector('.bkb')){const d=document.createElement('div');d.className='bkb';d.innerHTML='<button onclick="bkGo()" aria-label="Назад">← Назад</button>';m.insertBefore(d,m.firstChild)}}catch(e){}}}
 
 /* ---- Рассказ о себе: предложение на старте диагностики ---- */
-const stHas=()=>{try{return stLoad().a.some(x=>x&&String(x).trim())}catch(e){return false}};
+const stHas=()=>{try{return !!(STORY.ru.trim()||STORY.pl.trim()||bioList().length)||stLoad().a.some(x=>x&&String(x).trim())}catch(e){return false}};
 window.dgStart=()=>{let sk=false;try{sk=!!stLoad().sd}catch(e){}if(stHas()||sk){RT.diag();return}tab='dg0';R()};
 window.dgSkip=()=>{const o=stLoad();o.sd=1;stSave(o);RT.diag()};
 window.dgStory=()=>{ui.afterDg=1;stBegin()};
@@ -4031,7 +4195,7 @@ window.navTo=x=>{if(x==='read'){ui.tx=null;ui.rm=null}go(x)};
   let nx=TEXTS[0];try{nx=TEXTS.find(x=>!(S.rd&&S.rd[x.id]&&S.rd[x.id].fam))||TEXTS[0]}catch(e){}
   let np=0,mc=0;try{np=trLoad().filter(x=>x.p).length;mc=(mtCount().n||0)+(mtCount().q||0)}catch(e){}
   const b1='<div class="c"><div class="mu">Шаг 1</div><b style="font-size:19px">Прочитайте текст и ответьте на вопросы о нём</b><div class="mu" style="margin:6px 0">Нажимайте на незнакомые слова — появится перевод. Затем три вопроса по тексту.</div><button class="p" onclick="ui.tx=\''+nx.id+'\';R()">Читать: '+nx.level+' · '+E(nx.title)+'</button>'+pgd('readlist','Выбрать другой текст','<div>'+TEXTS.map(x=>'<button onclick="ui.tx=\''+x.id+'\';R()">'+x.level+' · '+E(x.title)+'</button>').join('')+'</div>')+'</div>';
-  const b2='<div class="c"><div class="mu">Шаг 2</div><b style="font-size:19px">Составьте рассказ о себе и о семье</b><div class="mu" style="margin:6px 0">Приложение задаст вопросы, а ответы станут вашим текстом и заданиями. '+(np?'Сейчас в рассказе предложений: '+np+'.':'Пока рассказа нет.')+'</div><button class="p" onclick="stBegin()">Составить рассказ</button>'+(mc?'<button onclick="go(\'mt\')">Тренировка по моему рассказу</button>':'')+'<button onclick="ui.rm=\'mine\';R()">'+(np?'Открыть мой рассказ':'Вставить готовый текст')+'</button></div>';
+  const b2='<button onclick="bioRead()">Мой рассказ</button>'+(mc?'<button onclick="go(&quot;mt&quot;)">Тренировка по рассказу</button>':'');
   return '<h1>Czytanie</h1>'+b1+b2}
  h=h.replace(sw,'');
  if(ui.rm==='mine')return h.replace('<h1>Czytanie</h1>','<h1>Мой рассказ</h1>');
@@ -4097,6 +4261,15 @@ return '<section class="c" aria-label="Сегодняшний прогресс">
 {const home=W.home,progress=W.prog;
 W.home=()=>home().replace('<h2>Mój dzień</h2>',todayProgress()+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')+'<h2>Mój dzień</h2>');
 W.prog=()=>progress().replace('<h1>Mój postęp</h1>','<h1>Mój postęp</h1>'+todayProgress()+(window.poloniaPilot?pilotPanel():''));
+}
+{const before=W.home;
+W.home=()=>{const h=before(),marker='</span></div></div>';const i=h.indexOf(marker);
+const pos=i<0?0:i+marker.length;return h.slice(0,pos)+storyPage()+h.slice(pos)};
+for(const key of ['quiz','les','wx']){
+ const old=W[key];W[key]=function(){const h=old();const state=key==='quiz'?ui.qz:key==='les'?ui.ls:ui.wx;
+ if(!state)return h;const i=state.qi??state.i??0;
+ return h+bioPractice(i)}
+}
 }
 const pilot={
   account:null, revision:0, stories:{}, pending:null, sending:null, blocked:false,
