@@ -258,11 +258,35 @@ const N10=['zero','jeden','dwa','trzy','cztery','pięć','sześć','siedem','osi
 const numPl=n=>n<20?N10[n]:N20[Math.floor(n/10)]+(n%10?' '+N10[n%10]:'');
 /* свободные формулировки: цифры вместо слов (0–99) и необязательное «ja/my» в начале считаются тем же ответом */
 const canonO=x=>nz(x).replace(/\b\d{1,2}\b/g,m=>numPl(+m)).replace(/^(ja|my) /,'');
-const okT=(it,v)=>{const c=[it.correctAnswer,...it.acceptedAnswers];if(it.type=='fill')c.push(...c.map(x=>it.prompt.replace(/ \([^)]*\)/,'').replace('___',x)));if(c.some(x=>nz(x)==nz(v)))return true;return isOpen(it)&&c.some(x=>canonO(x)==canonO(v))};
-/* «почти верно»: отличие только в польских буквах (ą ę ś ł…) — слово, скорее всего, известно */
-const nearT=(it,v)=>{if(it.type==='choice')return false;const sp=x=>String(x).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L');const c=[it.correctAnswer,...it.acceptedAnswers];return c.some(x=>sp(canonO(x))===sp(canonO(v)))};
+const plSimple={ą:'a',ć:'c',ę:'e',ł:'l',ń:'n',ó:'o',ś:'s',ź:'z',ż:'z'};
+function plMatch(v,choices,normal=nz){
+ const input=normal(v);
+ const targets=choices.map(word=>({word,t:normal(word)}));
+ const exact=targets.find(x=>x.t===input);
+ if(exact)return {...exact,changes:[]};
+ for(const {word,t} of targets){
+  if(t.length!==input.length)continue;
+  const changes=new Set();
+  let i=0;
+  for(;i<t.length;i++){
+   if(input[i]===t[i])continue;
+   if(plSimple[t[i]]!==input[i])break;
+   changes.add(input[i]+' → '+t[i]);
+  }
+  if(i===t.length)return {word,changes:[...changes]};
+ }
+ return null;
+}
+function plNote(m){
+ if(!m||!m.changes.length)return '';
+ return '<div class="c"><b class="ok">Ответ засчитан.</b> В письменном ответе используйте польские буквы. Правильное написание — <b lang="pl">'+E(m.word)+'</b>.<div>'+m.changes.join(', ')+'</div></div>';
+}
+const plCheck=(it,v)=>{const c=[it.correctAnswer,...(it.acceptedAnswers||[])];if(it.type==='fill')c.push(...c.map(x=>it.prompt.replace(/ \([^)]*\)/,'').replace('___',x)));return plMatch(v,c)||(isOpen(it)&&plMatch(v,c,canonO))};
+const okT=(it,v)=>!!plCheck(it,v);
+
+
 function ansT(){const z=ui.qz,q=z.l[z.i],v=$('#ta').value;if(z.a!==null||!v.trim())return;const ok=okT(q[7],v);z.a=ok?q[3]:-1;z.t=v;rec2(q,ok,v.trim());dclr('q:'+q[7].id);sv();R(1)}
-const inp=(z,q)=>z.a===null?'<input id="ta" autocomplete="off" autocapitalize="off" onfocus="ui.fe=this" oninput="dq(this.value)" value="'+E(S.dr['q:'+q[7].id]||'')+'" style="width:100%;box-sizing:border-box;font:inherit;min-height:48px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)">'+pkb()+'<button class="p" onclick="ansT()">Проверить</button><div class="mu">'+(q[7].type=='fix'?'Введите исправленное предложение целиком.':q[7].type=='short'?'Ответьте кратко по-польски (по тексту).':'Введите пропущенную форму.')+'</div>':'<div class="c">Ваш ответ: '+E(z.t)+'<br>Правильно: <b>'+E(q[7].correctAnswer)+'</b></div>';
+const inp=(z,q)=>z.a===null?'<input id="ta" autocomplete="off" autocapitalize="off" onfocus="ui.fe=this" oninput="dq(this.value)" value="'+E(S.dr['q:'+q[7].id]||'')+'" style="width:100%;box-sizing:border-box;font:inherit;min-height:48px;padding:8px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)">'+pkb()+'<button class="p" onclick="ansT()">Проверить</button><div class="mu">'+(q[7].type=='fix'?'Введите исправленное предложение целиком.':q[7].type=='short'?'Ответьте кратко по-польски (по тексту).':'Введите пропущенную форму.')+'</div>':'<div class="c">Ваш ответ: '+E(z.t)+'<br>Правильно: <b>'+E(q[7].correctAnswer)+'</b></div>'+plNote(plCheck(q[7],z.t));
 const GN={'narz-refl':'Narzędnik: глаголы с się','narz-z':'Narzędnik: z + творительный','narz-instr':'Narzędnik: орудие, транспорт','narz-byc':'Narzędnik: после być / zostać','miej-w':'Miejscownik: w','miej-na':'Miejscownik: na','miej-o':'Miejscownik: o','dop-niema':'Dopełniacz: nie ma / nie mam','dop-do':'Dopełniacz: do','dop-ilosc':'Dopełniacz: количество','bier-r':'Biernik: женский род','bier-ozyw':'Biernik: одушевлённые','cel-verb':'Celownik: глаголы','cel-odb':'Celownik: адресат'};
 const gm=(g,since=0)=>{const it=Q.filter(q=>q[7].variantGroup==g),ts=(c,i)=>c.t&&c.t[i]!=null?c.t[i]:(since?0:1),rel=q=>{const c=S.cs[q[7].id];if(!c||c.v!=q[7].version)return[];return c.d.filter((d,i)=>ts(c,i)>since)},cr=it.filter(q=>rel(q).length),ds=new Set(cr.flatMap(q=>rel(q)));return{n:it.length,c:cr.length,d:ds.size,ok:it.length>=3&&cr.length>=3&&ds.size>=2&&cr.some(q=>rel(q).length>=2)}};
 const fmt=t=>new Date(t).toISOString().slice(0,10);
@@ -868,11 +892,11 @@ function wxBuild(only){if(only)return S.vocab[only]?wxDrill(S.vocab[only]):[];re
 function wxStart(only){const l=wxBuild(only);if(!l.length){toast('Нет слов к повторению');return}if(!['quiz','rev','wx'].includes(tab))ui.from=tab;ui.wx={l,i:0,a:null,s:0,ch:[]};tab='wx';R()}
 const rv=()=>wxStart();
 function wxClass(c,e,t){const fm=[...(LF[c.lemma]||[]),...c.forms.map(f=>f.f),nzw(lemAlt(c.lemma))];if(fm.includes(t)&&!e.ok.some(x=>nzw(x)==t))return'form';if(strip(t)==strip(nzw(e.ok[0])))return'diacritics';return'meaning'}
-function wxAns(v){const z=ui.wx,e=z.l[z.i];if(z.a||!String(v).trim())return;const c=S.vocab[e.c];let ok,err='';if(e.type=='mean')ok=v==e.ok[0],err=ok?'':'meaning';else{const t=nzw(v);ok=e.ok.some(x=>nzw(x)==t);if(!ok)err=wxClass(c,e,t)}
+function wxAns(v){const z=ui.wx,e=z.l[z.i];if(z.a||!String(v).trim())return;const c=S.vocab[e.c];let ok,err='';if(e.type=='mean')ok=v==e.ok[0],err=ok?'':'meaning';else{const t=nzw(v);ok=!!plMatch(v,e.ok,nzw);if(!ok)err=wxClass(c,e,t)}
 z.a={v,ok,err};if(ok)z.s++;const b=c.st;vrec(c,e,ok,err,String(v).trim());if(c.st!=b)z.ch.push([c.lemma,b,c.st]);R(1)}
 const wxA=i=>wxAns(ui.wx.l[ui.wx.i].opts[i]);
 const wxNext=()=>{ui.wx.i++;ui.wx.a=null;R()};
-const wxFb=(e,c,a)=>{let h='<div class="c"><b class="'+(a.ok?'ok':'bad')+'">'+(a.ok?'Верно':'Неверно')+'.</b> ';if(e.type!='mean')h+='Ваш ответ: '+E(a.v)+'. ';if(!a.ok){h+='Правильно: <b>'+E(e.ok[0])+'</b>. ';if(a.err=='diacritics')h+='Диакритические знаки значимы.';else if(a.err=='form')h+='Вы знаете слово, но форма другая'+(e.fd?': '+E(e.fd):'')+'.';else h+='Это ошибка в значении или в слове.'}
+const wxFb=(e,c,a)=>{let h='<div class="c"><b class="'+(a.ok?'ok':'bad')+'">'+(a.ok?'Верно':'Неверно')+'.</b> ';if(e.type!='mean')h+='Ваш ответ: '+E(a.v)+'. ';if(!a.ok){h+='Правильно: <b>'+E(e.ok[0])+'</b>. ';if(a.err=='diacritics')h+='Диакритические знаки значимы.';else if(a.err=='form')h+='Вы знаете слово, но форма другая'+(e.fd?': '+E(e.fd):'')+'.';else h+='Это ошибка в значении или в слове.'}if(a.ok&&e.type!=='mean')h+=plNote(plMatch(a.v,e.ok,nzw));
 return h+'</div>'+(a.ok?'':'<button onclick="wxStart(\''+c.id+'\')">Закрепить это слово</button>')+'<button class="p" onclick="wxNext()">Дальше</button>'};
 W.wx=()=>{const z=ui.wx;if(z.i>=z.l.length)return '<h1>Слова</h1><div class="c"><b>'+z.s+' из '+z.l.length+'</b>'+(z.ch.length?'<div>Изменения статусов:</div>'+z.ch.map(x=>'<div>'+E(x[0])+': '+SL2[x[1]]+' → <b>'+SL2[x[2]]+'</b></div>').join(''):'<div class="mu">Статусы не изменились.</div>')+'</div><button class="p" onclick="go(\''+ui.from+'\')">Готово</button>';
 const e=z.l[z.i],c=S.vocab[e.c],a=z.a;let h='<span class="mu">'+(z.i+1)+'/'+z.l.length+' · '+E(c.lemma)+'</span><h2>'+E(e.prompt)+'</h2>';
@@ -2878,7 +2902,7 @@ const ac=L.alt[g]||L.alt._;const stgGaps=new Set(ids.map(i=>i.gap));const tw=L.T
 const answered=(s,it,ok,hinted,given)=>{tmE('ans',{l:s.id,sg:(s.part==='ex'&&!s.chk&&byId(s.id).stg)?(s.sg||0):null,chk:s.chk?1:0,i:it.id,ok:(ok&&!hinted)?1:0,h:(hinted&&ok)?1:0,m:s.mode,ty:it.type});const pre=s.mode==='pre'||s.mode==='place';recL(it,ok,hinted,pre,given);(s.res=s.res||[]).push({id:it.id,ok:ok&&!hinted,hint:hinted&&ok,part:s.part||s.mode,tw:s.tw[it.id]?1:0});ckSave(s)};
 const pick=i=>{const s=ui.ls;if(s.a!==null)return;const it=cur(s),txt=optsOf(it)[i];s.a=i;s.given=txt;const ok=txt===it.correctAnswer;answered(s,it,ok,!!s.hint&&s.mode!=='pre'&&!s.chk,txt);R()};
 const sub=()=>{const s=ui.ls;if(s.a!==null)return;const el=$('#ta'),v=el?el.value:'';if(!v.trim())return;const it=cur(s),ok=okT(it,v);
-if(!ok&&!s.near&&nearT(it,v)){s.near=1;R();return}/* только польские буквы: один повтор ввода, ответ не засчитывается ни верным, ни ошибкой */
+
 if(!ok&&isOpen(it)&&s.mode!=='pre'&&s.mode!=='place'&&!Object.keys(it.wr||{}).some(k=>nz(k)==nz(v))){s.a=2;s.given=v.trim();unrated(s,it);R();return}/* свободная формулировка не совпала с образцом: приложение не умеет оценить */
 s.a=ok?1:-1;s.given=v.trim();answered(s,it,ok,!!s.hint&&s.mode!=='pre'&&!s.chk,v.trim());R()};
 /* неоценённый ответ: приложение не умеет проверить свободную формулировку. Это не ошибка и не успех: в историю, PLE и процент проверки он не входит.
@@ -2955,6 +2979,7 @@ if(s.mode==='pre'||s.mode==='place')h+='<div class="c">Ответ принят. 
 else if(ok&&s.self)h+='<div class="c"><b>Принято по вашей самооценке.</b> Образец: <b>'+E(it.correctAnswer)+'</b>. '+E(it.explanation)+'<div class="mu">Это не независимое подтверждение: задание вернётся завтра.</div></div>';
 else if(ok){const hn=s.hint;h+='<div class="c"><b>Верно'+(hn?', но с подсказкой':'')+'.</b> '+E(it.explanation)+(hn?'<div class="mu">С подсказкой ответ не считается самостоятельным: это задание вернётся завтра.</div>':'')+'</div>'}
 else h+=fbHtml(it,s.given);
+if(ok&&!s.self&&it.type!=='choice')h+=plNote(plCheck(it,s.given));
 const canTw=!ok&&!s.chk&&s.mode!=='pre'&&s.mode!=='place'&&!s.tw[it.id]&&L.TW.some(x=>!s.tw[x.id]&&x.id!==it.id);
 const last=s.qi+1>=s.items.length;
 h+='<button class="p" onclick="LS.nxt()">'+(last?(s.mode==='learn'&&s.part==='ex'?'К проверке':'Закончить'):'Дальше')+'</button>'+(canTw?'<button onclick="LS.twin()">Попробовать похожее задание</button>':'');return h};
@@ -3834,9 +3859,9 @@ for(let k=it.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[it[k],it
 Object.assign(MT,{mode,items:it.slice(0,10),i:0,val:'',res:null,ok:0,done:0});tab='mt';R()};
 window.mtIn=v=>{MT.val=v};
 window.mtCheck=()=>{const it=MT.items[MT.i];if(!it||MT.res)return;const v=MT.val;let exp=MT.mode==='cloze'?it.c.ans:it.p,st;
-if(nrm(v)===nrm(exp))st='ok';else if(nod(v)===nod(exp))st='acc';else st='bad';
+const match=plMatch(v,[exp],nrm);st=match?'ok':'bad';
 let diff='';if(MT.mode!=='cloze'&&st==='bad'){const a=nrm(v).split(' '),b=nrm(exp).split(' ');diff=b.map((w,k)=>a[k]===w?w:'<b class="bad">'+E2(w)+'</b>').join(' ')}
-MT.res={st,exp,diff};MT.done++;if(st!=='bad')MT.ok++;R(1)};
+MT.res={st,exp,diff,match};MT.done++;if(st!=='bad')MT.ok++;R(1)};
 window.mtNext=()=>{MT.i++;MT.val='';MT.res=null;R()};
 window.mtShow=()=>{MT.res={show:1};R(1)};
 W.mt=function(){const c=mtCount();
@@ -3855,7 +3880,7 @@ if(MT.mode==='iv'){body='<h2>'+E2(it.q[0])+'</h2><div class="c"><b>'+E2(it.q[1])
 if(MT.mode==='cloze')body='<div class="c" style="font-size:22px;line-height:1.7">'+E2(it.c.pre)+'<b>＿＿＿＿</b>'+E2(it.c.post)+'</div>'+sp1(it.p)+(it.r?'<div class="mu">'+E2(it.r)+'</div>':'')+'<div class="mu" style="margin-top:6px">Впишите пропущенное слово.</div>'+inp;
 else if(MT.mode==='dict')body='<div class="c"><div>Послушайте и напишите фразу по-польски.</div>'+sp1(it.p)+'</div>'+inp;
 else body='<div class="c" style="font-size:20px">'+E2(it.r)+'</div><div class="mu">Напишите по-польски.</div>'+inp;
-if(MT.res){const r=MT.res;body+='<div class="c"><b class="'+(r.st==='bad'?'bad':'ok')+'">'+(r.st==='ok'?'Верно.':r.st==='acc'?'Почти: проверьте польские буквы (ą, ę, ł, ń, ó, ś, ź, ż).':'Не совпало.')+'</b><div>Правильно: <b>'+E2(MT.mode==='cloze'?it.p:it.p)+'</b></div>'+(r.diff?'<div class="mu">Расхождения: '+r.diff+'</div>':'')+'<div class="mu">Сверка идёт с вашим рассказом, а не со словарём: если там ошибка, исправьте её в переводчике.</div></div><button class="p" onclick="mtNext()">Дальше</button>'}
+if(MT.res){const r=MT.res;body+=plNote(r.match)+'<div class="c"><b class="'+(r.st==='bad'?'bad':'ok')+'">'+(r.st==='ok'?'Верно.':r.st==='acc'?'Почти: проверьте польские буквы (ą, ę, ł, ń, ó, ś, ź, ż).':'Не совпало.')+'</b><div>Правильно: <b>'+E2(MT.mode==='cloze'?it.p:it.p)+'</b></div>'+(r.diff?'<div class="mu">Расхождения: '+r.diff+'</div>':'')+'<div class="mu">Сверка идёт с вашим рассказом, а не со словарём: если там ошибка, исправьте её в переводчике.</div></div><button class="p" onclick="mtNext()">Дальше</button>'}
 else body+='<button class="p" onclick="mtCheck()">Проверить</button>';
 return h+prog+body};
 
