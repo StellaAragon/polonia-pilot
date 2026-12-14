@@ -3331,8 +3331,6 @@ Object.keys(c.Ld.topics).forEach(k=>{if(!learner.topics[k]&&PLE.topicNow(c.Ld.to
 return learner};
 const feas=r=>{try{const c=r.c,Lp=planningLearner(c);const est=PLE.estimate(Lp,CT,PR,c.t);return PLE.feasibility(Lp,CT,PR,prof(),c.t,est)}catch(e){return null}};
 const interviewCard=()=>{
-const f=pf(),exam=prof().examDate,today=td();
-const date=exam===null?'':(f.kind==='approx'?'≈ ':'')+new Date(exam*864e5).toLocaleDateString('ru-RU',{timeZone:'UTC'});
 const workedOnTopics=LS.progAll().done>0||Object.values(S.ah||{}).some(attempts=>attempts.some(a=>a[3]==='topic'));
 const stages=[
   ['Диагностика',S.diag.some(x=>!x.lang||x.lang.done),'dgStart()'],
@@ -3342,7 +3340,6 @@ const stages=[
   ['Собеседование',(S.ex?.sess||[]).some(x=>x.done),"go('ex')"]
 ];
 const done=stages.filter(([,completed])=>completed).length;
-const hint=exam===null?'':exam<today?'Дата собеседования прошла.':exam===today?'Собеседование сегодня.':'До собеседования: '+(exam-today)+' дн.';
 return `<section class="c" aria-label="Прогресс">
 
 
@@ -3355,21 +3352,31 @@ return `<section class="c" aria-label="Прогресс">
 <li style="display:flex;align-items:center;gap:8px">
 <span aria-hidden="true" style="min-width:1em;color:${completed?'var(--ok)':'var(--mu)'}">${completed?'✓':'○'}</span>
 <button type="button" onclick="${action}" aria-label="${label}, ${completed?'этап выполнен':'этап не выполнен'}" style="text-align:left;min-height:44px;margin:0;padding:4px 0;border:0;background:none">${label}</button>
-</li>`).join('')}</ul>${date?'<div class="mu">Дата собеседования: '+date+'</div>':''}
-<button style="border:0;padding:0;min-height:40px;margin:0;color:var(--rd);font-size:15px" onclick="RT.editInterview()">${exam===null?'Указать дату собеседования':'Изменить дату и график'}</button>
-${hint?'<div class="mu">'+hint+'</div>':''}</section>`;
-
+</li>`).join('')}</ul></section>`;
+};
+const dateCard=()=>{
+const f=pf(),d=prof().examDate,t=td(),value=f.exam||'',left=d===null?null:d-t;
+const hint=left===null?'':left<0?'Дата прошла':left===0?'Собеседование сегодня':left===1?'Собеседование завтра':'До собеседования · '+left+' дн.';
+return `<section class="c" style="padding:10px 14px"><label for="interview-date" style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;cursor:pointer">
+<b style="font-size:16px" onclick="event.preventDefault();RT.editInterview()">Дата собеседования</b>
+<input type="date" aria-label="Дата собеседования" id="interview-date" value="${E(value)}" onclick="if(this.showPicker)try{this.showPicker()}catch(e){}" onchange="RT.changeDate(this)" style="display:block;box-sizing:border-box;min-height:44px;width:155px;max-width:100%;font:inherit;font-size:16px;border-radius:11px;color:var(--rd);background:var(--cd);border:1px solid var(--ln);padding:5px 8px">
+</label>${hint?'<div class="mu" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap"><span>'+(f.kind==='approx'?'≈ ':'')+hint+'</span><button style="margin:0;min-height:40px;font-size:14px;border:none;color:var(--rd)" onclick="RT.changeDate(null)">Убрать дату</button></div>':''}</section>`
+};
+const changeDate=input=>{
+const d=input?.value||null;
+if(input&&!d&&input.validity?.badInput)return;
+if(d&&(!/^\d{4}-\d{2}-\d{2}$/.test(d)||!Number.isFinite(D.idx(d))||D.idx(d)<td())){input.value=pf().exam||'';toast('Выберите сегодняшнюю или будущую дату');return}
+if(d===pf().exam)return;
+const p=P();p.profile={...p.profile,exam:d,kind:d?pf().kind:'exact'};
+p.last=null;
+const saved=sv();R(1);toast(saved===false?'Не удалось сохранить дату':d?'Дата сохранена':'Дата убрана')
 };
 const toggleInterviewStages=button=>{
 const stages=document.getElementById('interview-stages');
 stages.hidden=!stages.hidden;
 button.setAttribute('aria-expanded',String(!stages.hidden));
 };
-const editInterview=()=>{
-ui.pf=1;R(1);
-const input=document.getElementById('pf-d');
-if(input){input.scrollIntoView({block:'center'});input.focus()}
-};
+const editInterview=()=>{const input=document.getElementById('interview-date');if(!input)return;try{input.showPicker()}catch(e){input.focus();input.click()}};
 const form=()=>{const f=pf(),mins=[10,15,20,30,45,60];
 return '<div class="c"><b>Моя цель</b><div class="mu">Программа: Собеседование на Kartę Polaka — единственная программа, для которой есть банк заданий.</div>'
 +'<div style="margin-top:8px"><label>Дата собеседования<br><input type="date" id="pf-d" value="'+(f.exam||'')+'" style="font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)"></label></div>'
@@ -3405,7 +3412,7 @@ s+=r.steps.map((x,i)=>'<div style="margin-top:10px"><span class="mu" style="font
 if(r.wait.length)s+='<div class="mu" style="margin-top:8px">'+r.wait.map(E).join('<br>')+'</div>';
 s+='<details style="margin-top:10px"><summary class="mu">Компетенции (модель PLE)</summary>'+estRows(r)+'<div class="mu" style="margin-top:6px">Цели и веса — рабочие гипотезы, не калибровались. Чтение, аудирование, устная речь и произношение не получают оценок без измерений.</div></details></div>';
 return (ui.pf?form():'')+s};
-return{analytics,run,review,rqInfo:()=>rq(),practiceWeak,weakPractice,loadInfo,grpAll,planSel,settle,route,snap,fin,card,diag:diagRun,save,pfx,diff,P,pf,prof,models,SC,feas,CT,skn,estRows,dueIds,ORD,interviewCard,editInterview,toggleInterviewStages}
+return{analytics,run,review,rqInfo:()=>rq(),practiceWeak,weakPractice,loadInfo,grpAll,planSel,settle,route,snap,fin,card,diag:diagRun,save,pfx,diff,P,pf,prof,models,SC,feas,CT,skn,estRows,dueIds,ORD,dateCard,changeDate,interviewCard,editInterview,toggleInterviewStages}
 })();
 {const rq0=runQuiz;runQuiz=function(l,t,k){const r=rq0.apply(this,arguments);try{RT.P().snap=RT.snap()}catch(e){}return r}}
 {const q1=W.quiz;W.quiz=function(){const z=ui.qz;let h=q1();
@@ -4380,7 +4387,7 @@ const today=todayProgress();
 const stats=today.includes('За сегодня пока нет')&&!progressSaveError?'':today.replace(/^[\s\S]*?<\/h2>/,'<details><summary>Сегодня</summary>').replace(/<\/section>$/,'</details>');
 const progress=RT.interviewCard().replace('</ul>','</ul>'+next+stats);
 const more=before().replace('<b>Мой маршрут</b>','');
-return intro+storyPage().replace('font-size:19px','font-size:17px')+window.placesPanel()+check+progress+'<details class="c"><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
+return intro+RT.dateCard()+storyPage().replace('font-size:19px','font-size:17px')+window.placesPanel()+check+progress+'<details class="c" '+(ui.pf?'open':'')+'><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
 };
 
 for(const key of ['quiz','les','wx']){
