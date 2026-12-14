@@ -118,7 +118,7 @@ function runQuiz(l,t,kind){if(tab!='quiz'&&tab!='rev'&&tab!='wx')ui.from=tab;ui.
 function nq(){const z=ui.qz,q=z.l[z.i];if(q&&q[2])z.o=q[2].map((_,i)=>i).sort(()=>Math.random()-.5);z.a=null}
 function rec2(q,ok,w){const z=ui.qz;if(ok)z.s++;if(z.kind=='diag')S.dq[q[7].id]=[ok?1:0,Date.now()];else{const s=S.st[q[0]]=S.st[q[0]]||[0,0];s[1]++;if(ok)s[0]++;lg(q[0],ok);qr(q,ok);qm(q,ok,z.kind)}if(!ok)S.errs.push({w,r:q[7].correctAnswer,tag:q[5]||q[0],k:q[0],ctx:q[1],id:q[7].id,g:q[7].variantGroup,src:z.kind});sv()}
 function ans(k){const z=ui.qz,q=z.l[z.i];if(z.a!==null)return;z.a=k;rec2(q,k==q[3],q[2][k]);R(1)}
-function nx(){const z=ui.qz;z.i++;tmE('quiz_next',{i:z.i,n:z.l.length});nq();if(z.i>=z.l.length&&z.kind=='diag'){S.diag.push({d:Date.now(),p:Math.round(z.s/z.l.length*100),n:z.l.length});sv()}R()}
+function nx(){const z=ui.qz;z.i++;tmE('quiz_next',{i:z.i,n:z.l.length});nq();if(z.i>=z.l.length&&z.kind=='diag'){S.diag.push({lang:{i:0,k:0,r:[]},d:Date.now(),p:Math.round(z.s/z.l.length*100),n:z.l.length});sv()}R()}
 const diag=(kind='diag')=>{const by={},sn=q=>(S.dq[q[7].id]||[0,0])[1];Q.forEach(q=>(by[q[0]]=by[q[0]]||[]).push(q));const L=Object.values(by);L.forEach(a=>a.sort((x,y)=>sn(x)-sn(y)||Math.random()-.5));const out=[];for(let i=0;out.length<15&&i<80;i++)L.forEach(a=>{if(a[i]&&out.length<15)out.push(a[i])});runQuiz(out.sort(()=>Math.random()-.5),kind==='control'?'Контрольная проверка':'Диагностика',kind)};
 const topic=k=>runQuiz(k=='read'?RQ:Q.filter(q=>q[0]==k),CN[k],'topic');
 function drill(t){if(t=='read')return readQ();const e=[...S.errs].reverse().find(x=>x.g&&(x.g==t||x.tag==t)),g=e?e.g:t,sk=e&&e.id,sc=q=>{const m=S.qm[q[7].id];return m&&m.b>=1?1:0},by=f=>Q.filter(q=>f(q[7])&&q[7].id!=sk).sort((a,b)=>sc(a)-sc(b)||Math.random()-.5),l=[...new Set([...by(i=>i.variantGroup==g),...by(i=>i.subtopic==g),...by(i=>i.topic==t||i.topic==g)])].slice(0,6);runQuiz(l.length?l:Q.filter(q=>q[0]==t).slice(0,6),'Закрепление: '+t,'drill')}
@@ -241,7 +241,7 @@ function im(){
   R();
 }
 W.prog=function(){const sks=[['Грамматика',['gram']],['Чтение',['read']],['История Польши',['hist']],['Символы',['sym']],['География и литература',['geo']],['Традиции',['trad']]].map(([n,c])=>({n,r:SK(c)})),ok=sks.filter(s=>s.r.n>=5),no=sks.filter(s=>s.r.n<5),rw=Object.values(S.words),rd=rw.filter(w=>w.n>0),vo=rd.length>=5,vs=S.st.vocab||[0,0],iv=S.iv,gr={};S.errs.forEach(e=>gr[e.tag]=(gr[e.tag]||0)+1);const rep=Object.entries(gr).sort((a,b)=>b[1]-a[1]).slice(0,4),weak=ok.filter(s=>s.r.c/s.r.n<.6),str=ok.filter(s=>s.r.c/s.r.n>=.8);
-return `<h1>Mój postęp <small class="mu">v1.4</small></h1><div class="c"><b>Уровень A1–B1: не определяется</b><div class="mu">Для уровня нужны задания по всем навыкам (аудирование, письмо, устная речь), оценённые по критериям. Нескольких тестовых вопросов с выбором ответа недостаточно. Здесь показано только реально измеренное.</div></div><div class="c"><b>Проверено:</b> ${ok.map(s=>s.n).concat(vo?['Словарь']:[]).join(', ')||'—'}<br><b>Нет данных:</b> ${no.map(s=>s.n).concat(vo?[]:['Словарь'],['Письмо','Аудирование','Устная речь','Произношение']).join(', ')}<div class="mu">Навык считается проверенным после 5 разных вопросов (словарь — после повторения 5 разных слов). Повторы одного вопроса число не увеличивают.</div></div>
+return `<h1>Mój postęp <small class="mu">v1.4</small></h1><div class="c"><b>Проверено:</b> ${ok.map(s=>s.n).concat(vo?['Словарь']:[]).join(', ')||'—'}<br><b>Нет данных:</b> ${no.map(s=>s.n).concat(vo?[]:['Словарь'],['Письмо','Аудирование','Устная речь','Произношение']).join(', ')}<div class="mu">Навык считается проверенным после 5 разных вопросов (словарь — после повторения 5 разных слов). Повторы одного вопроса число не увеличивают.</div></div>
 <h2>Польский язык</h2>${sr('Грамматика',['gram'])}${sr('Чтение: понимание текста',['read'])}<div class="c"><b>Словарь</b><div class="mu">Слов в словаре: ${rw.length}; повторено хотя бы раз: ${rd.length}; выучено (3+ успешных повторения): ${rw.filter(w=>w.box>=3).length}.${vo&&vs[1]?` Вспомнено по самооценке: ${vs[0]} из ${vs[1]} повторений.`:' Нет данных: нужно повторить 5 разных слов.'}</div></div><div class="c"><b>Письменные ответы</b><div class="mu">Отправлено: ${S.wr.n}; с найденными известными ошибками: ${S.wr.e}. Проверяются лишь 3 конструкции, поэтому качество письма не оценивается.</div></div>
 <h2>История и культура</h2>${sr('История Польши',['hist'])}${sr('Государственные символы',['sym'])}${sr('География и литература',['geo'])}${sr('Традиции и культура',['trad'])}
 <h2>Устное общение</h2><div class="c"><div class="mu">Ответов консулу (набраны текстом): ${iv.a}; найдено известных языковых ошибок: ${iv.e}; фактические вопросы: ${iv.fc} из ${iv.ft} совпали с ожидаемым ответом. Устная речь не записывается и не оценивается — оценки нет.</div></div>
@@ -1003,7 +1003,7 @@ const iA=iAns;iAns=function(){iA();dclr('ia');sv()}}
 /* незаконченная тренировка */
 function rsv(n){const z=ui.qz;if(!z||!z.l)return;S.res={ids:z.l.map(q=>q[7].id),i:z.i+(n?1:0),s:z.s,kind:z.kind,t:z.t,from:ui.from||'home',d:Date.now()};sv()}
 {const q0=runQuiz;runQuiz=function(l,t,k){q0(l,t,k);rsv(0)};const r2=rec2;rec2=function(q,ok,w){r2(q,ok,w);rsv(1)};const n0=nx;nx=function(){n0();const z=ui.qz;if(z&&z.i>=z.l.length){S.res=null;sv()}}}
-function resQ(){const r=S.res;if(!r)return;const l=r.ids.map(QBY);if(l.some(x=>!x)){S.res=null;sv();toast('Тренировку восстановить не удалось');return}ui.from=r.from||'home';ui.qz={l,t:r.t,kind:r.kind,i:Math.min(r.i,l.length),s:r.s,a:null};if(r.i>=l.length&&r.kind=='diag'){S.diag.push({d:Date.now(),p:Math.round(r.s/l.length*100),n:l.length})}if(r.i>=l.length)S.res=null;sv();tab='quiz';nq();R()}
+function resQ(){const r=S.res;if(!r)return;const l=r.ids.map(QBY);if(l.some(x=>!x)){S.res=null;sv();toast('Тренировку восстановить не удалось');return}ui.from=r.from||'home';ui.qz={l,t:r.t,kind:r.kind,i:Math.min(r.i,l.length),s:r.s,a:null};if(r.i>=l.length&&r.kind=='diag'){S.diag.push({lang:{i:0,k:0,r:[]},d:Date.now(),p:Math.round(r.s/l.length*100),n:l.length})}if(r.i>=l.length)S.res=null;sv();tab='quiz';nq();R()}
 const resX=()=>{S.res=null;sv();R(1)};
 const KB={diag:['Диагностика','оценка, не обучение'],topic:['Тренировка',''],adapt:['Тренировка',''],drill:['Тренировка',''],read:['Чтение','']};
 {const q0=W.quiz;W.quiz=function(){const h=q0(),z=ui.qz,k=KB[z&&z.kind]||['Тренировка',''];return h.startsWith('<span class="mu">')?'<span class="bd'+(z.kind=='diag'?' dg':'')+'">'+k[0]+(k[1]?' ('+k[1]+')':'')+'</span>'+h:h}}
@@ -3335,7 +3335,7 @@ const f=pf(),exam=prof().examDate,today=td();
 const date=exam===null?'':(f.kind==='approx'?'≈ ':'')+new Date(exam*864e5).toLocaleDateString('ru-RU',{timeZone:'UTC'});
 const workedOnTopics=LS.progAll().done>0||Object.values(S.ah||{}).some(attempts=>attempts.some(a=>a[3]==='topic'));
 const stages=[
-  ['Диагностика',S.diag.length>0,'dgStart()'],
+  ['Диагностика',S.diag.some(x=>!x.lang||x.lang.done),'dgStart()'],
   ['Работа по темам',workedOnTopics,"go('learn')"],
   ['Составлен рассказ о себе и семье',!!window.hasSavedStory?.()||!!window.hasBio?.(),"stBegin()"],
   ['Проверка',!!P().interviewCheck,"diag('control')"],
@@ -3591,7 +3591,7 @@ return h.replace('<h1>Mój dzień</h1>',hero+'<h2>Mój dzień</h2>')}}
 const toolsHtml=()=>{let wd=0,nw=0,dq=0,li={need:0,problem:0},rt={todaySk:0};try{dq=RT.dueIds().length;li=RT.loadInfo();rt=RT.rqInfo()}catch(e){}try{wd=vdue().length;nw=Object.values(S.vocab).filter(x=>x.st=='new'&&x.due<=Date.now()).length}catch(e){}
 return {
  prep:'<div class="c"><b>Подготовка к собеседованию</b><br><button class="p" onclick="go(\'my\')">Moje odpowiedzi</button><button onclick="go(\'au\')">Понимание на слух</button><button onclick="go(\'gr\')">Gotowość do rozmowy</button></div>',
- diag:'<div class="c"><b>Диагностика</b><div class="mu">Короткая проверка, по которой маршрут подбирает темы. Уровень не присваивается.</div><button class="p" onclick="dgStart()">Начать диагностику</button></div>',
+ diag:'<div class="c"><b>Диагностика</b><div class="mu">Проверим темы курса и пять языковых навыков по шкале A1–C2.</div><button class="p" onclick="dgStart()">Начать диагностику</button></div>',
  words:'<div class="c"><b>Слова</b><button class="p" onclick="wxStart()">Повторить слова'+(wd?' ('+wd+')':'')+'</button>'+(nw?'<button onclick="wxStart()">Изучить новые слова ('+nw+')</button>':'')+'</div>',
  rev:'<div class="c"><b>Повторение</b>'+(dq?'<div class="mu">На сегодня запланировано навыков — '+rt.todaySk+' (около '+rt.min+' мин). '+(li.allow?'К новым темам можно переходить.':'Сначала закрепим пройденное.')+'</div><button class="p" onclick="RT.review()">Повторение по расписанию</button>':'<div class="mu">Сейчас по расписанию ничего не назначено.</div>')+(li.problem?'<button onclick="RT.practiceWeak()">Дополнительная практика: проблемные навыки ('+li.problem+'). Это не срок проверки</button>':'')+'</div>',
  mine:'<div class="c"><b>Мой рассказ</b><div class="mu">Всё, что вы рассказали о себе и семье, становится заданиями: пропущенное слово, диктант, перевод, вопросы собеседования.</div><button class="p" onclick="go(\'mt\')">Тренировка по моему рассказу</button><button onclick="stBegin()">Составить рассказ о себе и семье</button></div>',
@@ -4352,7 +4352,7 @@ W.home=()=>{
 const pending=pendingHome(), diag=S.res?.kind==='diag'&&S.res.i<S.res.ids.length;
 const hello=CC.html({key:'home',characterId:'bobr',emotion:'happy',message:'Witaj! Вместе подготовимся к собеседованию на Карту Поляка. Потренируем польский и поговорим об истории и культуре Польши.'});
 const intro='<h1 style="letter-spacing:.14em;font-size:25px;margin:0;text-align:center;border-bottom:4px solid var(--rd);padding:5px 0 8px">POLONIA</h1>'+hello;
-const check=diag?'':'<button style="width:100%;text-align:left;margin:0;font-weight:600;padding:13px 14px" onclick="'+(diag?'resQ()':'dgStart()')+'">'+(diag?'Продолжить диагностику':S.diag.length?'Пройти диагностику ещё раз':'Оценить свой польский в диагностике')+' <span style="color:var(--rd)">→</span></button>';
+const check=diag?'':'<button style="width:100%;text-align:left;margin:0;font-weight:600;padding:13px 14px" onclick="'+(diag?'resQ()':'dgStart()')+'">'+(diag?'Продолжить диагностику':part()?'Продолжить диагностику':S.diag.length?'Пройти диагностику ещё раз':'Оценить свой польский в диагностике')+' <span style="color:var(--rd)">→</span></button>';
 let next=pending;
 if(!next){const step=RT.route().steps.find(x=>x.y!=='diag'&&x.f&&x.b);
 if(step)next='<div style="margin-top:6px"><b>'+E(step.t)+'</b><br><button class="p" onclick="'+E(step.f).replace(/"/g,'&quot;')+'">'+E(step.b)+'</button></div>'}
@@ -4369,6 +4369,80 @@ for(const key of ['quiz','les','wx']){
  return h+bioPractice(i)}
 }
 }
+const bands=['A1','A2','B1','B2','C1','C2'], skills=['Чтение','Аудирование','Письмо','Монолог','Диалог'];
+const tasks=[
+['Sklep jest dziś otwarty od dziewiątej do piętnastej.','Во сколько магазин закрывается?','В 15 часов|В 9 часов|В 17 часов','Mam dwie siostry i jednego brata.','Сколько у говорящего сестёр?','Одна|Две|Три','Представьтесь в двух фразах','Назовите город и страну','Jak masz na imię? A ty?','простые слова и короткие фразы','Mam na imię Ola. Mieszkam w Polsce, w Łodzi. A jak ty masz na imię?'],
+['Bilet ulgowy przysługuje uczniom po okazaniu legitymacji.','Как школьнику получить скидку?','Купить заранее|Прийти с родителями|Показать ученический билет','Zamiast w środę spotkajmy się w piątek o tej samej porze.','Что изменилось?','День встречи|Время суток|Место','Пригласите друга на встречу, укажите день и место','Расскажите о своих планах на выходные','Czy możemy spotkać się w sobotę? Предложите другое время.','несколько связанных фраз о знакомой ситуации','W sobotę pracuję. Może spotkamy się w niedzielę o drugiej w parku?'],
+['Choć początkowo miałem zostać w Krakowie tylko na lato, dostałem ciekawą pracę i ostatecznie wynająłem mieszkanie na rok.','Почему рассказчик задержался?','Захотел отдохнуть|Нашёл работу|Ждал друзей','Nie zdążyłam na pociąg, więc zadzwoniłam do cioci, żeby nie czekała na mnie na dworcu.','Зачем она позвонила?','Попросить встретить|Заказать билет|Предупредить об опоздании','Опишите случай, когда пришлось менять планы','Объясните, почему вы изучаете польский','Co zrobisz, jeśli spóźnisz się na pociąg? Уточните время следующего рейса.','связный рассказ с причиной и последствиями','Spóźniłam się, bo autobus utknął w korku. Kupię nowy bilet. Kiedy odjeżdża następny pociąg?'],
+['Praca zdalna pozwala oszczędzić czas. Trudno jednak uznać ją za rozwiązanie uniwersalne, skoro część zespołu dopiero uczy się zawodu i potrzebuje stałego wsparcia.','Какое ограничение видит автор?','Цена оборудования|Долгая дорога|Нужды новичков','Nie twierdzę, że remont był zbędny. Mam jedynie zastrzeżenia do tego, że rozpoczęto go w szczycie sezonu.','Что критикует говорящий?','Стоимость|Срок начала|Саму идею','Сравните два формата обучения и обоснуйте выбор','Назовите плюсы и минусы удалённой работы','Praca zdalna jest dobra dla każdego. Возразите и предложите компромисс.','аргументы, контраргумент и конкретный пример','Choć praca zdalna oszczędza czas, nowym osobom trudniej uzyskać pomoc. Proponuję więc dwa dni w biurze.'],
+['Zapewnieniom o otwartości konsultacji trudno odmówić rozmachu. Szkoda tylko, że termin zgłaszania uwag upłynął, zanim mieszkańcy poznali treść projektu.','Что подразумевает автор?','Открытость была формальной|Обсуждение затянулось|Жители одобрили проект','Gdyby o skuteczności reformy świadczyła liczba powołanych komisji, moglibyśmy już świętować.','В чём ирония?','Комиссий мало|Реформа завершена|Активность подменяет результат','Напишите сдержанную жалобу о формальности консультаций','Объясните разницу между отчётностью и результатом','Przecież każdy mógł się wypowiedzieć. Оспорьте довод дипломатично.','точная формулировка скрытого противоречия с соблюдением регистра','Formalnie tak, jednak trudno mówić o świadomym udziale, skoro projekt udostępniono dopiero po zamknięciu konsultacji.'],
+['Kronikarz milczy o klęsce. Czyżby umknęła jego uwadze? Raczej to my, przywykli do wymowy słów, zbyt rzadko pytamy, komu służy ich brak.','Куда автор смещает внимание?','К памяти летописца|К выгоде от умолчания|К датировке поражения','Nie tyle odmawiam mu racji, ile wzdragam się przed łatwością, z jaką z trafnego skądinąd spostrzeżenia czyni prawidło bez wyjątków.','Что оспаривает говорящий?','Абсолютизацию наблюдения|Фактическую точность|Право на мнение','Передайте мысль о выборочности памяти в нейтральном и ироническом стиле','Разграничьте умолчание, забывчивость и намеренное искажение','Milczenie zawsze oznacza zgodę. Признайте частный случай и опровергните обобщение.','смысловые оттенки, свободная смена регистра и точные оговорки','O ile w głosowaniu milczenie bywa poczytywane za zgodę, o tyle w obliczu nacisku świadczy nieraz jedynie o tym, jak kosztowny byłby sprzeciw.']
+];
+const right=[[0,2,1,2,0,1],[1,0,2,1,2,0]];
+const current=()=>S.diag.at(-1)?.lang;
+const part=()=>current()&&!current().done;
+const resumeLang=()=>{tab='langDiag';R()};
+const launch=window.dgStart,originalDiag=RT.diag;
+const ongoing=()=>{if(part()){resumeLang();return true}if(S.res?.kind==='diag'){resQ();return true}return false};
+window.dgStart=()=>{if(!ongoing())launch()};
+RT.diag=()=>{if(!ongoing())originalDiag()};
+const explanations=[
+['«Do piętnastej» означает «до 15 часов».','«Po okazaniu» означает «при предъявлении».','«Dostałem ciekawą pracę» объясняет причину.','«Potrzebuje stałego wsparcia» означает «нуждается в постоянной поддержке».','Срок истёк до публикации проекта, поэтому автор иронизирует.','«Komu służy ich brak» означает «кому выгодно отсутствие этих слов».'],
+['«Dwie siostry» означает «две сестры».','«O tej samej porze» означает «в то же время».','Она попросила тётю не ждать на вокзале, так как опоздала на поезд.','«Rozpoczęto go w szczycie sezonu» означает «его начали в разгар сезона».','Количество комиссий ещё не доказывает успех реформы.','«Prawidło bez wyjątków» означает «правило без исключений».']];
+const summaryLang=d=>'<h2>Итоги диагностики</h2><p>Задания курса · '+d.p+'%</p><div class="c">'+skills.map((s,i)=>'<p><b>'+s+'</b> · '+(d.lang.r[i]||'нет оценки')+(i>1?' (самооценка)':'')+'</p>').join('')+'<div class="mu">Это учебный ориентир по отдельным заданиям. Для подтверждения уровня нужна более полная проверка.</div></div>';
+window.ldAct=(v)=>{
+const d=current();if(!d||d.done)return;
+const i=d.i,k=d.k;
+if(v==='skip'){if(!d.r[i])d.r[i]=null;d.i++;d.k=0}
+else if(v==='next'&&d.answer!=null){if(i<2){if(d.answer===right[i][k])d.r[i]=bands[k];if(d.answer===right[i][k]&&k<5)d.k++;else{d.i++;d.k=0}}else return}
+else if(i>=2&&v==='show'){d.show=true;R(1);return}
+else if(i>=2&&d.show&&(v==='yes'||v==='no')){if(v==='yes')d.r[i]=bands[k];if(v==='yes'&&k<5)d.k++;else{d.i++;d.k=0}}
+else if(i<2&&Number.isInteger(v)&&d.answer==null){d.answer=v;sv();R(1);return}
+else return;
+delete d.answer;delete d.show;delete d.draft;if(d.i===5)d.done=true;sv();R()
+};
+window.ldPlay=()=>sp(tasks[current().k][3]);
+window.ldWrite=t=>{current().draft=t};
+const samples=[
+['Mam na imię Ola. Jestem z Polski.','Mieszkam w Łodzi, w Polsce.'],
+['Zapraszam cię w sobotę do parku o piątej.','W sobotę spotkam się z Kasią, a w niedzielę odpocznę.'],
+['Musiałam zmienić plany, bo odwołano mój lot. Zamiast lecieć, pojechałam pociągiem.','Uczę się polskiego, ponieważ chcę poznać historię rodziny i czytać listy babci.'],
+['Zajęcia online oszczędzają czas, ale w klasie łatwiej o rozmowę. Wybieram kurs stacjonarny, bo zależy mi na wymowie.','Pracując z domu, unikam dojazdów. Trudniej mi jednak oddzielić pracę od odpoczynku, zwłaszcza gdy wieczorem przychodzą wiadomości.'],
+['Zwracam się z prośbą o ponowne otwarcie konsultacji. Publikacja projektu po terminie zgłoszeń uniemożliwiła mieszkańcom merytoryczną ocenę.','Sprawozdanie opisuje działania, lecz samo nie dowodzi ich skuteczności. Liczba szkoleń niewiele mówi o tym, czy uczestnicy zdobyli nowe umiejętności.'],
+['Pamięć zachowuje jedynie część wydarzeń. Jakże uprzejmie omija akurat te, które stawiają nas w złym świetle!','Zapomnieć można mimowolnie. Przemilczenie sugeruje wybór, choćby podyktowany taktem. Czym innym jest przypisanie komuś słów, których nigdy nie wypowiedział.']];
+const lb=(v,t)=>'<button onclick="ldAct(\''+v+'\')">'+t+'</button>';
+W.langDiag=()=>{
+const d=current();if(!d)return W.home();
+if(d.done)return summaryLang(S.diag.at(-1))+'<button class="p" onclick="go(\'home\')">К моему маршруту</button>';
+const i=d.i,k=d.k,t=tasks[k];
+let h='<h1>Диагностика</h1><b>'+skills[i]+' · '+bands[k]+'</b><p class="mu">Задания курса выполнены. Проверим пять языковых навыков от простого к сложному.</p>';
+if(i<2){const j=i*3,a=t[j+2].split('|'),r=right[i][k];
+h+='<div class="c">'+(i?'<button onclick="ldPlay()">🔊 Послушать</button>':'<p lang="pl">'+t[0]+'</p>')+'<b>'+t[j+1]+'</b></div>';
+if(d.answer==null)h+=a.map((x,n)=>'<button class="o" onclick="ldAct('+n+')">'+x+'</button>').join('');
+else return h+'<div class="c" role="status"><b>'+(d.answer===r?'Верно!':'Ваш ответ · '+a[d.answer])+'</b><p>Правильный ответ · '+a[r]+'</p><span lang="pl">'+t[j]+'</span><p>'+explanations[i][k]+'</p></div>'+lb('next','Дальше')
+}else{
+h+='<div class="c">'+t[4+i]+'<p class="mu">'+(i===2?'Напишите по-польски.':'Ответьте вслух по-польски.')+'</p>'+(i===2?'<textarea oninput="ldWrite(this.value)">'+E(d.draft||'')+'</textarea>':'')+'</div>';
+if(d.show)return h+'<div class="c"><b>Пример ответа по теме</b><p>'+(i===4?t[10]:samples[k][i-2])+'</p>Получилось самостоятельно? Критерий — '+t[9]+'.</div>'+lb('yes','Да, самостоятельно')+lb('no','Пока с помощью');
+h+=lb('show','Сравнить с примером')
+}
+return h+lb('skip','Пропустить навык')
+};
+const qPrev=W.quiz;
+W.quiz=()=>{const z=ui.qz;if(z?.kind==='diag'&&z.i>=z.l.length&&current())return W.langDiag();let h=qPrev();if(z&&z.a!=null&&z.l[z.i]?.[2]){const q=z.l[z.i];h=h.replace(/(<button class="o [^"]*" onclick="ans\(\d+\)">[\s\S]*?<\/button>)+/,'<div role="status" class="c">Ваш ответ · '+E(q[2][z.a])+'<br>Правильный ответ · <b>'+E(q[2][q[3]])+'</b></div>')}return h};
+const pPrev=W.prog;W.prog=()=>{let h=pPrev();const d=S.diag.slice().reverse().find(x=>x.lang?.done);return d?h.replace('</h1>','</h1>'+summaryLang(d)):h};
+
+window.copyFault=async b=>{
+const t=b.previousElementSibling,st=b.nextElementSibling;
+try{await navigator.clipboard.writeText(t.value);st.textContent='Скопировано. Отправьте сообщение автору курса в личку.'}catch(e){t.focus();t.select();st.textContent='Выберите «Скопировать» и отправьте сообщение автору курса.'}
+};
+const fault=id=>'<details style="margin:14px 0"><summary style="color:var(--rd);cursor:pointer">Сообщить об ошибке</summary><p class="mu">Опишите проблему без личных данных. Скопируйте текст и отправьте автору курса в личку.</p><textarea aria-label="Сообщение об ошибке" rows="4">Polonia · v21 · '+E(String(id))+'\nЧто нужно исправить?\n</textarea><button onclick="copyFault(this)">Скопировать сообщение</button><div role="status"></div></details>';
+for(const key of ['quiz','les','langDiag','wx']){
+const old=W[key];W[key]=function(){
+const h=old(),z=ui.qz,d=current();
+if(key==='quiz'&&z?.kind==='diag'&&z.i>=z.l.length&&d)return h;
+const id=key==='langDiag'?d?.done?'Итог диагностики':skills[d.i]+' '+bands[d.k]:key==='quiz'?z?.l[z.i]?.[7]?.id:key==='les'?'Урок '+(ui.ls?.id||ui.ls?.L?.id||'')+' · шаг '+(1+(ui.ls?.i||0)):'Словарь · '+(1+(ui.wx?.i||0));
+return id?h+fault(id):h
+}}
 const pilot={
   account:null, revision:0, stories:{}, pending:null, sending:null, blocked:false,
   source:null, legacy:null, message:'', cacheFailed:false
