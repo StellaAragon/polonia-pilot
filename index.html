@@ -18,7 +18,7 @@ dialog.plPopup{width:min(88vw,395px);max-height:75dvh;box-sizing:border-box;back
 .plPopup::backdrop{background:#130d1b60}
 .plPopup .plClose{float:right;margin:0 0 5px 8px;font-size:26px;min-width:44px;padding:0}
 #plTerm{display:block;font-size:26px;line-height:1.25;padding-top:6px;color:var(--rd)}
-.plMeaning{font-size:21px;line-height:1.4;margin:10px 0}.plSounds{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.plSounds button{margin:0;font-size:16px}</style></head><body><main id="m"></main><nav></nav>
+.plMeaning{font-size:21px;line-height:1.4;margin:10px 0}.plSounds{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.plSounds button{margin:0;font-size:16px}.bookGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,46%),1fr));gap:12px;margin:14px 0}.bookGrid .cover{background:linear-gradient(90deg,#0003 4%,#ffffff22 5%,transparent 8%),var(--book);color:white;display:flex;flex-direction:column;align-items:start;text-align:left;border-radius:4px 13px 13px 4px;margin:0;padding:17px 12px 14px 19px;min-height:205px;overflow-wrap:anywhere;gap:10px;box-shadow:0 4px 7px #0002}.cover strong{font: bold 22px/1.1 Georgia,serif;max-width:100%}.cover small,.cover span{font-size:13px}.cover span{margin-top:auto;border-top:1px solid #fff6;padding-top:8px;width:100%}.libLink{width:100%;text-align:left;background:#283947;color:white;padding:16px}.libLink span{float:right}.libLink small{display:block;margin-top:4px;color:#ffe7bb}.artSet{display:flex;overflow:auto;gap:10px;scroll-snap-type:x mandatory}.artSet figure{box-sizing:border-box;flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-wrap:anywhere;margin:10px 0}.artSet img{display:block;max-height:240px;width:100%;object-fit:contain;border-radius:9px;margin-bottom:7px}.artSet a{color:var(--rd)}.artSet figcaption{font-size:12px}</style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
 <script>window.addEventListener('error',function(e){if(!document.querySelector('main')?.innerText){document.querySelector('main').textContent='POLONIA · '+e.message+' ('+e.lineno+', '+e.colno+')'}})</script>
@@ -4443,6 +4443,220 @@ if(key==='quiz'&&z?.kind==='diag'&&z.i>=z.l.length&&d)return h;
 const id=key==='langDiag'?d?.done?'Итог диагностики':skills[d.i]+' '+bands[d.k]:key==='quiz'?z?.l[z.i]?.[7]?.id:key==='les'?'Урок '+(ui.ls?.id||ui.ls?.L?.id||'')+' · шаг '+(1+(ui.ls?.i||0)):'Словарь · '+(1+(ui.wx?.i||0));
 return id?h+fault(id):h
 }}
+const shelf=[["Pan Tadeusz","Adam Mickiewicz","Эпическая поэма","Litwo! Ojczyzno moja! ty jesteś jak zdrowie;","Литва! Родина моя! Ты словно здоровье.","Литва|родина|моя|ты|есть|как|здоровье","Litwo и Ojczyzno — звательный падеж. Так поэт обращается к родине.","Poeta tęskni za ojczyzną. Porównuje ją do zdrowia, bo często doceniamy je dopiero wtedy, gdy je tracimy.","Поэт тоскует по родине. Он сравнивает её со здоровьем, ведь мы часто начинаем ценить его, лишь когда теряем.","Do czego poeta porównuje ojczyznę?","Do zdrowia|Do rzeki|Do domu",0,"pan-tadeusz"],["Kordian","Juliusz Słowacki","Драма","Wierzcie mi! wierzcie, ludzie! jam jest wielki, mocny.","Верьте мне! Верьте, люди! Я велик и силён.","верьте|мне|верьте|люди|я|есть|великий|сильный","Jam jest — поэтическая форма. Сегодня обычно говорят jestem.","Kordian mówi do ludzi. Prosi ich, żeby mu uwierzyli. Czuje, że ma wielką siłę.","Кордиан обращается к людям. Он просит их поверить ему. Он чувствует в себе огромную силу.","O co prosi Kordian?","O ciszę|Żeby mu uwierzyli|O czas",1,"kordian"],["Quo vadis","Henryk Sienkiewicz","Исторический роман","Petroniusz miał dla niego pewną słabość, graniczącą z przywiązaniem…","Петроний питал к нему некоторую слабость, граничащую с привязанностью…","Петроний|имел|для|него|некоторую|слабость|граничащую|с|привязанностью","Mieć do kogoś słabość — питать к кому-то слабость. У автора встречается вариант с dla.","Petroniusz lubi młodego Marka. To uczucie jest silniejsze niż zwykła sympatia.","Петронию нравится молодой Марк. Это чувство сильнее обычной симпатии.","Co czuje Petroniusz?","Strach|Gniew|Sympatię",2,"quo-vadis"],["Potop","Henryk Sienkiewicz","Исторический роман","Był na Żmudzi ród możny Billewiczów, od Mendoga się wywodzący, wiele skoligacony i w całym Rosienskiem nad wszystkie inne szanowany.","Жил в Жемайтии могущественный род Биллевичей, восходивший к Миндовгу, связанный родством со многими семьями и самый почитаемый во всей Россиенской земле.","был|в|Жемайтии|род|могущественный|Биллевичей|от|Миндовга|возвратная частица|берущий начало|много|связанный родством|и|во|всём|Россиенском крае|сверх|все|другие|уважаемый","Wywodzić się od kogoś — вести свой род от кого-либо. После od нужен родительный падеж.","Na Żmudzi żyła rodzina Billewiczów. Ludzie w całej okolicy bardzo ją szanowali.","В Жемайтии жила семья Биллевичей. Люди во всей округе очень её уважали.","Gdzie żyli Billewiczowie?","Na Żmudzi|W Rzymie|W Krakowie",0,"https://wolnelektury.pl/media/book/pdf/potop.pdf#page=3"],["Krzyżacy","Henryk Sienkiewicz","Исторический роман","W Tyńcu, w gospodzie pod „Lutym Turem“, należącej do opactwa, siedziało kilku ludzi, słuchając opowiadania wojaka bywalca…","В Тынце, в принадлежавшем аббатству трактире «Лютый тур», сидело несколько человек, слушая рассказ бывалого воина…","в|Тынце|в|трактире|под|лютым|туром|принадлежавшем|к|аббатству|сидело|несколько|людей|слушая|рассказ|воина|бывалого человека","Słuchając — «слушая». Słuchać требует родительного падежа, поэтому opowiadania.","W gospodzie siedzi kilka osób. Słuchają człowieka, który wiele widział i teraz opowiada o swoich przygodach.","В трактире сидят несколько человек. Они слушают человека, который многое повидал и теперь рассказывает о своих приключениях.","Kogo słuchają ludzie?","Króla|Wojaka|Poety",1,"https://pl.wikisource.org/wiki/Krzy%C5%BCacy_%28Sienkiewicz%2C_1900%29/Cz%C4%99%C5%9B%C4%87_pierwsza/I"],["Chłopi","Władysław Reymont","Роман · Осень","— Niech będzie pochwalony Jezus Chrystus!\n— Na wieki wieków, moja Agato, a dokąd to wędrujecie, co…","— Слава Иисусу Христу!\n— Во веки веков, моя Агата. А куда это вы путь держите, а…","пусть|будет|прославлен|Иисус|Христос|на|веки|веков|моя|Агата (обращение)|а|куда|это|вы идёте|а","Dokąd спрашивает о направлении, а gdzie — о месте. Agato — обращение к Агате.","Agata jest w drodze. Ktoś ją wita i pyta, dokąd idzie.","Агата в пути. Кто-то приветствует её и спрашивает, куда она идёт.","O co pyta rozmówca?","O wiek|O pogodę|O cel drogi",2,"https://wolnelektury.pl/katalog/lektura/chlopi/motyw/podroz/"],["Kronika polska","Gall Anonim","Хроника · польский перевод","Był mianowicie w mieście Gnieźnie, które po słowiańsku znaczy tyle co „gniazdo”, książę imieniem Popiel, mający dwóch synów…","В городе Гнезно, чьё название по-славянски означает «гнездо», жил князь по имени Попель, у которого было два сына…","был|а именно|в|городе|Гнезно|которое|по|по-славянски|значит|столько|что|гнездо|князь|по имени|Попель|имеющий|двух|сыновей","Tyle co здесь означает «то же, что». Imieniem вводит имя человека.","Książę Popiel mieszkał w Gnieźnie. Miał dwóch synów. Kronikarz łączy nazwę miasta ze słowem „gniazdo”.","Князь Попель жил в Гнезно. У него было два сына. Летописец связывает название города со словом «гнездо».","Ilu synów miał Popiel?","Dwóch|Trzech|Czterech",0,"https://www.loustrzyki.edu.pl/przedmioty/historia/materialy_edu/klasa_1/gall.htm"],["De revolutionibus orbium coelestium","Mikołaj Kopernik","Научный труд · польский перевод","Najprzód uważać mamy, że świat jest kulisty…","Прежде всего мы должны принять во внимание, что мир имеет форму шара…","прежде всего|принимать во внимание|мы должны|что|мир|есть|шарообразный","Mamy + инфинитив выражает необходимость. В современном польском порядок слов обычно mamy uważać.","Kopernik zaczyna od pytania o kształt świata. Pisze, że świat ma kształt kuli.","Коперник начинает с вопроса о форме мира. Он пишет, что мир имеет форму шара.","Jaki kształt ma świat w tym fragmencie?","Koła|Kuli|Kwadratu",1,"https://pl.wikisource.org/wiki/Strona%3APL_Miko%C5%82aja_Kopernika_Toru%C5%84czyka_O_obrotach_cia%C5%82_niebieskich_ksi%C4%85g_sze%C5%9B%C4%87.djvu/107"]];
+let lib={p:{},marks:{},words:{},last:null},custom=null,idx=0;
+try{const saved=JSON.parse(localStorage.getItem('poloniaLibrary1'));if(saved?.p&&saved.marks&&saved.words)lib=saved}catch{}
+const persist=()=>{try{localStorage.setItem('poloniaLibrary1',JSON.stringify(lib))}catch{toast('Не удалось сохранить место чтения на устройстве')}};
+const lbBtn=(act,label,cl='')=>'<button class="'+cl+'" onclick="'+act+'">'+label+'</button>';
+const palette=['#78314b','#24485b','#885222','#31594e','#394276','#815130','#513e58','#224866'];
+const cover=(b,i)=>'<button class="cover" onclick="bookGo('+i+')"><small>'+E(b[1])+'</small><strong>'+E(b[0])+'</strong><small>'+E(b[2])+'</small><span>'+(lib.p[i]?.done?'✓ Прочитано':lib.p[i]?'Продолжить · '+(lib.p[i].n+1)+'/3':'Читать →')+'</span></button>';
+const readBefore=W.read;
+W.read=()=>{let h=readBefore();return !ui.tx&&!ui.rm?h.replace('</h1>','</h1><button class="libLink" onclick="go(\'shelf\')"><b>Biblioteka</b> · Библиотека <span>→</span><small>8 отрывков из раздела «Культура»</small></button>'):h};
+W.shelf=()=>'<h1>Biblioteka</h1><p class="mu">Польская классика · отрывки с переводом и заданиями</p>'+
+(lib.last!=null&&!lib.p[lib.last]?.done?lbBtn('bookGo('+lib.last+')','Продолжить · '+shelf[lib.last][0],'p'):'')+
+lbBtn("go('music')",'♫ Музыка')+lbBtn("go('regions')",'Регионы · Костюмы и ремёсла')+'<div class="bookGrid">'+shelf.map((b,i)=>cover(b,i).replace('class="cover"','class="cover" style="--book:'+palette[i]+'"')).join('')+'</div>'+
+'<details class="c"><summary>Закладки · '+Object.keys(lib.marks).length+'</summary>'+Object.keys(lib.marks).map(k=>{let [i,n]=k.split('-');return lbBtn('bookGo('+Number(i)+','+Number(n)+')',shelf[i][0]+' · '+(+n+1))}).join('')+'</details>'+
+'<details class="c"><summary>Слова из книг · '+Object.keys(lib.words).length+'</summary>'+Object.entries(lib.words).map(([k,v],i)=>'<p>'+wordMarkup(k)+' · '+E(v)+' '+lbBtn('bookDrop('+i+')','Удалить')+'</p>').join('')+'</details>'+
+'<details class="c"><summary>Открыть свой текст (.txt)</summary><p class="mu">Польский текст UTF-8 до 2 МБ. Доступен до перезагрузки. Для онлайн-перевода выбранное слово передаётся сервису перевода.</p><input style="max-width:100%" type="file" accept=".txt,text/plain" onchange="bookFile(this)"></details>'+(custom?lbBtn('bookGo(-1)','Вернуться к своему тексту'):'');
+window.bookDrop=i=>{delete lib.words[Object.keys(lib.words)[i]];persist();R(1);const el=document.querySelector('.bookGrid + details + details');if(el)el.open=true};
+window.bookFile=async el=>{try{const f=el.files[0];if(!f)return;if(f.size>2097152)throw Error();const t=(await f.text()).trim();if(!t)throw Error();custom={title:f.name,pages:t.match(/[\s\S]{1,850}(?:\s+|$)|[\s\S]{1,850}/g),n:0};bookGo(-1)}catch{toast('Выберите непустой текстовый файл до 2 МБ')}};
+window.bookGo=(i,n)=>{idx=i;if(i<0){if(!custom)return;custom.n=n??custom.n}else{const p=lib.p[i]??={n:0};p.n=n??p.n;lib.last=i;persist()}go('reader')};
+window.bookMark=()=>{const k=idx+'-'+lib.p[idx].n;if(lib.marks[k])delete lib.marks[k];else lib.marks[k]=1;persist();R(1)};
+window.bookAnswer=j=>{const p=lib.p[idx];p.a=j;p.done=true;persist();R(1)};
+window.bookRetry=()=>{delete lib.p[idx].a;persist();R(1)};
+const pageText=()=>idx<0?custom.pages[custom.n]:shelf[idx][lib.p[idx].n?7:3];
+window.bookSpeak=()=>sp(pageText());
+window.bookTerm=(el,j)=>{const w=el.textContent,ru=j<0?null:shelf[idx][5].split('|')[j];openPL(w,ru);const box=document.querySelector('dialog.plPopup[open]');if(!box)return;
+const b=document.createElement('button');b.textContent='Сохранить слово';b.onclick=()=>{const v=box.querySelector('.plMeaning').textContent;if(!v||box.querySelector('.plNet button')?.textContent==='Перевести слово'||v.startsWith('Перевожу'))return toast('Сначала получите перевод');lib.words[w]=v;persist();b.textContent='✓ В словаре'};box.appendChild(b)};
+W.reader=()=>{
+if(idx<0?!custom:!lib.p[idx])return W.shelf();
+const b=shelf[idx],p=b?lib.p[idx]:custom,n=p.n,N=b?3:p.pages.length;
+let h=lbBtn("go('shelf')",'← Библиотека')+(b?lbBtn('bookMark()',lib.marks[idx+'-'+n]?'✓ В закладках':'＋ Закладка'):'')+
+'<h1 style="overflow-wrap:anywhere">'+E(b?b[0]:p.title)+'</h1><div class="mu">'+(b?b[1]+' · ':'')+(n+1)+' / '+N+'</div>';
+if(b&&n===2){let opts=b[10].split('|');return h+'<h2>'+b[9]+'</h2>'+opts.map((x,j)=>p.a==null?lbBtn('bookAnswer('+j+')',x,'o'):'').join('')+(p.a!=null?'<section class="c" role="status"><b>'+(p.a===b[11]?'Верно!':'Ваш ответ · '+opts[p.a])+'</b><p>Правильный ответ · '+opts[b[11]]+'</p>'+b[8]+'</section>'+lbBtn('bookRetry()','Ещё раз')+lbBtn("go('shelf')",'К другим книгам','p'):'')+lbBtn('bookGo('+idx+',0)','К отрывку')}
+let j=0;const body=wordMarkup(pageText()).replaceAll('openPL(this.textContent)',()=> 'bookTerm(this,'+(b&&!n?j++:-1)+')');
+h+='<div class="c"><b>'+(b?(n?'Объяснение простыми словами · A2–B1':idx>5?'Польский перевод · отрывок':'Оригинал · отрывок'):'Мой текст')+'</b><p class="mu">Нажмите на слово для перевода и озвучки</p><p lang="pl" style="font:22px/1.85 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere">'+body+'</p>'+lbBtn('bookSpeak()','🔊 Послушать')+(b?'<details><summary>Перевод на русский</summary><p>'+b[n?8:4]+'</p></details>':'')+'</div>';
+if(b&&!n)h+='<details class="c"><summary>Подсказка по грамматике</summary><p>'+b[6]+'</p></details>';
+return h+(n?lbBtn('bookGo('+idx+','+(n-1)+')','← Назад'):'')+(n<N-1?lbBtn('bookGo('+idx+','+(n+1)+')',b?(n?'Проверить себя':'Упрощённый текст'):'Дальше','p'):'')+(b?'<p><a style="color:var(--rd)" target="_blank" rel="noopener noreferrer" href="'+(b[12].startsWith('https')?b[12]:'https://wolnelektury.pl/katalog/lektura/'+b[12]+'.html')+'">Источник отрывка ↗</a></p>':'')
+};
+const tunes=[["Fryderyk Chopin · Mazurek a-moll op. 7 nr 2","Christoph Zbinden · CC BY 3.0","Прислушайтесь к акцентам на второй и третьей долях.","Chopin_-_Mazurka_in_A_minor,_Op._7_no._2.ogg","d/d9"],["Fryderyk Chopin · Polonez cis-moll op. 26 nr 1","Xuan He · CC0","Сравните торжественное начало полонеза с более лёгким движением мазурки.","Chopin_-_Polonaise-op-26-no-1.ogg","4/42"],["Hejnał mariacki","Szczebrzeszynski · Public domain","Дослушайте сигнал с башни Мариацкого костёла до внезапного обрыва.","Cracow_trumpet_signal.ogg","a/ac"],["Mazurek Dąbrowskiego","Orkiestra Polskiego Radia · 1939 · Public domain","Инструментальная запись польского гимна. Попробуйте напеть первую строку.","Mazurek_Dąbrowskiego_(1939;_instrumental).ogg","2/21"]];
+let playing=null;
+window.listenTune=async(b,i)=>{
+const el=b.parentNode.querySelector('audio');if(playing&&playing!==el)playing.pause();
+playing=el;el.currentTime=0;el.hidden=false;
+try{await el.play()}catch{b.nextElementSibling.textContent=' Откройте запись по ссылке ниже.'}
+};
+window.tuneStart=el=>{if(playing&&playing!==el)playing.pause();playing=el};
+const tuneCard=i=>{const [name,by,desc,file,path]=tunes[i],f=encodeURIComponent(file),url='https://upload.wikimedia.org/wikipedia/commons/',end=i===2?39:30;
+return '<section class="c"><b>'+name+'</b><p>'+desc+'</p>'+lbBtn('listenTune(this,'+i+')',i===2?'▶ Слушать · 38 с':'▶ Слушать · 30 с')+'<span role="status"></span><audio hidden controls preload="none" style="width:100%" onplay="tuneStart(this)" ontimeupdate="if(this.currentTime>='+end+'&&!this.paused){this.pause();this.currentTime=0}"><source type="audio/mpeg" src="'+url+'transcoded/'+path+'/'+f+'/'+f+'.mp3#t=0,'+end+'"><source type="audio/ogg" src="'+url+path+'/'+f+'#t=0,'+end+'"></audio><p class="mu">'+by+(i===0?' · <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">Лицензия</a>':'')+' · <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:'+f+'">Полная запись ↗</a></p></section>'};
+W.music=()=>lbBtn("go('shelf')",'← Библиотека')+'<h1>Muzyka</h1>'+tunes.map((_,i)=>tuneCard(i)).join('');
+const learnBase=W.learn;
+W.learn=()=>learnBase().replace('</h1>','</h1>'+lbBtn("go('regions')",'Регионы Польши')+lbBtn("go('music')",'Музыка'));
+const artIndex=`Bitwa pod Grunwaldem (obraz Jana Matejki)|Bitwa pod Grunwaldem|Грюнвальдск|под Грюнвальдом
+Jan Matejko|Матейк|Matejk
+Adam Mickiewicz|Мицкевич|Mickiewicz
+Henryk Sienkiewicz|Сенкевич|Sienkiewicz
+Juliusz Słowacki|Словацк|Słowack
+Zygmunt Krasiński|Красиньск|Красинск|Krasińsk
+Władysław Reymont|Реймонт|Reymont
+Wisława Szymborska|Шимборск|Szymborsk
+Olga Tokarczuk|Токарчук|Tokarczuk
+Mikołaj Kopernik|Коперник|Kopernik
+Maria Skłodowska-Curie|Склодовск|Skłodowsk
+Fryderyk Chopin|Шопен|Chopin
+Ignacy Jan Paderewski|Падеревск|Paderewsk
+Jan Paweł II|Иоанн Пав|Иоанном Пав|Войтыл|Wojtył|Jana Pawła
+Lech Wałęsa|Валенс|Wałęs
+Józef Piłsudski|Пилсудск|Piłsudsk
+Tadeusz Kościuszko|Костюшк|Kościuszk
+Jan III Sobieski|Собеск|Sobiesk
+Mieszko I|Мешко|Mieszka I
+Bolesław I Chrobry|Болеслав Храбр|Болеслава Храбр|Bolesław Chrobry
+Kazimierz III Wielki|Казимир Вел|Kazimierz Wielki
+Jadwiga Andegaweńska|Ядвиг|Jadwig
+Władysław II Jagiełło|Ягайл|Jagiełł
+Stanisław August Poniatowski|Понятовск|Poniatowsk
+Napoleon Bonaparte|Наполеон|Napoleon
+Wojciech Jaruzelski|Ярузельск|Jaruzelsk
+Zamek Królewski na Wawelu|Вавел|Wawel
+Bazylika Mariacka w Krakowie|Мариацк|Hejnał mariacki
+Pomnik Syreny w Warszawie (Rynek Starego Miasta)|Syrenka|Варшавская русалка
+Pomnik Fryderyka Chopina w Warszawie|памятник Шопен|pomnik Chopina
+Pomnik Adama Mickiewicza w Krakowie|памятник Мицкевич|pomnik Mickiewicza
+Zamek w Malborku|Мальборк|Malbork
+Kopalnia Soli „Wieliczka”|Величк|Wieliczk
+Chrzest Polski|Крещение Польши|Крещения Польши
+Zjazd gnieźnieński|съезда Болеслава|съезд в Гнезно
+Unia w Krewie|Кревск
+Unia lubelska|Люблинск
+Bitwa pod Wiedniem (1683)|под Веной|bitwa pod Wiedniem
+Potop szwedzki|шведское вторжение|шведском вторжении
+Konstytucja 3 maja|Конституци[яию] 3 мая
+Rozbiory Polski|раздела Польши|разделы Польши|разделов Польши|zaborami
+Insurekcja kościuszkowska|восстания 1794|восстание 1794
+Powstanie listopadowe|Ноябрьск
+Powstanie styczniowe|Январск
+Strajk dzieci wrzesińskich|strajk dzieci we Wrześni
+Odzyskanie niepodległości przez Polskę w 1918 roku|День независимости|восстановление независимости
+Bitwa Warszawska (1920)|bitwa warszawska|Варшавск.{1,3} битв
+Kampania wrześniowa|1 сентября 1939|нападение Германии
+Agresja ZSRR na Polskę|17 сентября 1939
+Zbrodnia katyńska|Катынск
+Armia Krajowa|Армия Крайова
+Powstanie warszawskie|Варшавск.{1,4} восстан
+Solidarność (związek zawodowy)|Solidarnoś|Солидарност
+Stan wojenny w Polsce (1981–1983)|stan wojenny|военное положение
+Okrągły Stół (Polska)|rok 1989|Круглый стол
+Bolesław Prus|Болеслав Прус
+Maria Konopnicka|Конопницк
+Stefan Żeromski|Жеромск
+Gall Anonim|Галл Аноним
+Polska w Unii Europejskiej|Польша вступила в Евросоюз
+Polska w NATO|Польша вступила в НАТО
+Wolna elekcja
+Liberum veto
+Rozbiory Polski|разделах Польши|раздела Речи|третьего раздела|разделов
+Rusyfikacja|rusyfikac|русификац
+Polska Rzeczpospolita Ludowa|социалистическ|коммунистической власти
+Sejm Rzeczypospolitej Polskiej|parlament|Сейм
+Kaszuby|кашуб|Kaszub
+Podział administracyjny Polski|воеводств
+Warszawa|Warszaw|Варшав[аеыуой]
+Kraków|Krakow|Краков
+Gdańsk|Гданьск
+Wrocław|Вроцлав
+Poznań|Poznani|Познан
+Gniezno|Gnieźnie|Гнезно
+Zakopane|Закопане
+Łódź|Łodzi|Лодзь
+Toruń|Toruni|Торун
+Lublin|Люблин
+Żelazowa Wola|Żelazowej Woli|Желязова Воля
+Gdynia|Гдын
+Sopot|Сопот
+Szczecin|Щецин
+Białystok|Белосток
+Wieliczka|Величка
+Zamek Królewski w Warszawie|Королевский замок в Варшаве
+Pałac Kultury i Nauki|Дворец культуры и науки
+Łazienki Królewskie w Warszawie|Лазенк|Łazienk
+Rynek Główny w Krakowie|краковск.{1,4} рын
+Sukiennice w Krakowie|Суконные ряды|Sukiennice
+Bazylika archikatedralna św. Stanisława i św. Wacława w Krakowie|Вавельский собор|Katedra Wawelska
+Jasna Góra|Ясна.Гур|Jasnej Górze
+Wisła|Wisły|Wisłą|Висл[аеыу]
+Odra|Odrze|Одра
+Tatry|Tatrach|Татр
+Rysy|Рысы
+Morze Bałtyckie|Bałty|Балтийск
+Śniardwy|Снярдвы
+Bieszczady|Bieszczad|Бещад
+Mazury|Mazurach|Мазурские
+Półwysep Helski|Хельск
+Puszcza Białowieska|Беловежск|Białowiesk
+Morskie Oko|Морское Око
+Karkonosze|Карконош
+Sudety|Судет
+Dunajec|Дунаец
+Żubr europejski|Беловежской пущи|żubr europejski`.split('\n').map(x=>{const [name,...keys]=x.split('|');return [name,new RegExp([name.replace(/[()]/g,'.'),...keys].join('|'),'iu')]});
+const regions=[["Dolnośląskie",["Dolny Śląsk","Нижнесилез","Wrocław","Вроцлав","Bolesławiec"],"Strój dolnośląski","Силезия. Обратите внимание на чепцы и узорные платки.","Ceramika bolesławiecka","В Болеславце узоры из точек и кругов наносят на керамику штампами."],["Kujawsko-pomorskie",["Kujawy","Куяв","Toruń","Торун","Bydgoszcz"],"Strój kujawski","На Куявах белой вышивкой украшали чепцы и передники.","Haft kujawski","Белые растительные мотивы на тонкой ткани. Найдите вышитые листочки и цветы."],["Lubelskie",["Lublin","Люблин","Krzczonów"],"Strój krzczonowski","В Кшчонуве юбки и передники украшали горизонтальными рядами цветных лент.","Pisanka","В Люблинском крае на пасхальных яйцах воском выводили узоры перед окраской."],["Lubuskie",["Zielona Góra","Gorzów","Любуш","Trzciel"],"Strój lubuski","В Домбрувке-Велькопольской сохраняют местную традицию праздничных головных уборов и вышитых передников.","Wikliniarstwo","В Тшцеле плетут из лозы. Узор корзины создаёт чередование прутьев."],["Łódzkie",["Łowicz","Łódź","Лодзь","Лович"],"Strój łowicki","В Ловиче легко узнать разноцветные полосы шерстяных юбок и яркие цветы на жилетах.","Wycinanka łowicka","Из цветной бумаги вырезают и наклеивают слоями цветы, птиц и целые бытовые сцены."],["Małopolskie",["Kraków","Krakow","Краков","Wawel","Вавел","Tatry","Закопане","Zakopane","Rysy","Wieliczka"],"Strój krakowski","У западных краковяков узнаваемы вышитый женский жилет и мужская шапка с павлиньими перьями.","Koronka klockowa","В Бобове кружевницы переплетают нити на коклюшках по рисунку, закреплённому на подушке."],["Mazowieckie",["Warszaw","Варшав","Мазов","Żelazowa Wola"],"Strój kurpiowski","В Зелёной пуще у курпянок традиционный девичий убор называется czółko. Его украшают лентами и цветами.","Wycinanka kurpiowska","Курпянская leluja напоминает симметричное дерево. Сложенную бумагу прорезают с одной стороны."],["Opolskie",["Opole","Ополе","Опольск"],"Strój opolski","В Опольской Силезии в праздничной одежде встречаются цветочные шали и нарядные передники.","Kroszonka","На окрашенной скорлупе процарапывают тонкие светлые линии, листья и цветы."],["Podkarpackie",["Rzeszów","Жешув","Bieszczad","Бещад","Podkarpac"],"Strój rzeszowski","В Жешувском крае обратите внимание на контраст белой рубахи и богато украшенного жилета.","Wikliniarstwo","Рудник-над-Санем известен плетением корзин и мебели из ивовых прутьев."],["Podlaskie",["Białystok","Белосток","Беловеж","Białowies","Подляс"],"Strój podlaski","В Подлясье сравните геометрическую вышивку на рукавах и воротниках льняных рубах.","Tkanina dwuosnowowa","В Януве ткут двусторонние ткани. На обороте светлый рисунок и тёмный фон меняются местами."],["Pomorskie",["Gdańsk","Гданьск","Gdynia","Sopot","Kaszub","Кашуб","Helski","Malbork"],"Strój kaszubski","На Кашубах известны праздничные чепцы с золотым шитьём.","Haft kaszubski","Среди мотивов кашубской вышивки встречаются тюльпаны и розетки. Палитра зависит от школы."],["Śląskie",["Katowic","Катовиц","Cieszyn","Кониакув"],"Strój cieszyński","В Тешинской Силезии бархатный лиф украшают вышивкой, а праздничный пояс собирают из металлических звеньев.","Koronka koniakowska","В Конякуве крючком вывязывают небольшие цветочные мотивы и соединяют их в кружево."],["Świętokrzyskie",["Kielce","Кельце","Свентокшис"],"Strój kielecki","Келецкий край. На тканых юбках и накидках сравните ширину и ритм полос.","Garncarstwo","В Халупках сохраняют гончарное ремесло. На глиняной посуде можно увидеть кольцевые бороздки от работы на круге."],["Warmińsko-mazurskie",["Olsztyn","Ольштын","Mazury","Mazurach","Мазурск","Śniardwy","Warmia"],"Strój warmiński","В Вармии замужние женщины носили нарядный чепец, который называют twarda mycka.","Złotogłów","Варминские чепцы украшали растительными узорами из золотых и серебряных нитей."],["Wielkopolskie",["Poznań","Poznani","Познан","Gniezn","Gnieźn","Гнезно","Wrześni"],"Strój szamotulski","В Шамотулах обратите внимание на белые чепцы и кружевную отделку.","Snutka golińska","В Голине белые вышитые мотивы соединяют тонкими нитями, а часть ткани между ними вырезают."],["Zachodniopomorskie",["Szczecin","Щецин","Пыжиц"],"Strój pyrzycki","В Пыжице наряд выделяется контрастной вышивкой на тёмной ткани.","Haft pyrzycki","В пыжицкой вышивке цветы и листья складываются в плотные разноцветные букеты."]];
+W.regions=()=>'<h1>Regiony Polski</h1><p class="mu">16 воеводств. Примеры местных традиций внутри каждого региона. Границы этнографических областей и воеводств различаются.</p>'+regions.map((r,i)=>lbBtn('openRegion('+i+')',r[0],'o')).join('')+'<p><a href="https://strojeludowe.net/" target="_blank" rel="noopener">Атлас народных костюмов ↗</a></p>';
+let reg=0;
+window.openRegion=i=>{reg=i;go('region')};
+W.region=()=>{const r=regions[reg];return lbBtn("go('regions')",'← Все регионы')+'<h1>'+r[0]+'</h1><div id="regionalArt"></div><div class="c"><b>'+r[2]+'</b><p>'+r[3]+'</p><b>'+r[4]+'</b><p>'+r[5]+'</p></div>'+lbBtn('openRegion('+((reg+1)%16)+')','Далее · '+regions[(reg+1)%16][0])};
+const artCache=new Map();
+const wikiGet=async args=>{const r=await fetch('https://pl.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&'+args);if(!r.ok)throw Error();return (await r.json()).query.pages[0]};
+const artData=async name=>{
+const page=await wikiGet('prop=pageimages&pilicense=free&piprop=name%7Cthumbnail&pithumbsize=720&redirects=1&titles='+encodeURIComponent(name));
+if(!page.thumbnail||!page.pageimage){
+const r=await fetch('https://commons.wikimedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&generator=search&gsrnamespace=6&gsrlimit=5&gsrsearch='+encodeURIComponent('"'+name+'" filetype:bitmap')+'&prop=imageinfo&iiprop=extmetadata%7Curl&iiurlwidth=640');
+const list=(await r.json()).query?.pages||[];
+const item=list.sort((a,b)=>a.index-b.index).find(v=>v.imageinfo?.[0]?.thumburl&&v.title.toLowerCase().includes(name.toLowerCase()));
+if(!item)throw Error();page.thumbnail={source:item.imageinfo[0].thumburl};page.pageimage=item.title.slice(5);
+}
+const file=await wikiGet('prop=imageinfo&iiprop=extmetadata%7Curl&titles='+encodeURIComponent('File:'+page.pageimage));
+const info=file.imageinfo?.[0],md=info?.extmetadata,clean=v=>String(v?.value||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
+if(!info||!md||!/^https:\/\/upload\.wikimedia\.org\//.test(page.thumbnail.source))throw Error();
+return {src:page.thumbnail.source,href:info.descriptionurl,credit:[clean(md.Artist),clean(md.LicenseShortName)].filter(Boolean).join(' · '),label:page.pageimage.replace(/_/g,' ').replace(/\.\w+$/,'')}
+};
+const illustrate=()=>{
+if(!['quiz','les','reader','read','learn','rev','region'].includes(tab))return;
+const m=document.querySelector('#m');if(!m?.querySelectorAll||m.querySelector('.artSet'))return;
+const z=ui.qz,q=z?.l?.[z.i];
+let t='';
+if(tab==='region')t='';else if(tab==='quiz'){if(!q||z.a==null)return;t=[q[1],q[4],q[7]?.correctAnswer].join(' ')}
+else if(tab==='reader'){if(idx<0||lib.p[idx]?.n===2)return;t=shelf[idx][1]}
+else if(tab==='read'&&(!ui.tx||ui.rm))return;
+else {const cp=m.cloneNode(true);cp.querySelectorAll('button:not(.tapPL),input,textarea,details:not([open]),.cc,[hidden]').forEach(el=>el.remove());t=cp.textContent}
+if(tab!=='region'){
+const tracks=[...(/chopin|шопен|polonez/i.test(t)?[0,1]:[]),...(/hejnał|хейнал/i.test(t)?[2]:[]),...(/mazurek dąbrowskiego|гимн Польши|польск.{1,3} гимн/i.test(t)?[3]:[])];
+if(tracks.length){const player=document.createElement('details');player.className='c';player.innerHTML='<summary>♫ Послушать · '+tracks.length+'</summary>'+tracks.map(tuneCard).join('');m.appendChild(player)}}
+const hits=tab==='region'?[[regions[reg][2]],[regions[reg][4]]]:artIndex.filter(([,re])=>re.test(t));
+const ids=tab==='region'?[]:regions.map((r,i)=>[r,i]).filter(([r])=>[r[0],...r[1]].some(x=>t.toLowerCase().includes(x.toLowerCase())));
+const link=document.createElement('div');
+if(ids.length||/województw|воеводств|регионы Польши/i.test(t)){
+link.innerHTML=ids.map(([r,i])=>lbBtn('openRegion('+i+')',r[0]+' · Костюмы и ремёсла')).join('')+lbBtn("go('regions')",'Все 16 регионов');
+m.appendChild(link)}
+if(!hits.length)return;
+const box=document.createElement('section');box.className='artSet';box.setAttribute('aria-label','Иллюстрации');
+const anchor=tab==='quiz'?m.querySelector('button[onclick="nx()"]'):tab==='reader'?m.querySelector('a[target="_blank"]')?.parentElement:null;
+const wrap=document.createElement('div');wrap.appendChild(box);
+if(tab==='region')m.querySelector('#regionalArt').appendChild(wrap);else if(anchor)anchor.before(wrap);else if(link.parentNode)link.before(wrap);else m.appendChild(wrap);
+if(hits.length>1){
+const nav=document.createElement('div');nav.style.cssText='display:flex;align-items:center;justify-content:space-between';
+nav.innerHTML='<button aria-label="Предыдущее изображение">←</button><span aria-live="polite"></span><button aria-label="Следующее изображение">→</button>';wrap.appendChild(nav);
+let i=0;const show=()=>nav.children[1].textContent=(i+1)+' / '+hits.length;show();
+const jump=d=>{i=(i+d+hits.length)%hits.length;box.scrollTo({left:i*(box.clientWidth+10),behavior:document.body.classList.contains('nomo')?'instant':'smooth'});show()};
+nav.firstElementChild.onclick=()=>jump(-1);nav.lastElementChild.onclick=()=>jump(1);box.onscroll=()=>{i=Math.max(0,Math.min(hits.length-1,Math.round(box.scrollLeft/(box.clientWidth+10))));show()}}
+for(const [name] of hits){
+const f=document.createElement('figure');f.className='c';const a=document.createElement('a');a.rel='noopener noreferrer';a.target='_blank';a.href='https://pl.wikipedia.org/wiki/'+encodeURIComponent(name);a.textContent=name+' ↗';a.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(name);f.appendChild(a);box.appendChild(f);
+const draw=async()=>{try{if(!artCache.has(name))artCache.set(name,artData(name));const d=await artCache.get(name);if(!f.isConnected)return;
+const im=document.createElement('img');im.alt=name;im.referrerPolicy='no-referrer';im.onload=()=>{a.prepend(im);a.href=d.href;const cap=document.createElement('figcaption');cap.className='mu';cap.textContent=d.label+' · '+d.credit;f.appendChild(cap)};im.src=d.src}catch{artCache.delete(name)}};
+if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();draw()}},{rootMargin:'300px'});io.observe(f)}else draw()
+}
+};
+
+{const originalRender=R;R=function(k){if(playing){playing.pause();playing=null}originalRender(k);try{illustrate()}catch(e){}}}
 const pilot={
   account:null, revision:0, stories:{}, pending:null, sending:null, blocked:false,
   source:null, legacy:null, message:'', cacheFailed:false
