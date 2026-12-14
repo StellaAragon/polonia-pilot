@@ -13,7 +13,12 @@ nav button{flex:1;margin:0;border:0;border-radius:0;font-size:12px;line-height:1
 .w{cursor:pointer;border-bottom:2px dotted var(--rd)}textarea{width:100%;box-sizing:border-box;font:inherit;min-height:90px;padding:10px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)}
 .bar{height:10px;background:var(--ln);border-radius:5px;margin:6px 0}.bar i{display:block;height:10px;background:var(--rd);border-radius:5px}
 .pk{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.pk button{min-width:42px;min-height:46px;padding:4px;margin:0;font-size:21px}.bd{display:inline-block;padding:2px 10px;border-radius:10px;font-size:13px;border:1px solid var(--ln);margin-right:6px;background:var(--cd)}.bd.dg{border-color:var(--rd);color:var(--rd)}.bd.ex{background:var(--rd);color:#fff;border-color:var(--rd)}label{display:block}
-</style></head><body><main id="m"></main><nav></nav>
+button.bioInfo{display:inline-grid;place-items:center;width:44px;height:44px;min-height:44px;min-width:44px;border:none;padding:0;margin:0;background:transparent;color:var(--rd);font:bold 18px Georgia,serif;position:relative;float:right}button.bioInfo:after{content:"";position:absolute;border:1.6px solid currentColor;border-radius:50%;width:23px;height:23px}.bioWrap{position:relative}.bioWrap>button.bioInfo{position:absolute;right:6px;top:5px;z-index:1}#bioPanel>summary{padding-right:36px}button.tapPL{all:unset!important;display:inline!important;font:inherit!important;color:inherit!important;cursor:pointer!important;touch-action:manipulation!important}button.tapPL:active,button.tapPL:focus-visible{background:#d5184220!important;color:var(--rd)!important;border-radius:4px!important}
+dialog.plPopup{width:min(88vw,395px);max-height:75dvh;box-sizing:border-box;background:var(--cd,#fff);color:var(--tx,#202024);border:1px solid var(--ln);border-radius:22px;padding:22px;box-shadow:0 18px 65px #15071733;overflow-wrap:anywhere;text-align:left}
+.plPopup::backdrop{background:#130d1b60}
+.plPopup .plClose{float:right;margin:0 0 5px 8px;font-size:26px;min-width:44px;padding:0}
+#plTerm{display:block;font-size:26px;line-height:1.25;padding-top:6px;color:var(--rd)}
+.plMeaning{font-size:21px;line-height:1.4;margin:10px 0}.plSounds{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.plSounds button{margin:0;font-size:16px}</style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
 <script>window.addEventListener('error',function(e){if(!document.querySelector('main')?.innerText){document.querySelector('main').textContent='POLONIA · '+e.message+' ('+e.lineno+', '+e.colno+')'}})</script>
@@ -866,7 +871,7 @@ function vmig(o){o.rd=o.rd||{};o.schema=Math.max(o.schema||0,13);if(o.bvoc)retur
 function vadd(p,tid,n,form){const[tr,lem,pos,fd,ex,sense]=p,id=vid(lem,sense),T=TEXTS.find(x=>x.id==tid),f=form.toLowerCase(),now=Date.now();let c=S.vocab[id];const isNew=!c;if(!c)c=S.vocab[id]={id,sn:2,sense:sense||'s1',lemma:lem,tr,trs:[],pos,forms:[],ctx:[],ex:[],added:now,hist:[],st:'new',stt:now,why:'добавлено из текста '+tid,due:now};
 if(!c.trs)c.trs=[];if(!c.trs.includes(tr))c.trs.push(tr);if(!c.forms.some(x=>x.f==f))c.forms.push({f,d:fd});if(!c.ctx.some(x=>x.t==tid&&x.s==n&&x.form==f))c.ctx.push({t:tid,s:n,sent:sents(T)[n-1],form:f,tr,fd,sn:sense||'s1'});if(ex&&!c.ex.includes(ex))c.ex.push(ex);
 if(!S.words[lem])S.words[lem]={pl:lem,tr,pos,ex,box:0,due:now,mirror:1};sv();return isNew}
-function wd(tid,n,m){const e=lk(tid,n,m),T=TEXTS.find(x=>x.id==tid);{const r=S.rd[tid]=S.rd[tid]||{};r.taps=(r.taps||0)+1;r.first=r.first||Date.now();sv()}ui.wc=e?{tid,n,m}:null;$('#wc').innerHTML=e?(p=>`<b>${m}</b> — ${p[0]}<br>Начальная форма: <b>${p[1]}</b> · ${p[2]}<br>Форма в предложении: ${p[3]}<br>Пример: <i>${p[4]}</i><br><span class="mu">Контекст: «${E(sents(T)[n-1])}»</span><br><button onclick="sp('${m}')">🔊 Слушать</button><button class="p" onclick="sw()">+ В словарь</button>`)(e.split('|')):`<b>${m}</b><br><span class="mu">Для этого слова нет подготовленного разбора. Приложение не придумывает перевод и форму: нужен словарь или ИИ-сервис.</span>`}
+function wd(tid,n,m){const e=lk(tid,n,m),T=TEXTS.find(x=>x.id==tid);{const r=S.rd[tid]=S.rd[tid]||{};r.taps=(r.taps||0)+1;r.first=r.first||Date.now();sv()}ui.wc=e?{tid,n,m}:null;window.openPL(m,e);$('#wc').innerHTML=e?(p=>`<b>${m}</b> — ${p[0]}<br>Начальная форма: <b>${p[1]}</b> · ${p[2]}<br>Форма в предложении: ${p[3]}<br>Пример: <i>${p[4]}</i><br><span class="mu">Контекст: «${E(sents(T)[n-1])}»</span><br><button onclick="sp('${m}')">🔊 Слушать</button><button class="p" onclick="sw()">+ В словарь</button>`)(e.split('|')):`<b>${m}</b><br><span class="mu">Для этого слова нет подготовленного разбора. Приложение не придумывает перевод и форму: нужен словарь или ИИ-сервис.</span>`}
 function sw(){if(!ui.wc)return;const{tid,n,m}=ui.wc,r=vadd(lk(tid,n,m).split('|'),tid,n,m);$('#wl').innerHTML=wl();$('#wc').insertAdjacentHTML('beforeend','<div class="ok">'+(r?'Сохранено ✓':'Контекст добавлен к существующей карточке ✓')+'</div>')}
 function dw(id){const c=S.vocab[id];if(!c)return;delete S.vocab[id];if(!Object.values(S.vocab).some(x=>x.lemma==c.lemma))delete S.words[c.lemma];sv();$('#wl').innerHTML=wl()}
 const vdue=()=>Object.values(S.vocab||{}).filter(c=>c.due<=Date.now());
@@ -3615,14 +3620,14 @@ window.hasSavedStory=()=>trLoad().some(x=>String(x.p||'').trim());
 const trSave=a=>{try{if(window.poloniaPilot){pilot.stories[TRK]=JSON.stringify(a);return pilotSave()?1:0}localStorage.setItem(TRK,JSON.stringify(a));return 1}catch(e){TR.msg='Не удалось сохранить в браузере (режим приватности или полная память).';return 0}};
 W.tr=function(){const ru=TR.dir==='ru',a=trLoad();
 const qb=TR.q&&TR.q.length?'<div class="c"><b>Мой рассказ: фраза '+((TR.qi||0)+1)+' из '+TR.q.length+'</b><div class="mu">Переведите фразу и сохраните пару — появится следующая.</div><button onclick="trSkip()">Пропустить фразу</button></div>':'';
-return '<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик для рассказа. Пары хранятся только на этом устройстве, отдельно от прогресса.</div>'
+return privacyButton+'<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик для рассказа. Пары хранятся только на этом устройстве, отдельно от прогресса.</div>'
 +'<div class="c"><div class="ccrow"><button class="'+(ru?'p':'')+'" onclick="trDir(\'ru\')">RU → PL</button><button class="'+(ru?'':'p')+'" onclick="trDir(\'pl\')">PL → RU</button></div>'
 +'<b>'+(ru?'Текст по-русски':'Tekst po polsku')+'</b><textarea id="trs" lang="'+(ru?'ru':'pl')+'" placeholder="'+(ru?'Например: Я живу в Москве.':'Np.: Mieszkam w Moskwie.')+'" oninput="trTyped(this.value)">'+E2(TR.src)+'</textarea>'
 +'<div id="trm" role="status" class="mu">'+E2(TR.msg)+'</div>'+(trApple?'<button id="keyboardDict" onclick="trKeyboard()">🎤 Диктовка с клавиатуры</button>':'')+'<button id="dictBtn" onclick="trDict()">'+(trApple?'Через браузер':'🎤 Диктовать')+'</button><button onclick="trOnline()">Перевести онлайн</button><div class="mu">Текст до 10 000 знаков отправляется в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные сведения перед отправкой.</div>'
 +'<b>'+(ru?'Перевод по-польски':'Перевод по-русски')+'</b><textarea id="trd" oninput="TRx.dst=this.value">'+E2(TR.dst)+'</textarea>'
 +'<button class="p" onclick="trAdd()">Сохранить пару</button><button onclick="trPlay()">🔊 Прослушать польский</button></div>'
 +'<h2>Мои пары ('+a.length+')</h2>'+(a.length?a.map((x,i)=>'<div class="c"><div><b>'+E2(x.p)+'</b></div><div class="mu">'+E2(x.r)+'</div><button onclick="sp(TRx.get('+i+').p)">🔊</button><button onclick="trUp('+i+')">↑</button>'+(x.fullStory?'<button onclick="bioEdit()">Редактировать</button>':'<button onclick="trDel('+i+')">Удалить</button>')+'</div>').join(''):'<div class="mu">Пока пусто.</div>')
-+(a.length?'<h2>Мой рассказ</h2><div class="c" style="line-height:1.7">'+a.map(x=>E2(x.p)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать рассказ</button><button onclick="bioEdit()">Редактировать</button>':'')
++(a.length?'<h2>Мой рассказ</h2><div class="c" style="line-height:1.7">'+a.map(x=>wordMarkup(x.p)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать рассказ</button><button onclick="bioEdit()">Редактировать</button>':'')
 +'<button onclick="go(\'say\')">Назад к Wymowa</button>'};
 window.TRx={get:i=>trLoad()[i],get src(){return TR.src},set src(v){TR.src=v},get dst(){return TR.dst},set dst(v){TR.dst=v}};
 const trM=t=>{TR.msg=t;const e=document.getElementById('trm');if(e)e.textContent=t};
@@ -3633,6 +3638,57 @@ const p=TR.dir==='ru'?d:s,r=TR.dir==='ru'?s:d,a=trLoad();const pj=(TR.q&&TR.q.le
 window.trDel=i=>{const a=trLoad();a.splice(i,1);trSave(a);R(1)};
 window.trUp=i=>{const a=trLoad();if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];trSave(a)}R(1)};
 window.trPlay=()=>{const t=trPl().trim();if(!t){trM('Нет польского текста.');return}if(!sp(t))trM('Озвучка недоступна на этом устройстве.')};
+const wordCache=new Map();
+let wordOnline=false;
+function wordMarkup(value){
+ return String(value).split(/(\p{L}[\p{L}\p{M}]*(?:[-’']\p{L}[\p{L}\p{M}]*)*|\p{N}+)/gu).map((x,i)=>i%2?'<button type="button" lang="pl" class="tapPL" aria-haspopup="dialog" onclick="openPL(this.textContent)">'+E2(x)+'</button>':E2(x)).join('')
+}
+const basicWords=new Map(Object.entries({
+ w:'в',we:'в',z:'с, из',ze:'с, из',do:'до, к, в',na:'на',po:'по, после',o:'о, в',przez:'через, в течение, кем-либо',i:'и',a:'а, и',ale:'но',lub:'или',że:'что',się:'возвратная частица, часто соответствует «-ся»',nie:'не, нет',tak:'да, так',już:'уже',też:'тоже',również:'также',od:'от, с',roku:'года, году',lat:'лет',rodzice:'родители',przodkowie:'предки',przodków:'предков',rodzinie:'семье',rodziny:'семьи',babcia:'бабушка',dziadek:'дедушка',pradziadek:'прадедушка',prababcia:'прабабушка',bracia:'братья',synów:'сыновей',córkę:'дочь',dzieci:'дети, детей',urodził:'родил, с się — родился',urodziła:'родила, с się — родилась',urodziłam:'я родила, с się — я родилась',urodziłem:'я родил, с się — я родился',mieszkam:'я живу',mieszkali:'жили',pracował:'работал',pracowała:'работала',mieli:'имели, у них были',byli:'были',polakami:'поляками',najstarszy:'старший, самый старший',później:'позже',oboje:'оба (о разнополой паре)',obaj:'оба',nazywam:'я называю, с się — меня зовут'
+}));
+function wordEntry(w,entry){
+ const k=w.normalize('NFC').toLowerCase();
+ const raw=entry||lk('T001',-1,k);
+ if(raw){const [ru,lemma,,form]=raw.split('|');return {ru,lemma,form}}
+ return {ru:basicWords.get(k)||wordCache.get(k)||(/^\p{N}+$/u.test(w)?w:'')}
+}
+window.openPL=(w,entry=null)=>{
+ const dialog=document.createElement('dialog');
+ dialog.className='plPopup';dialog.setAttribute('aria-labelledby','plTerm');
+ const data=wordEntry(w,entry);
+ dialog.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><strong lang="pl" id="plTerm">'+E2(w)+'</strong><div class="plMeaning" role="status">'+E2(data.ru)+'</div>'+
+ (data.lemma?'<div class="mu">Начальная форма · '+E2(data.lemma)+'</div>':'')+
+ (data.form?'<div class="mu">'+E2(data.form)+'</div>':'')+
+ '<div class="plSounds"><button class="p">🔊 Повторить</button><button>Медленно</button></div><div class="mu plVoice" role="status"></div><div class="plNet"></div>';
+ document.body.appendChild(dialog);
+ const at=s=>dialog.querySelector(s),net=at('.plNet'),meaning=at('.plMeaning');
+ const play=rate=>{at('.plVoice').textContent=sp(w,rate)?'':'Польский голос недоступен. Проверьте настройки речи на устройстве.'};
+ at('.plClose').onclick=()=>dialog.close();
+ dialog.onclose=()=>dialog.remove();
+ dialog.onclick=e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}};
+ at('.plSounds button').onclick=()=>play();
+ at('.plSounds button:last-child').onclick=()=>play(0.62);
+ dialog.showModal();play();
+ const service=azureHost?'Azure Translator':'MyMemory';
+ function ask(msg){
+  meaning.textContent=msg;
+  net.innerHTML='<p class="mu">В '+service+' будет отправлено только выбранное слово. Не отправляйте имена и личные данные.</p><button>Перевести слово</button><label style="display:block;margin-top:10px"><input type="checkbox" style="width:auto"> Переводить незнакомые слова автоматически до перезагрузки</label>';
+  const check=net.querySelector('input');check.checked=wordOnline;
+  net.querySelector('button').onclick=()=>{wordOnline=check.checked;lookup()};
+ }
+ async function lookup(){
+  meaning.textContent='Перевожу…';net.textContent='';
+  try{
+   const ru=await translateStory(w,'pl',true);
+   if(!ru||ru.toLowerCase()===w.toLowerCase())throw Error();
+   wordCache.set(w.normalize('NFC').toLowerCase(),ru);meaning.textContent=ru;
+   net.innerHTML='<p class="mu">Машинный перевод · '+service+'</p>';
+   if(wordOnline){const off=document.createElement('button');off.textContent='Выключить автоперевод';off.onclick=()=>{wordOnline=false;off.remove()};net.appendChild(off)}
+  }catch{ask('Перевод не получен. Можно повторить запрос.')}
+ }
+ if(!data.ru){if(wordOnline)lookup();else ask('Слова нет во встроенном словаре.')}
+};
+
 const activeStoryText=()=>{const a=trLoad();return a.find(x=>x.fullStory)?.p||a.map(x=>x.p).join(' ')};
 window.trStory=()=>{const t=activeStoryText();if(t)sp(t)};
 window.trCopy=()=>{const t=activeStoryText();try{navigator.clipboard.writeText(t).then(()=>trM('Рассказ скопирован.'),()=>trM('Не удалось скопировать: выделите текст вручную.'))}catch(e){trM('Не удалось скопировать: выделите текст вручную.')}};
@@ -3848,13 +3904,22 @@ window.bioEdit=()=>{
 };
 window.bioRead=()=>{ui.rm='mine';go('read')};
 window.bioQuestions=()=>{ui.storyQuestions=true;go('st')};
+const privacyButton='<button type="button" class="bioInfo" aria-label="Как хранятся мои данные" aria-haspopup="dialog" onclick="bioPrivacy()">i</button>';
+window.bioPrivacy=()=>{
+ const box=document.createElement('dialog');
+ box.className='plPopup';box.setAttribute('aria-labelledby','bioInfoTitle');
+ box.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><strong id="bioInfoTitle">Ваши данные</strong><p>Мы не собираем ваши персональные данные из анкеты и рассказа. Анкета, рассказ и прогресс сохраняются в браузере на вашем устройстве.</p><p>При онлайн-переводе выбранное слово или текст передаётся в '+(azureHost?'Azure Translator':'MyMemory')+'. Перед переводом удалите личные сведения.</p><p class="mu">При диктовке и озвучке браузер или устройство могут использовать внешние речевые сервисы. Если очистить данные сайта, сохранённые материалы могут исчезнуть.</p>';
+ box.querySelector('button').onclick=()=>box.close();box.onclose=()=>box.remove();
+ box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
+ document.body.appendChild(box);box.showModal()
+};
 function storyPage(){
  const field=(key,title,rows=1)=>{
  const attrs=' id="story-'+key+'" lang="'+(key==='pl'?'pl':'ru')+'" oninput="storyInput(this.id.slice(6),this.value)" style="box-sizing:border-box;width:100%;font-size:17px;padding:10px;border:1px solid var(--ln);border-radius:12px;background:var(--cd);color:var(--tx);margin:4px 0 12px"';
  return '<label for="story-'+key+'"><b>'+title+'</b></label>'+(rows===1?'<input'+attrs+(key==='age'?' inputmode="numeric"':'')+' value="'+E2(STORY[key])+'">':'<textarea'+attrs+' rows="'+rows+'">'+E2(STORY[key])+'</textarea>')
  };
- return '<details class="c" style="scroll-margin-top:10px" id="bioPanel" ontoggle="bioToggle(this)" '+(bioOpen?'open':'')+'><summary style="font-weight:700;font-size:19px;line-height:1.3;cursor:pointer">Составьте рассказ о себе и своих польских предках</summary>'+
- '<p class="mu">Анкета и черновик сохраняются в этом браузере. Все поля необязательны. Можно использовать вымышленные данные.</p>'+
+ return '<div class="bioWrap">'+privacyButton+'<details class="c" style="scroll-margin-top:10px" id="bioPanel" ontoggle="bioToggle(this)" '+(bioOpen?'open':'')+'><summary style="font-weight:700;font-size:19px;line-height:1.3;cursor:pointer">Составьте рассказ о себе и своих польских предках</summary>'+
+ '<p class="mu">Все поля необязательны. Можно использовать вымышленные данные.</p>'+
  '<details style="margin:12px 0"><summary><b>Анкета ученика</b> · для вопросов и собеседования</summary><p>Как к вам обращаться?</p>'+
  '<select aria-label="Пол и обращение" id="story-gender" onchange="storyInput(this.id.slice(6),this.value)" style="width:100%;font-size:17px;padding:10px;margin-bottom:10px">'+[['','Не указывать'],['f','Женский · Pani'],['m','Мужской · Pan']].map(([k,v])=>'<option value="'+k+'" '+(STORY.gender===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
  bioFields.map(([k,v])=>field(k,v,['family','roots'].includes(k)?3:1)).join('')+'<button onclick="bioCompose()">Добавить ответы в рассказ</button></details>'+
@@ -3865,7 +3930,7 @@ function storyPage(){
  '<button id="bioTranslate" onclick="storyTranslate()" '+(STORY.busy?'disabled':'')+'>Перевести на польский</button><button onclick="storyTranslate(true)">Перевести заново</button>'+
  field('pl','Польский перевод',8)+'<div id="story-message" role="status" class="mu">'+E2(STORY.message)+'</div>'+
  '<button class="p" onclick="storySave()">Сохранить рассказ</button><button onclick="bioRead()">Открыть рассказ</button><button onclick="go(&quot;mt&quot;)">Тренироваться</button>'+
- (ui.afterDg?'<button onclick="ui.afterDg=0;dgSkip()">Перейти к диагностике</button>':'')+'</details>'
+ (ui.afterDg?'<button onclick="ui.afterDg=0;dgSkip()">Перейти к диагностике</button>':'')+'</details></div>'
 }
 function bioForm(s){
  const g=STORY.gender;
@@ -3993,8 +4058,8 @@ let h='<h1>Czytanie</h1>'+sw;
 h+=(mtCount().n||mtCount().q?'<button class="p" onclick="go(\'mt\')">Тренировка по моему рассказу</button>':'')+'<button class="'+(mtCount().n||mtCount().q?'':'p')+'" onclick="stBegin()">Открыть анкету и рассказ</button><button onclick="trPaste()">Вставить свой текст на польском</button>';
 if(ui.afterDg)h+='<button class="p" onclick="ui.afterDg=0;dgSkip()">Перейти к диагностике</button>';
 if(!pt.length)return h+'<div class="c" style="white-space:pre-wrap">'+E2(STORY.ru||'Добавьте свой рассказ на главной странице.')+'</div><button onclick="bioEdit()">Редактировать</button>';
-h+='<div class="c" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;line-height:1.8">'+pt.map(x=>E2(x)).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать</button><button onclick="bioEdit()">Редактировать</button><h2>По предложениям</h2>'+
-pt.flatMap(x=>x.match(/[^.!?]+[.!?]*\s*/g)||[x]).map(x=>x.trim()).filter(Boolean).map((x,i)=>'<div class="c" style="padding:8px 12px"><span class="sx">'+E2(x)+'</span> <button style="min-height:40px" onclick="sp(document.querySelectorAll(\'.sx\')['+i+'].textContent)">🔊</button></div>').join('')
+h+=privacyButton+'<div class="mu" style="min-height:44px">Нажмите на слово, чтобы услышать его и увидеть перевод.</div><div class="c" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:22px;line-height:1.8">'+pt.map(wordMarkup).join(' ')+'</div><button class="p" onclick="trStory()">🔊 Прослушать рассказ</button><button onclick="trCopy()">Скопировать</button><button onclick="bioEdit()">Редактировать</button><h2>По предложениям</h2>'+
+pt.flatMap(x=>x.match(/[^.!?]+[.!?]*\s*/g)||[x]).map(x=>x.trim()).filter(Boolean).map((x,i)=>'<div class="c" style="padding:8px 12px"><span class="sx">'+wordMarkup(x)+'</span> <button style="min-height:40px" onclick="sp(document.querySelectorAll(\'.sx\')['+i+'].textContent)">🔊</button></div>').join('')
 +'<div class="mu">Разбор слов по нажатию есть только у образцов текстов. Ваш рассказ редактируется в переводчике. Текст не проверен носителем языка.</div>';
 return h}}
 
