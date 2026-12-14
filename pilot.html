@@ -4675,8 +4675,15 @@ nav.innerHTML='<button aria-label="Предыдущее изображение">
 let i=0;const show=()=>nav.children[1].textContent=(i+1)+' / '+hits.length;show();
 const jump=d=>{i=(i+d+hits.length)%hits.length;box.scrollTo({left:i*(box.clientWidth+10),behavior:document.body.classList.contains('nomo')?'instant':'smooth'});show()};
 nav.firstElementChild.onclick=()=>jump(-1);nav.lastElementChild.onclick=()=>jump(1);box.onscroll=()=>{i=Math.max(0,Math.min(hits.length-1,Math.round(box.scrollLeft/(box.clientWidth+10))));show()}}
+if(tab==='region'&&!document.getElementById('plAtlas0')){
+for(let i=0;i<2;i++){const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.id='plAtlas'+i;sheet.href='./region-'+i+'.css';document.head.appendChild(sheet)}}
 for(const [name] of hits){
 const f=document.createElement('figure');f.className='c';const a=document.createElement('a');a.rel='noopener noreferrer';a.target='_blank';a.href='https://pl.wikipedia.org/wiki/'+encodeURIComponent(name);a.textContent=name+' ↗';a.href='https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&search='+encodeURIComponent(name);f.appendChild(a);box.appendChild(f);
+if(tab==='region'){
+const tile=document.createElement('div'),num=box.children.length-1;
+tile.className='plAtlas'+num;tile.setAttribute('role','img');tile.setAttribute('aria-label',name);
+tile.style.cssText='width:100%;max-width:360px;aspect-ratio:1;margin:0 auto 10px;border-radius:12px;background-size:404% 404%;background-repeat:no-repeat;background-position:'+((reg%4*101+.5)/304*100)+'% '+((Math.floor(reg/4)*101+.5)/304*100)+'%';
+f.prepend(tile);const caption=document.createElement('figcaption');caption.className='mu';caption.textContent='Учебная иллюстрация · ИИ';f.appendChild(caption);continue}
 const draw=async()=>{try{if(!artCache.has(name))artCache.set(name,artData(name));const d=await artCache.get(name);if(!f.isConnected)return;
 const im=document.createElement('img');im.alt=name;im.referrerPolicy='no-referrer';im.onload=()=>{a.prepend(im);a.href=d.href;const cap=document.createElement('figcaption');cap.className='mu';cap.textContent=d.label+' · '+d.credit;f.appendChild(cap)};im.src=d.src}catch{artCache.delete(name)}};
 if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();draw()}},{rootMargin:'300px'});io.observe(f)}else draw()
