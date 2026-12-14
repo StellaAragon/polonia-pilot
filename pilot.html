@@ -1186,8 +1186,9 @@ else{const old=my.filter(x=>dAgo(myLast(x.a))>=7).sort((a,b)=>myLast(a.a)-myLast
 const st=Object.keys(CN).filter(k=>k!='read').map(k=>({k,n:S.log.filter(x=>x.k==k).length,t:lastLog([k])})).filter(x=>x.n>=3&&dAgo(x.t)>=7).sort((a,b)=>a.t-b.t)[0];if(st)o.push({k:'old',t:`Тема «${E(CN[st.k])}» давно не повторялась: ${dAgo(st.t)} дн.`,b:'Повторить',f:`topic('${st.k}')`});
 return o.slice(0,4)}
 function rdrill(id){const q=QBY(id);if(!q)return;const g=q[7].variantGroup,l=[q,...Q.filter(x=>x[7].variantGroup==g&&x[7].id!=id).slice(0,4)];runQuiz(l,'Повторение','drill')}
-function homeX(){let h='';if(S.res&&S.res.i<S.res.ids.length)h+=`<div class="c"><b>Незаконченная тренировка</b><div class="mu">«${E(S.res.t)}»: отвечено ${S.res.i} из ${S.res.ids.length}</div><button class="p" onclick="resQ()">Продолжить</button><button onclick="resX()">Отменить</button></div>`;
-if(S.ex.cur)h+=`<div class="c"><b>Незаконченное пробное собеседование</b><div class="mu">Вопрос ${S.ex.cur.i+1} из ${S.ex.cur.steps.length}</div><button class="p" onclick="go('ex')">Продолжить</button></div>`;
+function pendingHome(){let h='';if(S.res&&S.res.i<S.res.ids.length)h+=`<div style="margin-top:8px"><b>${S.res.kind==="diag"?"Продолжить диагностику":"Продолжить тренировку"}</b><div class="mu">«${E(S.res.t)}»: отвечено ${S.res.i} из ${S.res.ids.length}</div><button class="p" onclick="resQ()">Продолжить</button><button onclick="resX()">Отменить</button></div>`;
+if(S.ex.cur)h+=`<div style="margin-top:8px"><b>Незаконченное пробное собеседование</b><div class="mu">Вопрос ${S.ex.cur.i+1} из ${S.ex.cur.steps.length}</div><button class="p" onclick="go('ex')">Продолжить</button></div>`;return h}
+function homeX(){let h="";
 const r=recs();h+=`<div class="c"><b>Рекомендации по вашим ответам</b>`+(r.length?r.map(x=>`<div>${x.t}</div><button onclick="${x.f}">${x.b}</button>`).join(''):'<div class="mu">Нет данных для персональных рекомендаций: они появятся после нескольких ответов. Слабые места не придумываются.</div>')+'</div>';
 return h+`<div class="c"><b>Подготовка к собеседованию</b><br><button onclick="go('my')">Moje odpowiedzi</button><button onclick="go('ex')">Egzamin próbny</button><button onclick="go('au')">Понимание на слух</button><button class="p" onclick="go('gr')">Gotowość do rozmowy</button></div>`}
 {const h1=W.home;W.home=function(){return h1().replace('<div class="c"><b>Последние ошибки</b>',homeX()+'<div class="c"><b>Последние ошибки</b>')};
@@ -1810,7 +1811,7 @@ practice:{
 let L=!d.length?LN.bobr.start:due?LN.bobr.due:er?LN.bobr.err:LN.bobr.hello;
 const msg=L[0].replace('{n}',due).replace('{t}',er&&er.tag||'');
 const hero=CC.html({key:'home',characterId:'bobr',size:'md',emotion:L[1],message:msg});
-return h.replace('<h1>Mój dzień</h1>','<h1>Mój dzień</h1>'+hero)}}
+return h}}
 
 /* Учёба: Пани Аист */
 {const l0=W.learn;W.learn=function(){const h=l0();let n=0;try{n=(S.diag||[]).length}catch(e){}
@@ -3342,19 +3343,22 @@ const stages=[
 ];
 const done=stages.filter(([,completed])=>completed).length;
 const hint=exam===null?'':exam<today?'Дата собеседования прошла.':exam===today?'Собеседование сегодня.':'До собеседования: '+(exam-today)+' дн.';
-return `<section class="c" aria-labelledby="interview-title">
-<h2 id="interview-title" style="margin-top:0">Наша цель: подготовить вас к собеседованию на Карту Поляка.</h2>
-<p>Практикуйте польский, погружайтесь в историю, знакомьтесь с культурой Польши и попробуйте пройти собеседование.</p>
-${date?'<div class="mu">Дата собеседования: '+date+'</div>':''}
-<button onclick="RT.editInterview()">${exam===null?'Указать дату':'Изменить дату и график'}</button>
-${hint?'<div class="mu">'+hint+'</div>':''}
-<div style="margin-top:8px">Шкала <button type="button" aria-expanded="false" aria-controls="interview-stages" onclick="RT.toggleInterviewStages(this)" style="min-height:44px;margin:0;padding:0 3px;background:none;border:0;border-radius:0;text-decoration:underline;color:var(--rd)">подготовки</button> <span class="mu">${done} из ${stages.length}</span></div>
+return `<section class="c" aria-label="Прогресс">
+
+
+
+
+
+<div style="display:flex;align-items:center;gap:5px"><b>Прогресс</b> <span class="mu">${done} из ${stages.length}</span> <button type="button" aria-expanded="false" aria-controls="interview-stages" onclick="RT.toggleInterviewStages(this)" style="min-height:44px;margin:0 0 0 auto;padding:0 3px;background:none;border:0;border-radius:0;text-decoration:underline;color:var(--rd)">Этапы</button></div>
 <progress aria-label="Выполненные этапы подготовки" value="${done}" max="${stages.length}" style="width:100%;display:block;accent-color:var(--rd)"></progress>
 <ul id="interview-stages" hidden style="list-style:none;padding:0;margin:8px 0 0">${stages.map(([label,completed,action])=>`
 <li style="display:flex;align-items:center;gap:8px">
 <span aria-hidden="true" style="min-width:1em;color:${completed?'var(--ok)':'var(--mu)'}">${completed?'✓':'○'}</span>
 <button type="button" onclick="${action}" aria-label="${label}, ${completed?'этап выполнен':'этап не выполнен'}" style="text-align:left;min-height:44px;margin:0;padding:4px 0;border:0;background:none">${label}</button>
-</li>`).join('')}</ul></section>`;
+</li>`).join('')}</ul>${date?'<div class="mu">Дата собеседования: '+date+'</div>':''}
+<button style="border:0;padding:0;min-height:40px;margin:0;color:var(--rd);font-size:15px" onclick="RT.editInterview()">${exam===null?'Указать дату собеседования':'Изменить дату и график'}</button>
+${hint?'<div class="mu">'+hint+'</div>':''}</section>`;
+
 };
 const toggleInterviewStages=button=>{
 const stages=document.getElementById('interview-stages');
@@ -3578,8 +3582,8 @@ const E2=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','
 const ORD='<details style="margin-top:10px"><summary style="min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--rd);text-decoration:underline;font-size:16px">ⓘ Почему такой порядок: как связаны темы</summary><div class="mu" style="margin-top:4px;line-height:1.55"><p style="margin:6px 0"><b>1. Старт.</b> Короткая диагностика показывает, с чего начать. Это не экзамен и не присвоение уровня.</p><p style="margin:6px 0"><b>2. Уроки идут от простого к сложному.</b> Знакомство и простые фразы → вопросы о себе и семье → звуки, числа, спряжение глаголов → города, прошедшее время, профессия → ваш рассказ. После каждого модуля есть контрольная проверка.</p><p style="margin:6px 0"><b>3. Темы опираются друг на друга.</b> Винительный падеж нужен перед творительным, предложным и родительным. Спряжение глаголов — перед прошедшим временем. Родительный падеж — перед числительными. Поэтому приложение предлагает новую тему только после той, на которой она строится.</p><p style="margin:6px 0"><b>4. Повторения.</b> Пройденное возвращается через дни и недели: так оно лучше удерживается. Если что-то идёт тяжело, маршрут добавит объяснение другим способом и практику.</p><p style="margin:6px 0"><b>5. Культура и история</b> идут рядом с языком: они входят в собеседование так же, как грамматика и разговор.</p><p style="margin:6px 0">Порядок тем и их важность — рабочие предположения, они ещё не проверены измерениями на учениках.</p></div></details>';
 /* ---- Home ---- */
 {const h0=W.home;W.home=function(){let h=h0();
-const hero='<div class="flag"><div class="w"><small>Witaj! Добро пожаловать в</small><b>POLONIA</b></div><div class="r"><span>польский для собеседования на Kartę Polaka</span></div></div>'
-+RT.interviewCard();
+const hero=''
+;
 h=h.replace(/<div class="c"><b>Подготовка к собеседованию<\/b>[\s\S]*?<\/div>/,'').replace(/<div class="c"><button onclick="go\('say'\)">⚙ Настройки голоса<\/button><\/div>/,'');
 h=h.replace(/<div class="mu">Почему: [\s\S]*?<\/div>/g,'<div style="height:6px"></div>').replace(/<div class="mu" style="margin-top:8px">«[\s\S]*?<\/div>(?=<details)/,ORD).replace(/<div class="mu" style="margin:4px 0">Программа:[\s\S]*?(\d+) мин в день[\s\S]*?(<button[^>]*>Изменить цель<\/button>)<\/div>/,'<div class="mu" style="margin:4px 0">$1 мин в день · $2</div>').replace(/<div class="mu" style="margin:4px 0">Дата не указана: показан скользящий план[\s\S]*?<\/div>/,'').replace(/<details style="margin-top:10px"><summary class="mu">Компетенции[\s\S]*?<\/details>/,'').replace('🎯 Цель: собеседование на Kartę Polaka<br>Уровень: <b>не присваивается</b> <span class="mu">(см. «Postęp»: что проверено, а что нет)</span>','').replace(/<div class="c"><\/div>/g,'').replace('<div class="c"><b>Последние ошибки</b><div class="mu">Пока нет.</div></div>','');
 return h.replace('<h1>Mój dzień</h1>',hero+'<h2>Mój dzień</h2>')}}
@@ -4340,12 +4344,25 @@ return '<section class="c" aria-label="Сегодняшний прогресс">
 (progressSaveError?'<p class="bad" role="status">Не удалось сохранить данные в браузере.</p>':'')+'</section>';
 };
 {const home=W.home,progress=W.prog;
-W.home=()=>home().replace('<h2>Mój dzień</h2>',todayProgress()+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')+'<h2>Mój dzień</h2>');
+W.home=()=>home().replace('<h2>Mój dzień</h2>','');
 W.prog=()=>progress().replace('<h1>Mój postęp</h1>','<h1>Mój postęp</h1>'+todayProgress()+(window.poloniaPilot?pilotPanel():''));
 }
 {const before=W.home;
-W.home=()=>{const h=before(),marker='</span></div></div>';const i=h.indexOf(marker);
-const pos=i<0?0:i+marker.length;return h.slice(0,pos)+storyPage()+h.slice(pos)};
+W.home=()=>{
+const pending=pendingHome(), diag=S.res?.kind==='diag'&&S.res.i<S.res.ids.length;
+const hello=CC.html({key:'home',characterId:'bobr',emotion:'happy',message:'Witaj! Вместе подготовимся к собеседованию на Карту Поляка. Потренируем польский и поговорим об истории и культуре Польши.'});
+const intro='<h1 style="letter-spacing:.14em;font-size:25px;margin:0;text-align:center;border-bottom:4px solid var(--rd);padding:5px 0 8px">POLONIA</h1>'+hello;
+const check=diag?'':'<button style="width:100%;text-align:left;margin:0;font-weight:600;padding:13px 14px" onclick="'+(diag?'resQ()':'dgStart()')+'">'+(diag?'Продолжить диагностику':S.diag.length?'Пройти диагностику ещё раз':'Оценить свой польский в диагностике')+' <span style="color:var(--rd)">→</span></button>';
+let next=pending;
+if(!next){const step=RT.route().steps.find(x=>x.y!=='diag'&&x.f&&x.b);
+if(step)next='<div style="margin-top:6px"><b>'+E(step.t)+'</b><br><button class="p" onclick="'+E(step.f).replace(/"/g,'&quot;')+'">'+E(step.b)+'</button></div>'}
+const today=todayProgress();
+const stats=today.includes('За сегодня пока нет')&&!progressSaveError?'':today.replace(/^[\s\S]*?<\/h2>/,'<details><summary>Сегодня</summary>').replace(/<\/section>$/,'</details>');
+const progress=RT.interviewCard().replace('</ul>','</ul>'+next+stats);
+const more=before().replace('<b>Мой маршрут</b>','');
+return intro+storyPage().replace('font-size:19px','font-size:17px')+check+progress+'<details class="c"><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
+};
+
 for(const key of ['quiz','les','wx']){
  const old=W[key];W[key]=function(){const h=old();const state=key==='quiz'?ui.qz:key==='les'?ui.ls:ui.wx;
  if(!state)return h;const i=state.qi??state.i??0;
