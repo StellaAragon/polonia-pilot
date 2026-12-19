@@ -142,6 +142,52 @@ dialog.plPopup.view47{padding:8px 14px;max-height:96vh;max-height:96dvh;width:mi
 @media(max-width:365px){.atlas49 .encGrid button.o{flex-direction:column;text-align:center}}
 .rulers40 .moreStory>summary b small{display:block}
 .rulers40 .moreStory:has(summary em){border-left:3px solid var(--rd)}
+</style><style>
+.lib51{--ink51:#263b48;--paper51:#f7eee1;--wine51:#9e1935;overflow-wrap:anywhere}
+.lib51 h1,.lib51 h2{letter-spacing:-.025em;line-height:1.22}
+.lib51 h1{font-size:clamp(23px,6.3vw,30px);margin:0}
+.lib51 h2{font-size:20px;margin:22px 0 10px}
+.lib51 .top51,.icons51,.guide51,.meta51{display:flex;align-items:center;gap:6px}
+.top51{justify-content:space-between;margin:4px 0 14px}
+.lib51 button{margin:0;line-height:1.25}
+.icons51{gap:0}
+.icons51 button,.lib51 .star51{display:grid;place-items:center;padding:0;border:none;background:none;color:var(--rd);height:44px;width:44px}
+.icons51 svg,.star51 svg{width:23px;height:23px}
+.lib51 .resume51{width:100%;border:0;border-radius:16px;background:linear-gradient(124deg,#1e3849,#365764);display:flex;align-items:center;text-align:left;gap:16px;padding:14px;color:white;margin-bottom:14px}
+.resume51>span{flex:1;min-width:0}
+.resume51 b{display:block;font:700 22px/1.12 Georgia,serif;margin:5px 0}
+.resume51 small{font-size:13px;color:#f8dfb3}
+.resume51 progress{display:block;height:6px;width:100%;margin-top:9px;accent-color:#ffd995}
+.lib51 .art51{display:block;aspect-ratio:2/3;background-size:400% 400%;background-repeat:no-repeat;border-radius:4px 10px 10px 4px;box-shadow:0 4px 9px #35241424,inset 5px 0 4px -3px #fff8,inset 8px 0 3px -6px #0006}
+.resume51 .art51{width:62px;flex:none}
+.cats51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cats51 button{background:#f1e2ce;color:#352a27;border:0;display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px 12px;text-align:left;min-height:76px}
+.cats51 button:nth-child(2){background:#dcebe5}.cats51 button:nth-child(3){background:#dfe6f3}.cats51 button:nth-child(4){background:#f5dfdb}
+.cats51 svg{width:38%;max-width:76px;flex:none}
+.cats51 b{font-size:clamp(15px,4.3vw,19px)}
+.cats51 small{display:block;font-size:13px;margin-top:3px}
+.guide51{gap:10px;margin:14px 0 8px;font-size:14px;line-height:1.4}
+.guide51 img{height:62px;width:62px;border-radius:50%;background:#f8e8df;object-fit:cover}
+.guide51 b{display:block;color:var(--rd);font-size:13px}
+.rail51{display:flex;overflow-x:auto;gap:14px;padding:4px 3px 10px 1px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin}
+.rail51 article{flex:0 0 clamp(122px,35vw,159px);scroll-snap-align:start;position:relative;min-width:0}
+.lib51 .book51{display:block;background:none;border:0;padding:0;width:100%;text-align:left}
+.book51 b{display:block;font:700 17px/1.12 Georgia,serif;margin:10px 0 4px}
+.book51 small{display:block;font-size:13px;color:var(--mu)}
+.meta51{margin-top:5px;color:var(--mu);font-size:12px}
+.meta51 strong{font-size:12px;padding:3px 6px;background:#e2ebe5;color:#285446;border-radius:5px}
+.lib51 .star51{position:absolute;top:0;right:0;color:#892435}
+.star51 svg{background:#fffcf5f5;border-radius:50%;padding:5px;width:32px;height:32px;box-shadow:0 2px 7px #0002}
+.lib51 .row51{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;min-height:52px;text-align:left;background:none;border:0;border-radius:0;border-bottom:1px solid var(--ln);width:100%}
+.row51 small{color:var(--rd);flex:none}
+.lib51 .mu{font-size:14px}.lib51 a{color:var(--rd)}
+.lib51 .movies45 h2{margin-top:18px}
+.lib51 .film45>div{min-height:110px}
+.lib51 .film45 p{font-size:15px}
+.lib51 .editor46 button{margin:5px 4px 5px 0}
+.lib51 .saved51{display:flex;align-items:center;gap:6px}
+.saved51>button:last-child{flex:none;color:var(--rd);padding:2px 8px;font-size:14px}
+@media(max-width:355px){.cats51 button{padding:7px}.cats51 svg{width:32%}.icons51 button{width:38px}.lib51 h1{font-size:22px}}
 </style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
@@ -237,7 +283,7 @@ const lv=p=>p<40?'A1':p<70?'A2':'A2–B1';
 const dueW=()=>vdue();
 const row=(n,a,why)=>`<div class="c"><b>${n}</b>`+(a[1]?`<div class="bar"><i style="width:${a[0]/a[1]*100}%"></i></div><div class="mu">${a[0]} из ${a[1]} верно</div>`:`<div class="mu">Нет данных. ${why||''}</div>`)+'</div>';
 function go(t){tab=t;R()}
-function R(k){$('#m').innerHTML=W[tab]();const a0=(tab=='quiz'||tab=='rev'||tab=='wx'||tab=='les')?ui.from:tab,a=SUBT[a0]||a0;$('nav').innerHTML=[['home','Dzień','Главная'],['learn','Nauka','Обучение'],['read','Czytanie','Чтение'],['ex','Konsul','Собеседование']].map(n=>`<button class="${n[0]==a?'on':''}" onclick="navTo('${n[0]}')">${n[1]}<br><small>${n[2]}</small></button>`).join('');if(!k)scrollTo(0,0)}
+function R(k){$('#m').innerHTML=W[tab]();const a0=(tab=='quiz'||tab=='rev'||tab=='wx'||tab=='les')?ui.from:tab,a=SUBT[a0]||a0;$('nav').innerHTML=[['home','Dzień','Главная'],['learn','Nauka','Обучение'],['read','Biblioteka','Библиотека'],['ex','Konsul','Собеседование']].map(n=>`<button class="${n[0]==a?'on':''}" onclick="navTo('${n[0]}')">${n[1]}<br><small>${n[2]}</small></button>`).join('');if(!k)scrollTo(0,0)}
 function runQuiz(l,t,kind){if(tab!='quiz'&&tab!='rev'&&tab!='wx')ui.from=tab;ui.qz={l,t,kind,i:0,s:0,a:null};tab='quiz';tmE('quiz_start',{kind,n:l.length});nq();R()}
 function nq(){const z=ui.qz,q=z.l[z.i];if(q&&q[2])z.o=q[2].map((_,i)=>i).sort(()=>Math.random()-.5);z.a=null}
 function rec2(q,ok,w){const z=ui.qz;if(ok)z.s++;if(z.kind=='diag')S.dq[q[7].id]=[ok?1:0,Date.now()];else{const s=S.st[q[0]]=S.st[q[0]]||[0,0];s[1]++;if(ok)s[0]++;lg(q[0],ok);qr(q,ok);qm(q,ok,z.kind)}if(!ok)S.errs.push({w,r:q[7].correctAnswer,tag:q[5]||q[0],k:q[0],ctx:q[1],id:q[7].id,g:q[7].variantGroup,src:z.kind});sv()}
@@ -4654,9 +4700,7 @@ if(!lib.modernV1){lib.archivedReadings={};for(const i of [6,7]){lib.archivedRead
 const persist=()=>{try{localStorage.setItem('poloniaLibrary1',JSON.stringify(lib))}catch{toast('Не удалось сохранить место чтения на устройстве')}};
 const lbBtn=(act,label,cl='')=>'<button class="'+cl+'" onclick="'+act+'">'+label+'</button>';
 const palette=['#78314b','#24485b','#885222','#31594e','#394276','#815130','#513e58','#224866','#17645d','#923743','#42467b','#7a492a','#345368','#28625c','#61432d','#8f4048'];
-const cover=(b,i)=>'<button class="cover" onclick="bookGo('+i+')"><i aria-hidden="true" class="bookArt" style="background-position:'+(i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%"></i><small>'+E(b[1])+'</small><strong>'+E(b[0])+'</strong><small>'+E(b[2])+'</small><span>'+(lib.p[i]?.done?'✓ Прочитано':lib.p[i]?(i>=8?'Продолжить':'Продолжить · '+(lib.p[i].n+1)+'/3'):'Читать →')+'</span></button>';
 const readBefore=W.read;
-W.read=()=>{let h=readBefore();return !ui.tx&&!ui.rm?h.replace('</h1>',()=>'</h1><button class="libLink" onclick="go(\'shelf\')"><b>Biblioteka</b> · Библиотека <span>→</span><small>8 рассказов целиком и 8 отрывков · перевод по словам · кино и сериалы</small></button>'+editor46()):h};
 const screen45=[
 ['Miś Uszatek','Мишка Ушастик','Послушайте, как герои прощаются перед сном. Повторите пожелание спокойной ночи.'],
 ['Rodzina Treflików','Семья Трефликов','В семейных приключениях прислушайтесь к обращениям. Как дети зовут маму и папу?'],
@@ -4680,20 +4724,84 @@ function cinema45(){
  return '<section class="movies45 gallery45"><h2>Польский на экране</h2><div class="tabs45">'+['Мультфильмы','Фильмы','Сериалы'].map((v,i)=>'<button aria-pressed="'+(i===0)+'" onclick="movies45(this,'+i+')">'+v+'</button>').join('')+'</div><div class="rail45" onscroll="this.nextElementSibling.children[1].textContent=(Math.round(this.scrollLeft/this.clientWidth)+1)+\' / 3\'">'+slides45(0)+'</div><div class="arrows45"><button aria-label="Предыдущая карточка" onclick="shift45(this,-1)">←</button><small>1 / 3</small><button aria-label="Следующая карточка" onclick="shift45(this,1)">→</button></div></section>'
 }
 
-W.shelf=()=>'<h1>Biblioteka</h1><p class="mu">Нажмите на слово, чтобы услышать его и увидеть перевод.</p>'+
-(lib.last!=null&&!lib.p[lib.last]?.done?lbBtn('bookGo('+lib.last+')','Продолжить · '+shelf[lib.last][0],'p'):'')+
-lbBtn("go('music')",'♫ Музыка')+lbBtn("go('regions')",'География Польши')+cinema45()+'<h2>Лёгкие рассказы целиком</h2><div class="bookGrid">'+[8,9,12,13,10,11,14,15].map(i=>cover(shelf[i],i).replace('class="cover"','class="cover" style="--book:'+palette[i]+'"')).join('')+'</div><h2>Современная литература</h2><div class="bookGrid">'+[6,7,0,1,2,3,4,5].map(i=>(i===0?'</div><div class="c"><b>Andrzej Sapkowski · Wiedźmin</b><p>Rozdroże kruków · Перекрёсток воронов</p><a href="https://andrzejsapkowski.pl/rozdroze-krukow-cytaty/" target="_blank" rel="noopener noreferrer">Читать цитаты на польском ↗</a></div><h2>Классика</h2><div class="bookGrid">':'')+cover(shelf[i],i).replace('class="cover"','class="cover" style="--book:'+palette[i]+'"')).join('')+'</div>'+
-'<details class="c"><summary>Закладки · '+Object.keys(lib.marks).length+'</summary>'+Object.keys(lib.marks).map(k=>{let [i,n]=k.split('-');return lbBtn('bookGo('+Number(i)+','+Number(n)+')',shelf[i][0]+' · '+(+n+1))}).join('')+'</details>'+
-'<details class="c"><summary>Слова из книг · '+Object.keys(lib.words).length+'</summary>'+Object.entries(lib.words).map(([k,v],i)=>'<p>'+wordMarkup(k)+' · '+E(v)+' '+lbBtn('bookDrop('+i+')','Удалить')+'</p>').join('')+'</details>'+
-editor46();
-window.bookDrop=i=>{delete lib.words[Object.keys(lib.words)[i]];persist();R(1);const el=document.querySelector('.bookGrid + details + details');if(el)el.open=true};
+SUBT.shelf=SUBT.reader=SUBT.books51=SUBT.audio51=SUBT.watch51=SUBT.mine51=SUBT.marks51=SUBT.words51='read';
+const drawings51=[
+'<g transform="rotate(-9 40 35)"><rect x="9" y="17" width="62" height="41" rx="4" fill="#a43732"/><path fill="#fff9e9" d="M12 12Q28 7 40 15Q51 7 68 12V51Q54 46 40 54Q28 46 12 51Z"/><path stroke="#b78e65" d="M40 15V53M18 22l15 1m-15 6 15 1m-15 6 15 1m14-14 15-2m-15 9 15-2m-15 9 15-2"/><path fill="#bc332f" d="M50 11l6-1v18l-3-3-3 4z"/></g>',
+'<circle cx="40" cy="38" r="27" fill="#b2d4cb"/><path d="M15 41V33a25 25 0 0150 0v8" fill="none" stroke="#24474a" stroke-width="7"/><g fill="#327268"><rect x="9" y="33" width="17" height="23" rx="7"/><rect x="54" y="33" width="17" height="23" rx="7"/></g><path fill="#ad4834" d="M36 32l16-4v6l-12 3v11a6 5 0 11-4-5z"/>',
+'<g transform="rotate(-6 40 35)"><rect x="10" y="25" width="60" height="36" rx="4" fill="#294158"/><path fill="#f5c677" d="M34 34v19l16-10z"/><path stroke="#294158" stroke-width="11" d="M10 20L70 8"/><path stroke="#fff" stroke-width="6" d="M17 13l8 9m8-12 8 9m8-12 8 9M15 29l8-8m8 8 8-8m8 8 8-8"/></g>',
+'<g transform="rotate(9 40 35)"><rect x="15" y="10" width="43" height="53" rx="4" fill="#ac584d"/><rect x="19" y="6" width="42" height="53" rx="3" fill="#fffbef"/><path stroke="#be9283" stroke-width="2" d="M26 19h26M26 27h26M26 35h17M26 43h11"/></g><path stroke="#c87e30" stroke-width="8" d="M44 49l24-35"/><path fill="#753b25" d="M41 47l6 4-8 5z"/>'
+];
+const icon51=(i,on=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+['M6 3h12v18l-6-4-6 4z','M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0zM12 6v14','M12 2l3 6.6 7 .8-5.2 5 1.4 7-6.2-3.6-6.2 3.6 1.4-7-5.2-5 7-.8z'][i]+'"/></svg>';
+const tabs51=()=>'<div class="cats51">'+[['Czytam','Читаю','books51'],['Słucham','Слушаю','audio51'],['Oglądam','Смотрю','watch51'],['Moje teksty','Мои тексты','mine51']].map(([pl,ru,id],i)=>lbBtn("go('"+id+"')",'<span><b lang="pl">'+pl+'</b><small>'+ru+'</small></span><svg aria-hidden="true" viewBox="0 0 80 70">'+drawings51[i]+'</svg>')).join('')+'</div>';
+const art51=i=>'<i class="art51 bookArt" aria-hidden="true" style="background-color:'+palette[i]+';background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i>';
+const easy51=[8,9,12,13,10,11,14,15],classic51=[0,1,2,3,4,5];
+const level51=i=>i<8?['B1','B1','B1','B1','B1','B1','A2','B1'][i]:shelf[i][2].slice(0,2);
+lib.stars??={};
+window.star51=(el,i)=>{
+ if(lib.stars[i])delete lib.stars[i];else lib.stars[i]=1;
+ persist();
+ if(tab==='marks51')return R(1);
+ document.querySelectorAll('[data-star51="'+i+'"]').forEach(b=>{b.setAttribute('aria-pressed',!!lib.stars[i]);b.innerHTML=icon51(2,!!lib.stars[i])})
+};
+const rail51=(title,ids)=>!ids.length?'':'<h2>'+title+'</h2><div class="rail51" aria-label="'+title+'">'+ids.map(i=>{
+ const b=shelf[i],mins=Math.max(1,Math.ceil(b[3].split(/\s+/).length/45));
+ return '<article>'+lbBtn('bookGo('+i+(lib.p[i]?.done?',0':'')+')',art51(i)+'<b lang="pl">'+E(b[0])+'</b><small>'+(i<8?E(b[1])+' · отрывок':'Рассказ целиком')+'</small><span class="meta51"><strong>'+level51(i)+'</strong> ~'+mins+' мин'+(lib.p[i]?.done?' · ✓':'')+'</span>','book51')+
+ '<button class="star51" data-star51="'+i+'" aria-label="Избранное · '+E(b[0])+'" aria-pressed="'+!!lib.stars[i]+'" onclick="star51(this,'+i+')">'+icon51(2,!!lib.stars[i])+'</button></article>'
+}).join('')+'</div>';
+const books51=(skip=[])=>rail51('Лёгкое чтение',easy51.filter(i=>!skip.includes(i)))+rail51('Польская классика',classic51.filter(i=>!skip.includes(i)))+rail51('Современная литература',[6,7].filter(i=>!skip.includes(i)))+'<p><a href="https://andrzejsapkowski.pl/rozdroze-krukow-cytaty/" target="_blank" rel="noopener noreferrer">Andrzej Sapkowski · Wiedźmin — цитаты ↗</a></p>';
+const row51=(act,name,badge='›')=>lbBtn(act,'<span>'+E(name)+'</span><small>'+badge+'</small>','row51');
+const page51=(title,body)=>'<div class="lib51"><h1>'+title+'</h1>'+body+'</div>';
+function resume51(){
+ const i=lib.last,p=lib.p[i];if(i==null||!shelf[i]||!p||p.done)return '';
+ const total=i<8?3:2,stage=i<8?p.n+1:p.n===2?2:1;
+ return lbBtn('bookGo('+i+')',art51(i)+'<span><small>Продолжить чтение →</small><b lang="pl">'+E(shelf[i][0])+'</b><small>Этап '+stage+' из '+total+' · '+(p.n===2?'Вопрос':p.n?'Упрощённый текст':'Текст')+'</small><progress aria-label="Текущий этап" max="'+total+'" value="'+stage+'"></progress></span>','resume51')
+}
+function suggest51(){
+ const band=S.diag.slice().reverse().find(d=>d.lang?.r?.[0])?.lang.r[0]||'A1';
+ const level=['A1','A2'].includes(band)?band:'B1';
+ const topics=chosen43().map(id=>label43(bank43.get(id))).join(' ').toLowerCase();
+ const ranks=[/mickiewicz|tadeusz/,/słowacki|kordian/,/sienkiewicz|vadis/,/potop/,/grunwald|krzyż/,/reymont|chłopi/,/fantast/,/poez/,/kot/,/toruń|kujawsko/,/kraków|małopol/,/wawel|smok/,/kaw/,/pies/,/histori/,/pierog|wigilia/];
+ const score=i=>(level51(i)===level?4:0)+(ranks[i].test(topics)?3:0)+(i>=8?1:0);
+ const pool=[...easy51,6,7,...classic51].filter(i=>i!==lib.last&&!lib.p[i]?.done).sort((a,b)=>score(b)-score(a));
+ if(!pool.length)return books51();
+ const rec=pool.filter(i=>i<6||i>=8||pool.find(j=>j===6||j===7)===i).slice(0,4);
+ return '<div class="guide51">'+actor45('aist','reading')+'<div><b>Пани Аист</b>'+(level51(rec[0])==='A1'?'Начните с короткого рассказа. ':rec[0]>=8?'Попробуйте прочитать рассказ целиком. ':'Попробуйте отрывок в оригинале. ')+'Коснитесь слова, чтобы услышать его и увидеть перевод.</div></div>'+rail51('Рекомендуем вам',rec)+books51(rec)
+}
+W.shelf=()=>'<div class="lib51"><div class="top51"><h1>Biblioteka</h1><div class="icons51">'+['Закладки и избранное','Мой словарь'].map((x,i)=>'<button aria-label="'+x+'" title="'+x+'" onclick="go(&quot;'+(i?'words51':'marks51')+'&quot;)">'+icon51(i)+'</button>').join('')+'</div></div>'+resume51()+tabs51()+suggest51()+cinema45()+'</div>';
+W.read=()=>ui.tx||ui.rm?readBefore():W.shelf();
+window.practice51=i=>{ui.tx=TEXTS[i].id;ui.rm=null;go('read')};
+W.books51=()=>page51('Czytam','<h2>Тексты с вопросами</h2>'+TEXTS.map((t,i)=>row51('practice51('+i+')',t.title,t.level+' ›')).join('')+books51());
+W.watch51=()=>page51('Oglądam',cinema45());
+W.audio51=()=>page51('Słucham',row51("go('music')",'Музыка Польши')+'<h2>Рассказы на польском</h2><p class="mu">Озвучивает польский голос устройства.</p>'+easy51.map(i=>row51('listen51('+i+')',shelf[i][0],'▶ '+level51(i))).join(''));
+window.listen51=i=>{bookGo(i,0);if(sp(shelf[i][3]))toast('Воспроизведение · '+shelf[i][0])};
+W.marks51=()=>page51('Закладки',rail51('Избранное',Object.keys(lib.stars).map(Number).filter(i=>shelf[i]))+'<h2>Места в книгах</h2>'+(Object.keys(lib.marks).map(k=>{const [i,n]=k.split('-').map(Number);return row51('bookGo('+i+','+n+')',shelf[i][0],n===2?'Вопрос':n?'Упрощённый текст':'Текст')}).join('')||'<p class="mu">В книге нажмите «Закладка», чтобы вернуться к нужному месту. Звёздочка на обложке сохраняет книгу в избранном.</p>'));
+W.words51=()=>page51('Мой словарь',Object.entries(lib.words).map(([k,v],i)=>'<div class="saved51"><p style="flex:1">'+wordMarkup(k)+' · '+E(v)+'</p>'+lbBtn('bookDrop('+i+')','Удалить')+'</div>').join('')||'<p class="mu">Коснитесь слова в книге и нажмите «Сохранить слово».</p>');
+window.bookDrop=i=>{delete lib.words[Object.keys(lib.words)[i]];persist();R(1)};
+let personal51=[];
+try{const a=JSON.parse(localStorage.getItem('poloniaTexts51'));if(Array.isArray(a))personal51=a.filter(x=>typeof x?.value==='string'&&typeof x.title==='string')}catch{}
+function write51(next){
+ try{localStorage.setItem('poloniaTexts51',JSON.stringify(next));personal51=next;return true}
+ catch{toast('Не удалось сохранить. Проверьте свободное место в браузере.');return false}
+}
+window.keep51=()=>{
+ const value=document.getElementById('paste46').value.trim();
+ if(!value||new Blob([value]).size>2097152)return toast('Добавьте текст до 2 МБ.');
+ const title=file46||value.split('\n')[0].slice(0,60);
+ if(write51([{value,title,lang:lang46},...personal51.filter(x=>x.value!==value)])){draft46=value;R(1);toast('Текст сохранён на этом устройстве')}
+};
+window.load51=i=>{
+ const x=personal51[i];draft46=x.value;file46=x.title;lang46=x.lang;R(1);open46()
+};
+window.remove51=i=>{if(confirm('Удалить текст из сохранённых на этом устройстве?')&&write51(personal51.filter((_,j)=>i!==j)))R(1)};
+W.mine51=()=>page51('Moje teksty',editor46()+'<h2>Сохранённые тексты</h2>'+personal51.map((x,i)=>'<div class="saved51">'+row51('load51('+i+')',x.title)+lbBtn('remove51('+i+')','Удалить')+'</div>').join('')+row51('bioRead()','Мой рассказ о семье')+row51("go('mt')",'Тренировка по рассказу'));
+
 let draft46='',lang46='auto',file46='',source46='read';
 window.setLang46=v=>{lang46=v};window.setDraft46=v=>{draft46=v;file46=''};window.readSound46=()=>sp(custom.translations[custom.n]);
 function editor46(){
- return '<details class="c editor46"><summary>Вставить текст или открыть файл</summary><p class="mu">Польский или русский · .txt в UTF-8 до 2 МБ. Текст доступен до перезагрузки страницы.</p>'+
+ return '<details open class="c editor46"><summary>Вставить текст или открыть файл</summary><p class="mu">Польский или русский · .txt в UTF-8 до 2 МБ. Сохраняйте по желанию в этом браузере. При онлайн-переводе текст получит внешний сервис.</p>'+
  '<label>Язык оригинала<select onchange="setLang46(this.value)">'+[['auto','Определить автоматически'],['pl','Польский'],['ru','Русский']].map(([v,l])=>'<option value="'+v+'" '+(v===lang46?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
  '<textarea id="paste46" rows="5" aria-label="Свой текст" placeholder="Вставьте сюда текст…" oninput="setDraft46(this.value)">'+E(draft46)+'</textarea>'+
- '<label class="pick46">Загрузить .txt<input type="file" accept=".txt,text/plain" onchange="bookFile(this)"></label><button class="p" onclick="open46()">Читать</button><div role="status" class="mu" id="msg46"></div></details>'+
+ '<label class="pick46">Загрузить .txt<input type="file" accept=".txt,text/plain" onchange="bookFile(this)"></label><button class="p" onclick="open46()">Читать</button><button onclick="keep51()">Сохранить на устройстве</button><div role="status" class="mu" id="msg46"></div></details>'+
  (custom?lbBtn('bookGo(-1)','Продолжить чтение · '+E(custom.title)):'')
 }
 function pages46(t){
@@ -4766,11 +4874,11 @@ const b=document.createElement('button');b.textContent='Сохранить сл�
 W.reader=()=>{
 if(idx<0?!custom:!lib.p[idx])return W.shelf();if(idx<0)return personalRead46();
 const b=shelf[idx],p=b?lib.p[idx]:custom,n=p.n,N=b?3:p.pages.length;
-let h=lbBtn("go('shelf')",'← Библиотека')+(b?lbBtn('bookMark()',lib.marks[idx+'-'+n]?'✓ В закладках':'＋ Закладка'):'')+
+let h=(b?lbBtn('bookMark()',lib.marks[idx+'-'+n]?'✓ В закладках':'＋ Закладка'):'')+
 '<h1 style="overflow-wrap:anywhere">'+E(b?b[0]:p.title)+'</h1><div class="mu">'+(b?b[1]+' · ':'')+(idx>=8?(n===2?2:1):n+1)+' / '+(idx>=8?2:N)+'</div>';
 if(b&&n===2){let opts=b[10].split('|');return h+'<h2>'+b[9]+'</h2>'+opts.map((x,j)=>p.a==null?lbBtn('bookAnswer('+j+')',x,'o'):'').join('')+(p.a!=null?'<section class="c" role="status"><b>'+(p.a===b[11]?'Верно!':'Ваш ответ · '+opts[p.a])+'</b><p>Правильный ответ · '+opts[b[11]]+'</p>'+b[8]+'</section>'+lbBtn('bookRetry()','Ещё раз')+lbBtn("go('shelf')",'К другим книгам','p'):'')+lbBtn('bookGo('+idx+',0)',idx>=8?'К рассказу':'К отрывку')}
 let j=0;const body=wordMarkup(pageText()).replaceAll('openPL(this.textContent)',()=> 'bookTerm(this,'+(b&&!n?j++:-1)+')');
-h+='<div class="c"><b>'+(b?(n?'Объяснение простыми словами · A2–B1':idx>=8?'Рассказ целиком':'Оригинал · отрывок'):'Мой текст')+'</b><p class="mu">Нажмите на слово для перевода и озвучки</p><p lang="pl" style="font:22px/1.85 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere">'+body+'</p>'+lbBtn('bookSpeak()','🔊 Послушать')+(b?'<details><summary>Перевод на русский</summary><p>'+b[n?8:4]+'</p></details>':'')+'</div>';
+h+='<div class="c"><b>'+(b?(n?'Объяснение простыми словами · A2–B1':idx>=8?'Рассказ целиком':'Оригинал · отрывок'):'Мой текст')+'</b><p class="mu">Нажмите на слово для перевода и озвучки</p><p lang="pl" style="font:22px/1.85 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere">'+body+'</p>'+lbBtn('bookSpeak()','Послушать')+lbBtn('window.speechSynthesis?.cancel()','Стоп')+(b?'<details><summary>Перевод на русский</summary><p>'+b[n?8:4]+'</p></details>':'')+'</div>';
 if(b&&!n)h+='<details class="c"><summary>Подсказка по грамматике</summary><p>'+b[6]+'</p></details>';
 if(idx>=8)return h+lbBtn('bookGo('+idx+',2)','Проверить себя','p');
 return h+(n?lbBtn('bookGo('+idx+','+(n-1)+')','← Назад'):'')+(n<N-1?lbBtn('bookGo('+idx+','+(n+1)+')',b?(n?'Проверить себя':'Упрощённый текст'):'Дальше','p'):'')+(b?'<p><a style="color:var(--rd)" target="_blank" rel="noopener noreferrer" href="'+(b[12].startsWith('https')?b[12]:'https://wolnelektury.pl/katalog/lektura/'+b[12]+'.html')+'">Источник отрывка ↗</a></p>'+(idx>=6?'<p class="mu">Wolne Lektury · '+b[1]+' · '+b[0]+'. Отрывок, учебный перевод и адаптация Polonia доступны по лицензии '+(idx===6?'<a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener">Free Art License 1.3</a>':'<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>')+'</p>':''):'')
@@ -4938,7 +5046,7 @@ if(i===0)all=[["Bolesław I Chrobry","W 1000 roku Bolesław przyjął w Gnieźni
 if(i===0)return rulers40(all,events);
 if(i===8)all.sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
 return '<input aria-label="Поиск по рассказам" type="search" placeholder="Слово или год · PL / RU" style="width:100%" oninput="filter37(this)"><p class="mu" aria-live="polite">Рассказов · '+(all.length+(i===8?eras44.length:0))+'</p>'+(i===8?list37(0,[],false,all):(i===1?[8,9,10,0,1,2,3,4,5,6,7].map(k=>music41(all[k],k)):all.map(story37)).join(''))+refs37(i)}
-W.music=()=>lbBtn(encMusic?"go('atlas45')":"go('shelf')",encMusic?'← Энциклопедия':'← Библиотека')+'<h1>Muzyka</h1>'+player41()+list37(1);
+W.music=()=>lbBtn(encMusic?"go('atlas45')":"go('audio51')",encMusic?'← Энциклопедия':'← Слушаю')+'<h1>Muzyka</h1>'+player41()+list37(1);
 W.encyclopedia=()=>{const [,title,,rows]=encItems[encId];return '<h1>'+(encId===0?'Как менялась власть в Польше':title)+'</h1>'+list37(encId,rows)+'<h2>На собеседовании</h2><div class="c"><b>'+encQA[encId][0]+'</b><details><summary>Пример ответа</summary><p>'+encQA[encId][1]+'</p></details>'+(encId===8?'<p><b>'+encQA[0][0]+'</b></p><details><summary>Пример ответа</summary><p>'+encQA[0][1]+'</p></details>':'')+'</div>'+({2:lbBtn("go('music')","Музыка"),4:lbBtn("go('shelf')","Открыть библиотеку"),6:lbBtn("go('regions')","Костюмы и ремёсла")}[encId]||'')};
 encQA[0]=['Co zmieniło się w Polsce w 1989 roku?','Po rozmowach przy Okrągłym Stole odbyły się częściowo wolne wybory do Sejmu i wolne wybory do Senatu. Opozycja mogła współtworzyć rząd.'];
 const encGrid='<section><h2>Энциклопедия</h2><div class="encGrid">'+[8,3,1,2,4,5,6,7].map(i=>[...encItems[i].slice(0,2),i]).map(([icon,title,i])=>'<button class="o" onclick="showEnc('+i+')"><span aria-hidden="true">'+icon+'</span>'+title.replace('Государственные','Государ&shy;ственные')+'</button>').join('')+'</div></section>';
