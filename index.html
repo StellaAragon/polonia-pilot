@@ -118,13 +118,21 @@ body button.tile45{padding:0 0 14px;border:1px solid var(--ln);box-shadow:0 3px 
 .view47 a{color:var(--rd);font-size:15px}
 dialog.plPopup{overflow:auto}
 </style><style>
-dialog.plPopup.view47{padding:0 14px 14px;max-height:88dvh;width:min(94vw,420px);overscroll-behavior:contain}
-.head49{display:flex;align-items:center;gap:6px;position:sticky;top:0;z-index:2;background:var(--cd);padding:10px 0;border-bottom:1px solid var(--ln);margin-bottom:10px}
-.head49 h2{font-size:17px;margin:0 auto 0 0;line-height:1.2}
-.view47 .head49 button{margin:0;min-height:44px;flex:none}
-.view47 .head49 .save47{font-size:16px;padding:6px 11px}
-.view47 .media47 img{max-height:25dvh}
-.view47 textarea{scroll-margin-top:86px}
+dialog.plPopup.view47{padding:8px 14px;max-height:96vh;max-height:96dvh;width:min(94vw,420px);overscroll-behavior:contain;line-height:1.25}
+.head49{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.head49 h2{font-size:18px;margin:0}
+.view47 .head49 button{margin:0;min-height:44px}
+.view47 .media47 img{display:block;height:clamp(68px,calc(90dvh - 315px),235px);max-height:32dvh}
+.view47 a{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;line-height:32px}
+.view47 label{font-size:15px;margin:5px 0}
+.view47 label:first-of-type{display:flex;align-items:center;gap:10px}
+.view47 select{flex:1;min-width:0;margin:0}
+.view47 textarea{height:60px;min-height:44px;margin:3px 0;resize:none}
+.view47 [role=status]{font-size:14px;margin:0}
+.view47 .save47{display:block;width:100%;margin:8px 0 2px;padding:7px;min-height:44px;text-align:center}
+.view47 .append47,.view47 .remove47{font-size:14px;padding:4px 0;background:none;border:0;min-height:44px;margin:0;text-align:center}
+.more49{display:flex;align-items:center;justify-content:space-between;gap:8px}
+@media(max-height:430px){.view47 .media47{display:none}.view47 textarea{height:44px}}
 .atlas49 .map45{max-width:450px;margin:0 auto 12px}
 .atlas49 .encGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
 .atlas49 .encGrid button.o{flex-direction:row;align-items:center;text-align:left;hyphens:none;font-size:clamp(13px,3.5vw,16px);min-height:56px;padding:6px 7px;gap:6px}
@@ -5325,7 +5333,7 @@ function albumDb47(op,arg){
 const opts47=sel=>groups47.map((title,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+title+'</option>').join('');
 function view47(item,url){
  const d=document.createElement('dialog');d.className='plPopup view47';d.setAttribute('aria-label','Материал альбома');
- d.innerHTML='<div class="head49"><h2>Мой альбом</h2><button class="p save47">Сохранить</button><button class="plClose" aria-label="Закрыть">×</button></div><div class="media47"></div><a target="_blank" rel="noopener noreferrer"></a><label>Раздел<select>'+opts47(item.group)+'</select></label><label>Подпись<textarea rows="4" placeholder="Кто, где, когда? Что запомнилось?"></textarea></label><p role="status"></p><button class="append47">Подпись в черновик рассказа</button><button class="link47 remove47">Удалить из альбома</button>';
+ d.innerHTML='<div class="head49"><h2>Мой альбом</h2><button class="plClose" aria-label="Закрыть">×</button></div><div class="media47"></div><a target="_blank" rel="noopener noreferrer"></a><label>Раздел<select>'+opts47(item.group)+'</select></label><label>Подпись<textarea rows="2" placeholder="Кто, где, когда? Что запомнилось?"></textarea></label><p role="status"></p><button class="p save47">Сохранить</button><div class="more49"><button class="append47">Подпись в черновик</button><button class="link47 remove47">Удалить из альбома</button></div>';
  const link=d.querySelector('a'),area=d.querySelector('textarea'),status=d.querySelector('[role=status]');
  link.href=url;link.textContent='Открыть · '+item.file.name+' ↗';area.value=item.note;
  if(item.file.type!=='application/pdf'){const img=new Image();img.src=url;img.alt=item.file.name;d.querySelector('.media47').appendChild(img)}
