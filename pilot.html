@@ -25,7 +25,18 @@ body .bookGrid .cover strong{font-size:clamp(18px,4.8vw,24px);line-height:1.15}
 body .bookGrid .cover small{line-height:1.3;font-size:12px}body .bookGrid .cover span{margin-top:auto;padding-top:5px}
 </style><link rel="stylesheet" href="./atlas37-0.css"><link rel="stylesheet" href="./atlas37-1.css"><style>
 body .moreStory[hidden]{display:none!important}body .moreStory>summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;overflow-wrap:anywhere}.moreStory>summary::-webkit-details-marker{display:none}.moreStory>summary:after{content:'＋';margin-left:auto;color:#be1032}.moreStory[open]>summary:after{content:'−'}.thumb37{flex:none;width:22%;max-width:92px}.thumb37 span{aspect-ratio:1;border-radius:10px}.moreStory[open]>summary{flex-wrap:wrap;margin-bottom:12px}.moreStory[open] .thumb37{width:min(100%,330px);max-width:none;margin:auto;flex-basis:min(100%,330px)}.moreStory[open] b{flex:1 1 80%}body .moreStory .plHint{margin:12px 0;line-height:1.55}body .moreStory .plHint p{padding:10px;background:#faf5ed;border-radius:8px;margin-top:6px}body .moreStory button.encName{color:#be1032;font-size:.88em;padding:6px 0}
-</style><link rel="stylesheet" href="./geo38.css"><link rel="stylesheet" href="./kings39.css"><style>.rulers40 h2,.rulers40 .moreStory{scroll-margin-top:85px}.rulers40 h2[hidden]{display:none!important}</style><style>.player41 select{width:100%;font-size:16px;padding:10px;border:1px solid #ddd;border-radius:12px;background:white;color:#222}.player41 .c{margin:0;padding:0;border:none;box-shadow:none}.player41 .c>b{display:none}.player41 p{margin:8px 0;font-size:.89em}.track41 .info41{border:none;padding:0;margin:0;background:none}.track41 .song41{margin:10px 0;font-size:.93em}.bar41{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar41 button{font-size:16px;padding:8px 12px;min-height:44px;width:auto}.bar41 a{font-size:15px;color:#bb1032}.screen41 iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;margin-top:12px}</style><style>body .link42,body .note42{padding:7px 0;margin:3px 0;background:none;border:none}body .link42>summary,body .note42>summary{color:#b8102b;font-size:16px;cursor:pointer}body .note42 .plHint{line-height:1.55;margin:8px 0}body .link42 .info41{margin-top:10px}.track41 small{display:block;margin-top:8px;color:#68686a}</style></head><body><main id="m"></main><nav></nav>
+</style><link rel="stylesheet" href="./geo38.css"><link rel="stylesheet" href="./kings39.css"><style>.rulers40 h2,.rulers40 .moreStory{scroll-margin-top:85px}.rulers40 h2[hidden]{display:none!important}</style><style>.player41 select{width:100%;font-size:16px;padding:10px;border:1px solid #ddd;border-radius:12px;background:white;color:#222}.player41 .c{margin:0;padding:0;border:none;box-shadow:none}.player41 .c>b{display:none}.player41 p{margin:8px 0;font-size:.89em}.track41 .info41{border:none;padding:0;margin:0;background:none}.track41 .song41{margin:10px 0;font-size:.93em}.bar41{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar41 button{font-size:16px;padding:8px 12px;min-height:44px;width:auto}.bar41 a{font-size:15px;color:#bb1032}.screen41 iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:10px;margin-top:12px}</style><style>body .link42,body .note42{padding:7px 0;margin:3px 0;background:none;border:none}body .link42>summary,body .note42>summary{color:#b8102b;font-size:16px;cursor:pointer}body .note42 .plHint{line-height:1.55;margin:8px 0}body .link42 .info41{margin-top:10px}.track41 small{display:block;margin-top:8px;color:#68686a}</style><style>
+.tools43,.line43{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tools43 button{flex:1;padding:6px;font-size:15px}
+.line43{flex-wrap:nowrap;border-bottom:1px solid #e9e1dc;padding:5px 0}
+body button.fav43,body .moreStory>summary button.fav43{display:inline-grid!important;place-items:center;flex:0 0 44px!important;width:44px!important;height:44px;padding:0!important;margin:0!important;background:transparent!important;border:0!important;color:#b51031!important;font-size:29px!important;line-height:1;box-shadow:none}
+body .line43 button.open43{flex:1;text-align:left;border:0;background:transparent;color:#272121;padding:5px}
+body .moreStory>summary b{min-width:0;overflow-wrap:anywhere}
+body .moreStory[open]>summary b{flex:1 1 55%}
+body .moreStory>summary{gap:6px}
+body .moreStory>summary .fav43{margin-left:auto!important}
+body .moreStory>summary:after{margin-left:0}
+</style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
 <script>window.addEventListener('error',function(e){if(!document.querySelector('main')?.innerText){document.querySelector('main').textContent='POLONIA · '+e.message+' ('+e.lineno+', '+e.colno+')'}})</script>
@@ -4394,7 +4405,7 @@ const today=todayProgress();
 const stats=today.includes('За сегодня пока нет')&&!progressSaveError?'':today.replace(/^[\s\S]*?<\/h2>/,'<details><summary>Сегодня</summary>').replace(/<\/section>$/,'</details>');
 const progress=RT.interviewCard().replace('</ul>','</ul>'+next+stats);
 const more=before().replace('<b>Мой маршрут</b>','');
-return intro+RT.dateCard()+storyPage().replace('font-size:19px','font-size:17px')+window.placesPanel()+check+progress+'<details class="c" '+(ui.pf?'open':'')+'><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details><details class="c"><summary>О проекте</summary><p>Polonia помогает подготовиться к собеседованию на Карту Поляка.</p><p>Обложки книг, иллюстрации энциклопедии, коллажи регионов и персонажи созданы с помощью ИИ. Портреты и исторические сцены представляют собой художественные реконструкции. В одном пейзаже могут сочетаться детали из разных мест воеводства. Костюмы и архитектура показаны приблизительно. Карта схематическая.</p></details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
+return intro+RT.dateCard()+storyPage().replace('font-size:19px','font-size:17px')+window.placesPanel()+check+progress+(window.plan43?.()||'')+'<details class="c" '+(ui.pf?'open':'')+'><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details><details class="c"><summary>О проекте</summary><p>Polonia помогает подготовиться к собеседованию на Карту Поляка.</p><p>Обложки книг, иллюстрации энциклопедии, коллажи регионов и персонажи созданы с помощью ИИ. Портреты и исторические сцены представляют собой художественные реконструкции. В одном пейзаже могут сочетаться детали из разных мест воеводства. Костюмы и архитектура показаны приблизительно. Карта схематическая.</p></details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
 };
 
 for(const key of ['quiz','les','wx']){
@@ -4647,7 +4658,7 @@ const [id,name]=clips41[k];
 return '<article class="c moreStory track41">'+story37(row).replace('c encEntry moreStory','encEntry moreStory info41').replace('Послушать рассказ','Озвучить текст')+'<div class="song41">'+name+'</div><div class="bar41"><button onclick="clip41(this,'+k+')">▶ Слушать</button><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+id+'">Полная запись ↗</a></div><div class="screen41"></div>'+(k<8?note42(k):'<small>История песни открывается по нажатию на название</small>'+related42(k))+(k===9?related42(15):'')+'</article>'}
 window.pick41=sel=>{stop41();if(playing)playing.pause();sel.nextElementSibling.innerHTML=tuneCard(+sel.value)};
 const player41=()=>'<div class="c player41"><select aria-label="Выбрать аудиозапись" onchange="pick41(this)">'+tunes.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')+'</select><div>'+tuneCard(0)+'</div></div><h2>Музыка к рассказам</h2><p class="mu">Слушайте до минуты прямо здесь. Если плеер YouTube не открылся, нажмите «Полная запись».</p>';
-const story37=([title,p,r,p2,r2,pic])=>'<details class="c encEntry moreStory"><summary>'+(pic?'<span class="thumb37">'+pic+'</span>':'')+'<b lang="pl">'+title+'</b></summary><div class="mu">Коснитесь абзаца для перевода</div>'+[[p,r],[p2,r2]].map(([pl,ru])=>'<details class="plHint"><summary lang="pl">'+pl+'</summary><p lang="ru">'+ru+'</p></details>').join('')+'<button class="encName" onclick="sp(this.parentElement.querySelector(&quot;b&quot;).textContent)">Название</button> · <button class="encName" onclick="read37(this)">Послушать рассказ</button>'+(title==='Mazurek Dąbrowskiego'?hymn38:'')+'</details>';
+const story37=([title,p,r,p2,r2,pic])=>'<details class="c encEntry moreStory"><summary>'+(pic?'<span class="thumb37">'+pic+'</span>':'')+'<b lang="pl">'+title+'</b>'+star43(register43([title,p,r,p2,r2,pic]))+'</summary><div class="mu">Коснитесь абзаца для перевода</div>'+[[p,r],[p2,r2]].map(([pl,ru])=>'<details class="plHint"><summary lang="pl">'+pl+'</summary><p lang="ru">'+ru+'</p></details>').join('')+'<button class="encName" onclick="sp(this.parentElement.querySelector(&quot;b&quot;).textContent)">Название</button> · <button class="encName" onclick="read37(this)">Послушать рассказ</button>'+(title==='Mazurek Dąbrowskiego'?hymn38:'')+'</details>';
 function list37(i,rows=[],raw42=false){
 let all=rows.map(([t,r],k)=>{let j=[0,0,0,6,12,18,24,30,35][i]+k;return [(i===8?[966,1025,1410,1569,1791,'1772–1795',1918,1939,1980][k]+' · ':'')+t,encPolish[j],r,...old37[j],encImage(k,t)]}).concat(extra37.filter(x=>+x[0]===i).map(([,id,...x])=>[...x,pic37(+id)]));
 if(i===3)all.unshift(...[["Śniardwy","Na Mazurach można płynąć od jeziora do jeziora. Kiedy żaglówka wypływa z wąskiego przesmyku na Śniardwy, przed załogą otwiera się ogromna przestrzeń. To największe jezioro w Polsce pod względem powierzchni.","На Мазурах можно плыть из одного озера в другое. Когда яхта выходит из узкого пролива на Снярдвы, перед экипажем открывается огромный простор. Это крупнейшее по площади озеро Польши.","Na mapie poszukaj Mikołajek. Z miasta można dopłynąć na Śniardwy przez Jezioro Mikołajskie. Oba jeziora należą do Krainy Wielkich Jezior Mazurskich.","Найдите на карте Миколайки. Из города можно попасть на Снярдвы через Миколайское озеро. Оба озера входят в край Больших Мазурских озёр."],["Jezioro Hańcza","Na Suwalszczyźnie nad brzegiem Hańczy leżą duże kamienie. Przyniósł je tu lądolód. Po jego ustąpieniu w długim, wąskim zagłębieniu pozostała woda.","На Сувальщине у берега озера Ханьча лежат крупные камни. Их принёс ледник. Когда он отступил, в длинной узкой впадине осталась вода.","Hańcza ma ponad sto metrów głębokości. To najgłębsze jezioro w Polsce. Jezioro i jego brzegi chroni rezerwat przyrody „Jezioro Hańcza”.","Глубина Ханьчи превышает сто метров. Это самое глубокое озеро Польши. Озеро и его берега охраняет природный заповедник «Езёро Ханьча»."],["Morze Bałtyckie","Na północy Polski leży Morze Bałtyckie. Polacy często mówią po prostu „Bałtyk”. Gdy ktoś jedzie na wakacje do Sopotu, mówi, że jedzie nad morze.","На севере Польши находится Балтийское море. Поляки часто называют его просто Балтикой. Отправляясь в отпуск в Сопот, говорят, что едут на море.","Dlaczego woda w Bałtyku jest mniej słona niż w oceanie? Wisła, Odra i wiele innych rzek dostarczają słodką wodę. Słona woda z Morza Północnego dociera tu przez wąskie cieśniny duńskie.","Почему вода в Балтике менее солёная, чем в океане? Висла, Одра и многие другие реки приносят пресную воду. Солёная вода из Северного моря поступает сюда через узкие Датские проливы."],["Rezerwat Kępa Redłowska","W Gdyni, niedaleko mola w Orłowie, nad plażą wznosi się wysoki klif. Na jego szczycie rośnie las. To część rezerwatu przyrody Kępa Redłowska.","В Гдыне, недалеко от пирса в Орлово, над пляжем возвышается крутой обрыв. Наверху растёт лес. Это часть природного заповедника Кемпа-Редловска.","Podczas sztormu fale uderzają w dolną część klifu. Z czasem ziemia z góry osuwa się na plażę. Dlatego na starych zdjęciach linia brzegu wygląda inaczej niż dziś.","Во время шторма волны бьют в основание обрыва. Со временем грунт сверху осыпается на пляж. Поэтому на старых фотографиях очертания берега отличаются от современных."],["Cisy Staropolskie we Wierzchlesie","W Borach Tucholskich nad jeziorem Mukrz rosną stare cisy. Mają ciemnozielone igły i pnie o niezwykłych kształtach. Nawet zimą drzewa pozostają zielone.","В Тухольских борах у озера Мукш растут старые тисы. У них тёмно-зелёная хвоя и стволы необычной формы. Даже зимой деревья остаются зелёными.","Do Wierzchlasu przyjeżdżał malarz Leon Wyczółkowski. Rysował stare drzewa, a jednemu z nich nadał imię Chrobry. Dziś rezerwat przyrody nosi imię artysty.","Во Вежхляс приезжал художник Леон Вычулковский. Он рисовал старые деревья и одно из них назвал Храбрым. Сегодня природный заповедник носит имя художника."],["Morskie Oko","W polskich Tatrach droga z Palenicy Białczańskiej prowadzi do schroniska nad jeziorem. Za nim widać Morskie Oko, największe jezioro w Tatrach.","В польских Татрах дорога из Паленицы-Бялчаньской ведёт к горному приюту на берегу озера. За ним открывается вид на Морске-Око, крупнейшее озеро Татр.","W górach jeziora często nazywa się stawami. Z brzegu Morskiego Oka można wejść wyżej, nad Czarny Staw pod Rysami. Stamtąd widać z góry całe Morskie Oko.","В горах озёра часто называют словом staw. От берега Морске-Око можно подняться выше, к озеру Чарны-Став-под-Рысами. Оттуда всё Морске-Око видно сверху."]].map((row,k)=>[...row,'<span class="geo38" style="background-position:'+(k%2*100)+'% '+Math.floor(k/2)*50+'%"></span>']));
@@ -4660,7 +4671,7 @@ W.music=()=>lbBtn(encMusic?"go('learn')":"go('shelf')",encMusic?'← Энцик�
 W.encyclopedia=()=>{const [,title,,rows]=encItems[encId];return '<h1>'+title+'</h1>'+list37(encId,rows)+'<h2>На собеседовании</h2><div class="c"><b>'+encQA[encId][0]+'</b><details><summary>Пример ответа</summary><p>'+encQA[encId][1]+'</p></details></div>'+({2:lbBtn("go('music')","Музыка"),4:lbBtn("go('shelf')","Открыть библиотеку"),6:lbBtn("go('regions')","Костюмы и ремёсла")}[encId]||'')};
 encQA[0]=['Kto był pierwszym, a kto ostatnim królem Polski?','Pierwszym królem Polski był Bolesław Chrobry, a ostatnim Stanisław August Poniatowski.'];
 const encGrid='<section><h2>Энциклопедия</h2><div class="encGrid">'+encItems.map(([icon,title],i)=>'<button class="o" onclick="showEnc('+i+')"><span aria-hidden="true">'+icon+'</span>'+title.replace('Государственные','Государ&shy;ственные')+'</button>').join('')+'</div></section>';
-W.learn=()=>learnBase().replace('<div class="c"><b>Прогресс курса',encGrid+'<div class="c"><b>Прогресс курса');
+W.learn=()=>learnBase().replace('<div class="c"><b>Прогресс курса',encGrid.replace('</h2>','</h2><div class="tools43">'+lbBtn('topics43(false)','★ Мои темы · '+chosen43().length)+lbBtn('topics43(true)','＋ Добавить тему')+'</div>')+'<div class="c"><b>Прогресс курса');
 
 const artIndex=`Bitwa pod Grunwaldem (obraz Jana Matejki)|Bitwa pod Grunwaldem|Грюнвальдск|под Грюнвальдом
 Jan Matejko|Матейк|Matejk
@@ -4811,6 +4822,82 @@ if(!document.getElementById(id)){const l=document.createElement('link');l.rel='s
 return '<figure style="margin:14px auto;max-width:630px"><div role="img" aria-label="'+regions[i][2]+' · '+sceneNames[i]+'" class="'+id+'" style="aspect-ratio:1;background-size:200% 200%;background-position:'+(i%2?100:0)+'% '+(i%4>=2?100:0)+'%;background-repeat:no-repeat"></div><figcaption style="margin-top:8px">'+sceneNames[i]+'</figcaption></figure>'}
 W.region=()=>{const r=regions[reg],g=plGeo[reg],cities=reg===3?'Gorzów Wielkopolski · Zielona Góra':g[2].replace('|',' · ');return lbBtn("go('regions')",'← К карте Польши')+'<h1 style="overflow-wrap:anywhere">'+r[0]+'</h1><div class="mu">'+g[3]+' воеводство</div><p><b>'+cities+'</b>'+(reg===1||reg===3?'<br><small>Первый город — резиденция воеводы, второй — место заседаний сеймика.</small>':'')+'</p>'+regionalScene(reg)+'<p>'+g[4]+'</p><div class="c"><b>Чем славится регион</b><p lang="pl">'+industry[reg][0]+'</p><div class="mu">'+industry[reg][1]+'</div><button onclick="sp(this.previousElementSibling.previousElementSibling.textContent)">🔊 Послушать</button></div><div class="c"><b>'+r[2]+'</b><p>'+r[3]+'</p><b>'+r[4]+'</b><p>'+r[5]+'</p></div>'+lbBtn('openRegion('+((reg+1)%16)+')','Далее · '+regions[(reg+1)%16][0])};
 const baseReg37=W.region;W.region=()=>baseReg37().replace('<div class="c"><b>Чем славится регион',story37(reg37[reg])+refs37("region")+'<div class="c"><b>Чем славится регион');
+
+// Personal reading plan. Persist only article keys and practice order.
+const bank43=new Map(),key43='polonia.topics.v1';
+let ids43=[],ready43=false,focus43='',pick43=false;
+try{const a=JSON.parse(localStorage.getItem(key43));if(Array.isArray(a))ids43=[...new Set(a.filter(x=>typeof x==='string'))]}catch{}
+function register43(row){
+ const id=encodeURIComponent(row[0]+'|'+row[1].slice(0,24)).replace(/'/g,'%27');
+ bank43.set(id,row);return id
+}
+function catalog43(){
+ if(ready43)return;
+ const prev=encId;
+ try{
+ encId=0;list37(0,[]);
+ for(let i=1;i<9;i++){encId=i;list37(i,encItems[i][3],true).forEach(register43)}
+ reg37.forEach(register43);ready43=true
+ }finally{encId=prev}
+}
+function star43(id){
+ const on=ids43.includes(id),label=on?'Убрать из обучения':'Добавить тему в обучение';
+ return '<button type="button" class="fav43" data-id="'+id+'" aria-pressed="'+on+'" aria-label="'+label+'" title="'+label+'" onclick="event.preventDefault();event.stopPropagation();toggle43(this)">'+(on?'★':'☆')+'</button>'
+}
+function save43(next){
+ try{localStorage.setItem(key43,JSON.stringify(next));ids43=next;return true}
+ catch{toast('Не удалось сохранить темы. Проверьте доступ к хранилищу браузера.');return false}
+}
+window.toggle43=b=>{
+ const id=b.dataset.id,on=ids43.includes(id);
+ if(!save43(on?ids43.filter(x=>x!==id):ids43.concat(id)))return;
+ document.querySelectorAll('.fav43').forEach(el=>{if(el.dataset.id===id)el.outerHTML=star43(id)});
+ const panel=document.querySelector('#saved43');if(panel)panel.innerHTML=saved43();
+ toast(on?'Тема убрана из обучения':'Тема добавлена в ваш план на главной')
+};
+const chosen43=()=>{if(ids43.length)catalog43();return ids43.filter(id=>bank43.has(id))};
+function label43(row){
+ const j=reg37.findIndex(x=>x[0]===row[0]&&x[1]===row[1]);return (j<0?'':regions[j][0]+' · ')+row[0]
+}
+window.plan43=()=>{
+ const ids=chosen43();if(!ids.length)return '';
+ return '<section class="c"><div class="mu">Мои темы · '+ids.length+'</div><b lang="pl">'+label43(bank43.get(ids[0]))+'</b><div>'+lbBtn("practice43(0)","Начать тренировку","p")+' '+lbBtn("topics43(false)","Все темы")+'</div></section>'
+};
+window.topics43=pick=>{pick43=pick;go('personal43')};
+SUBT.personal43=SUBT.task43='learn';
+const line43=(id,i)=>'<div class="line43">'+star43(id)+(i>=0?lbBtn('practice43('+i+')',label43(bank43.get(id))+' ›','open43'):'<span lang="pl">'+label43(bank43.get(id))+'</span>')+'</div>';
+function saved43(){
+ const a=chosen43();return '<h2>В обучении · '+a.length+'</h2>'+(a.length?a.map(line43).join(''):'<p>Нажмите ☆ у рассказа, чтобы добавить его в личный план.</p>')
+}
+function results43(q){
+ const clean=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+ const query=clean(q.trim());
+ return [...bank43].filter(([id,row])=>clean([label43(row),...row.slice(1,5)].join(' ')).includes(query)).map(([id])=>line43(id,-1)).join('')||'<p>Попробуйте другое слово или часть названия.</p>'
+}
+window.find43=input=>{input.nextElementSibling.innerHTML=results43(input.value)};
+W.personal43=()=>{
+ catalog43();return lbBtn("go('learn')","← Энциклопедия")+'<h1>Мои темы</h1><p class="mu">Выбирайте рассказы о своих увлечениях, местах и традициях семьи. ★ убирает тему из плана.</p><details class="c" '+(pick43?'open':'')+'><summary>Добавить тему</summary><input type="search" aria-label="Поиск тем" placeholder="Город, событие, увлечение · PL / RU" style="width:100%;font-size:16px" oninput="find43(this)"><div style="max-height:45vh;overflow:auto">'+results43('')+'</div></details><section id="saved43">'+saved43()+'</section>'
+};
+window.practice43=i=>{focus43=chosen43()[i];go('task43')};
+window.answer43=b=>{
+ const box=b.parentElement;
+ box.querySelectorAll('button').forEach(x=>{x.disabled=true});
+ const right=box.querySelector('[data-ok="true"]');
+ right.style.borderColor='#137740';
+ const msg=box.nextElementSibling;msg.hidden=false;
+ msg.firstElementChild.textContent=b===right?'Верно!':'Правильный ответ — '+right.textContent;
+ if(b!==right)save43([focus43,...ids43.filter(x=>x!==focus43)]);else save43(ids43.filter(x=>x!==focus43).concat(focus43))
+};
+W.task43=()=>{
+ const row=bank43.get(focus43);if(!row)return W.personal43();
+ const [t,p,r,p2,r2,pic]=row;
+ const words=[...new Set((p2.match(/[a-ząćęłńóśźż]{4,}/giu)||[]))];
+ const matches=[...p2.matchAll(/[a-ząćęłńóśźż]{4,}/giu)];
+ const hit=matches[Math.floor(Math.random()*matches.length)],answer=hit[0];
+ const options=[...new Set([answer,...words,...p.match(/[a-ząćęłńóśźż]{4,}/giu)||[]])].slice(0,3).sort((a,b)=>a.localeCompare(b,'pl'));
+ return lbBtn("topics43(false)","← Мои темы")+'<h1 lang="pl">'+label43(row)+'</h1><div class="c">'+(pic?'<div class="thumb37">'+pic+'</div>':'')+'<details class="plHint"><summary lang="pl">'+p+'</summary><p>'+r+'</p></details><small>Коснитесь абзаца для перевода</small></div><section class="c"><b>Какое слово пропущено?</b><p lang="pl">'+p2.slice(0,hit.index)+'_____'+p2.slice(hit.index+answer.length)+'</p><div>'+options.map(x=>'<button data-ok="'+(x===answer)+'" onclick="answer43(this)">'+x+'</button>').join(' ')+'</div><div hidden aria-live="polite"><b></b><p lang="pl">'+p2+'</p><p>'+r2+'</p><p>Расскажите по-польски, почему вы выбрали эту тему. Как она связана с вами или вашей семьёй?</p>'+lbBtn("practice43(0)",chosen43().length>1?'Продолжить тренировку':'Ещё раз','p')+' '+lbBtn("go(\'home\')","На главную")+'</div></section>'
+};
+
 const artCache=new Map();
 const wikiGet=async args=>{const r=await fetch('https://pl.wikipedia.org/w/api.php?origin=*&format=json&formatversion=2&action=query&'+args);if(!r.ok)throw Error();return (await r.json()).query.pages[0]};
 const artData=async name=>{
