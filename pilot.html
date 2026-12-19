@@ -97,12 +97,22 @@ body button.tile45{padding:0 0 14px;border:1px solid var(--ln);box-shadow:0 3px 
 .family47 select,.view47 select,.view47 textarea{display:block;max-width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;background:var(--cd);color:var(--tx);border:1px solid var(--ln);min-height:44px}
 .tools47 select{min-width:0;flex:1}
 .tools47 label{color:var(--rd);font-size:15px}
-#shelf47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-#shelf47>p{grid-column:1/-1;margin:0}
-.item47{overflow-wrap:anywhere;font-size:15px}
-.item47 b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.item47 .preview47{display:block;padding:0;margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--bg);color:var(--rd)}
-.preview47 img{display:block;width:100%;height:100%;object-fit:cover}
+#shelf47{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:10px}
+#shelf47::-webkit-scrollbar{display:none}
+#shelf47>p{margin:0}
+#shelf47 article{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;min-width:0;overflow-wrap:anywhere;font-size:16px}
+.item47 .preview47{display:block;padding:0;margin:0;width:100%;height:clamp(185px,34vh,330px);overflow:hidden;background:var(--bg);color:var(--rd);border:0}
+.preview47 img{display:block;width:100%;height:100%;object-fit:contain}
+.item47>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 4px}
+.item47 b{grid-column:1/-1;grid-row:2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.item47 .link47{font-size:14px}
+#controls48:not([hidden]){display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+#controls48 button{margin:0;min-width:48px;min-height:44px;font-size:20px;padding:3px 12px}
+#controls48 button:disabled{opacity:.35}
+#find48{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:10px;margin-top:8px;padding:10px}
+.album47>summary{font-size:18px;font-weight:700}
+.album47 .mu{font-size:14px}
+.tools47 select{flex:1 1 130px}
 .media47 img{width:100%;max-height:32dvh;object-fit:contain}
 .view47 label,.view47 select,.view47 textarea{display:block;width:100%;margin-top:8px}
 .view47 a{color:var(--rd);font-size:15px}
@@ -5219,26 +5229,58 @@ window.count47=()=>chosen43().length;
 const groups47=['Обо мне','Семья и предки','Польские традиции','Места','Документы'];
 let group47=-1,urls47=[],epoch47=0;
 const release47=()=>{epoch47++;urls47.forEach(url=>URL.revokeObjectURL(url));urls47=[]};
-const init47=()=>{
+const normalize48=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l');
+function index48(box){
+ return Math.min(box.children.length-1,Math.max(0,Math.round(box.scrollLeft/(box.clientWidth||1))))
+}
+function sync48(box){
+ const n=box.querySelectorAll('article').length,i=index48(box);
+ const bar=document.getElementById('controls48');if(!bar)return;
+ bar.hidden=n<2;
+ bar.querySelector('span').textContent=n?(i+1)+' / '+n:'';
+ bar.firstElementChild.disabled=i<=0;
+ bar.lastElementChild.disabled=i>=n-1
+}
+window.slide48=delta=>{
+ const box=document.getElementById('shelf47');
+ box.scrollTo({left:(index48(box)+delta)*box.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+};
+window.sync48=sync48;
+const init47=(keep=null)=>{
  const box=document.getElementById('shelf47');if(!box)return;
+ const search=document.getElementById('find48');
  release47();const tick=epoch47;
  albumDb47('getAll').then(list=>{
  if(tick!==epoch47||!box.isConnected)return;
- const subset=list.reverse().filter(x=>group47===-1||x.group===group47);
+ list.reverse();
  document.querySelector('#size47').textContent=' · '+list.length;
- box.innerHTML=subset.length?'':'<p class="mu">'+(list.length?'В этой подборке пока ничего нет.':'Добавьте фото, иллюстрации или PDF. Подпишите, кто на снимке, где и когда он сделан или какую традицию напоминает.')+'</p>';
+ const paint=()=>{
+ if(tick!==epoch47)return;
+ const q=normalize48(search.value.trim());
+ const subset=list.filter(x=>(group47===-1||x.group===group47)&&normalize48(x.note+' '+x.file.name).includes(q));
+ search.hidden=list.length<2&&!q;
+ urls47.forEach(u=>URL.revokeObjectURL(u));urls47=[];
+ box.innerHTML=subset.length?'':'<p class="mu">'+(q?'Совпадений нет. Измените запрос или подборку.':list.length?'В этой подборке пока ничего нет.':'Добавьте фото, иллюстрации или PDF. Подпись можно перенести в рассказ о семье.')+'</p>';
  for(const item of subset){
  const url=URL.createObjectURL(item.file);urls47.push(url);
  const el=document.createElement('article');
- el.className='item47';
- el.innerHTML='<button class="preview47" aria-label="Открыть материал"></button><div><small>'+groups47[item.group]+'</small><b></b><button class="link47">Изменить</button></div>';
+ el.className='item47';el.dataset.key=item.id;
+ el.innerHTML='<button class="preview47"></button><div><small>'+groups47[item.group]+'</small><b></b><button class="link47"></button></div>';
  const preview=el.querySelector('button');
- if(item.file.type==='application/pdf')preview.textContent='PDF';
- else{const img=new Image();img.loading='lazy';img.alt='Фотография';img.onerror=()=>{preview.textContent='Открыть файл'};img.src=url;preview.appendChild(img)}
+ preview.setAttribute('aria-label','Открыть материал · '+(item.note||item.file.name));
+ if(item.file.type==='application/pdf')preview.textContent='PDF · Открыть документ ↗';
+ else{const img=new Image();img.loading='lazy';img.alt=item.note||item.file.name;img.onerror=()=>{preview.textContent='Открыть файл ↗';preview.onclick=()=>window.open(url,'_blank','noopener,noreferrer')};img.src=url;preview.appendChild(img)}
  el.querySelector('b').textContent=item.note||item.file.name;
- el.querySelectorAll('button').forEach(b=>b.onclick=()=>view47(item,url));
+ const edit=el.querySelector('.link47');
+ edit.textContent=item.note?'Изменить':'Добавить подпись';
+ edit.onclick=()=>view47(item,url);
+ preview.onclick=item.file.type==='application/pdf'?()=>window.open(url,'_blank','noopener,noreferrer'):edit.onclick;
  box.appendChild(el)
  }
+ const pos=keep?Math.max(0,subset.findIndex(x=>x.id===keep)):0;
+ box.scrollLeft=pos*box.clientWidth;sync48(box)
+ };
+ search.oninput=()=>{keep=null;paint()};paint()
  }).catch(()=>{if(box.isConnected)box.textContent='Хранилище альбома недоступно. Проверьте, разрешено ли сохранять данные сайта.'})
 };
 function albumDb47(op,arg){
@@ -5273,14 +5315,17 @@ function view47(item,url){
  d.querySelectorAll('button').forEach(b=>b.disabled=true);
  try{
  if(mode==='delete')await albumDb47('delete',item.id);else await albumDb47('put',{...item,note,group});
- d.close();init47();
+ d.close();init47(item.id);
+ document.getElementById('report47').textContent=mode==='delete'?'Материал удалён.':group47>=0&&group!==group47?'Перенесено в раздел «'+groups47[group]+'».':'Сохранено.';
  if(mode==='append')window.addNote47(note)
  }catch{status.textContent='Не удалось сохранить изменение. Проверьте свободное место.';d.querySelectorAll('button').forEach(b=>b.disabled=false)}
  };
  d.querySelector('.save47').onclick=()=>submit('save');d.querySelector('.append47').onclick=()=>submit('append');d.querySelector('.remove47').onclick=()=>submit('delete');
- d.querySelector('.plClose').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()
+ const discard=()=>area.value===item.note&&Number(d.querySelector('select').value)===item.group||confirm('Закрыть без сохранения изменений?');
+ d.oncancel=e=>{if(!discard())e.preventDefault()};
+ d.querySelector('.plClose').onclick=()=>{if(discard())d.close()};d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()
 }
-window.filter47=el=>{group47=Number(el.value);init47()};
+window.filter47=el=>{group47=Number(el.value);document.getElementById('report47').textContent='';init47()};
 window.files47=async el=>{
  const files=Array.from(el.files||[]);if(!files.length)return;
  const msg=document.querySelector('#report47');
@@ -5290,15 +5335,15 @@ window.files47=async el=>{
  const group=group47;
  try{
  await albumDb47('batch',files.map(file=>({file,group:group>=0?group:file.type==='application/pdf'?4:1,note:''})));
- msg.textContent='Добавлено материалов · '+files.length+'. Нажмите на материал, чтобы подписать его.';if(el.isConnected)init47()
+ msg.textContent='Добавлено материалов · '+files.length+'. Листайте пальцем или стрелками.';if(el.isConnected){document.getElementById('find48').value='';init47()}
  }catch{msg.textContent='Не удалось сохранить файлы. Проверьте свободное место и настройки браузера.'}
  finally{el.disabled=false}
 };
 W.family47=()=>{
  const b=window.bio47();
  return '<div class="family47"><h1>Моя страница</h1>'+storyPage().replace('font-size:19px','font-size:17px').replace('Составьте рассказ о себе и своих польских предках',b.has?'О себе и семье · редактировать':'Рассказ о себе и польских предках')+
- '<section class="c album47"><h2>Семейный альбом<span id="size47"></span></h2><p class="mu">Альбом хранится только в этом браузере. Их увидит любой, кто пользуется этим профилем. Очистка данных сайта удалит копии. Храните оригиналы отдельно.</p>'+
- '<div class="tools47"><select aria-label="Подборка альбома" onchange="filter47(this)"><option value="-1">Все материалы</option>'+opts47(group47)+'</select><label class="pick46">＋ Добавить<input aria-label="Добавить фото, иллюстрации или PDF" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf" onchange="files47(this)"></label></div><div id="report47" role="status" class="mu"></div><div id="shelf47"></div></section>'+
+ '<details open class="c album47"><summary>Семейный альбом<span id="size47"></span></summary><p class="mu">Файлы видны всем, кто пользуется этим профилем браузера. Очистка данных сайта удалит копии. Храните оригиналы отдельно.</p>'+
+ '<div class="tools47"><select aria-label="Подборка альбома" onchange="filter47(this)"><option value="-1">Все материалы</option>'+opts47(group47)+'</select><label class="pick46">＋ Добавить<input aria-label="Добавить фото, иллюстрации или PDF" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf" onchange="files47(this)"></label></div><input type="search" id="find48" hidden autocomplete="off" aria-label="Поиск в альбоме" placeholder="Подпись или имя файла"><div id="report47" role="status" class="mu"></div><div id="shelf47" role="region" aria-label="Материалы альбома" aria-roledescription="карусель" onscroll="sync48(this)" onkeydown="if(event.key===&quot;ArrowRight&quot;||event.key===&quot;ArrowLeft&quot;){event.preventDefault();slide48(event.key===&quot;ArrowRight&quot;?1:-1)}"></div><div id="controls48" hidden><button aria-label="Предыдущий материал" onclick="slide48(-1)">←</button><span aria-live="polite"></span><button aria-label="Следующий материал" onclick="slide48(1)">→</button></div></details>'+
  window.placesPanel().replace('Узнать больше о местах из моего рассказа: как они связаны с Польшей','Места моей семьи и их связь с Польшей')+
  '<details class="c"><summary><b>★ Мои темы · <span id="total47">'+chosen43().length+'</span></b></summary><div id="saved43">'+saved43()+'</div>'+lbBtn("topics43(true)","＋ Добавить тему")+'</details></div>'
 };
