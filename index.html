@@ -66,6 +66,16 @@ body button.tile45{padding:0 0 14px;border:1px solid var(--ln);box-shadow:0 3px 
 .tabs45{flex-wrap:wrap;margin-bottom:9px}.tabs45 button{flex:1;padding:5px 6px;font-size:14px}.tabs45 [aria-pressed=true]{background:var(--rd);color:white}
 .film45 div{padding:25px 16px;text-align:center;color:white;background:radial-gradient(ellipse at 50% 0%,#fff2,transparent 80%),var(--shade);border-block:7px dashed #231a2455}
 .film45 b{display:block;font:700 25px/1.2 Georgia,serif;margin-bottom:4px}.film45 span{font-size:14px}.film45 p{font-size:16px;margin:14px;line-height:1.5}
+</style><style>
+.editor46 summary{font-weight:600;cursor:pointer}
+.editor46 select,.editor46 textarea{box-sizing:border-box;display:block;width:100%;padding:11px;border:1px solid var(--ln);font:16px/1.45 system-ui;background:var(--bg);color:var(--tx);border-radius:12px;margin:6px 0 12px}
+.pick46{display:inline-flex;align-items:center;position:relative;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);overflow:hidden;vertical-align:middle}
+.pick46 input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick46:focus-within{outline:2px solid var(--rd)}
+.pass46{font:21px/1.8 Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+#translated46{margin-top:12px;border-top:1px solid var(--ln)}
+#translated46 small{display:block;color:var(--mu)}
+@media(max-width:420px){.map45:has(.pop45:not([hidden])){margin-bottom:64px}.pop45{font-size:15px;padding:10px 12px}.pop45 p{font-size:14px}.pop45 b{font-size:16px}.map45 .north45{bottom:49%}.map45 .south45{top:49%}}
 </style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
@@ -3767,7 +3777,7 @@ window.openPL=(w,entry=null)=>{
 const activeStoryText=()=>{const a=trLoad();return a.find(x=>x.fullStory)?.p||a.map(x=>x.p).join(' ')};
 window.trStory=()=>{const t=activeStoryText();if(t)sp(t)};
 window.trCopy=()=>{const t=activeStoryText();try{navigator.clipboard.writeText(t).then(()=>trM('Рассказ скопирован.'),()=>trM('Не удалось скопировать: выделите текст вручную.'))}catch(e){trM('Не удалось скопировать: выделите текст вручную.')}};
-const translateStory=async (text,from='ru',confirmed=false)=>{
+const translateStory=window.readerTranslate46=async (text,from='ru',confirmed=false)=>{
 if(text.length>10000)throw Error('Разделите текст на части до 10 000 знаков.');
 if(azureHost)return (await (await azureCall({mode:'translate',from,text})).json()).text;
 if(!confirmed&&!confirm('Отправить текст для перевода в MyMemory? Удалите имена, адреса и другие личные сведения.'))throw Error('Отправка отменена.');
@@ -4537,7 +4547,7 @@ const lbBtn=(act,label,cl='')=>'<button class="'+cl+'" onclick="'+act+'">'+label
 const palette=['#78314b','#24485b','#885222','#31594e','#394276','#815130','#513e58','#224866','#17645d','#923743','#42467b','#7a492a','#345368','#28625c','#61432d','#8f4048'];
 const cover=(b,i)=>'<button class="cover" onclick="bookGo('+i+')"><i aria-hidden="true" class="bookArt" style="background-position:'+(i%4*100/3)+'% '+(Math.floor(i/4)*100/3)+'%"></i><small>'+E(b[1])+'</small><strong>'+E(b[0])+'</strong><small>'+E(b[2])+'</small><span>'+(lib.p[i]?.done?'✓ Прочитано':lib.p[i]?(i>=8?'Продолжить':'Продолжить · '+(lib.p[i].n+1)+'/3'):'Читать →')+'</span></button>';
 const readBefore=W.read;
-W.read=()=>{let h=readBefore();return !ui.tx&&!ui.rm?h.replace('</h1>','</h1><button class="libLink" onclick="go(\'shelf\')"><b>Biblioteka</b> · Библиотека <span>→</span><small>8 рассказов целиком и 8 отрывков · перевод по словам</small></button>'):h};
+W.read=()=>{let h=readBefore();return !ui.tx&&!ui.rm?h.replace('</h1>',()=>'</h1><button class="libLink" onclick="go(\'shelf\')"><b>Biblioteka</b> · Библиотека <span>→</span><small>8 рассказов целиком и 8 отрывков · перевод по словам · кино и сериалы</small></button>'+editor46()):h};
 const screen45=[
 ['Miś Uszatek','Мишка Ушастик','Послушайте, как герои прощаются перед сном. Повторите пожелание спокойной ночи.'],
 ['Rodzina Treflików','Семья Трефликов','В семейных приключениях прислушайтесь к обращениям. Как дети зовут маму и папу?'],
@@ -4566,9 +4576,76 @@ W.shelf=()=>'<h1>Biblioteka</h1><p class="mu">Нажмите на слово, ч
 lbBtn("go('music')",'♫ Музыка')+lbBtn("go('regions')",'География Польши')+cinema45()+'<h2>Лёгкие рассказы целиком</h2><div class="bookGrid">'+[8,9,12,13,10,11,14,15].map(i=>cover(shelf[i],i).replace('class="cover"','class="cover" style="--book:'+palette[i]+'"')).join('')+'</div><h2>Современная литература</h2><div class="bookGrid">'+[6,7,0,1,2,3,4,5].map(i=>(i===0?'</div><div class="c"><b>Andrzej Sapkowski · Wiedźmin</b><p>Rozdroże kruków · Перекрёсток воронов</p><a href="https://andrzejsapkowski.pl/rozdroze-krukow-cytaty/" target="_blank" rel="noopener noreferrer">Читать цитаты на польском ↗</a></div><h2>Классика</h2><div class="bookGrid">':'')+cover(shelf[i],i).replace('class="cover"','class="cover" style="--book:'+palette[i]+'"')).join('')+'</div>'+
 '<details class="c"><summary>Закладки · '+Object.keys(lib.marks).length+'</summary>'+Object.keys(lib.marks).map(k=>{let [i,n]=k.split('-');return lbBtn('bookGo('+Number(i)+','+Number(n)+')',shelf[i][0]+' · '+(+n+1))}).join('')+'</details>'+
 '<details class="c"><summary>Слова из книг · '+Object.keys(lib.words).length+'</summary>'+Object.entries(lib.words).map(([k,v],i)=>'<p>'+wordMarkup(k)+' · '+E(v)+' '+lbBtn('bookDrop('+i+')','Удалить')+'</p>').join('')+'</details>'+
-'<details class="c"><summary>Открыть свой текст (.txt)</summary><p class="mu">Польский текст UTF-8 до 2 МБ. Доступен до перезагрузки. Для онлайн-перевода выбранное слово передаётся сервису перевода.</p><input style="max-width:100%" type="file" accept=".txt,text/plain" onchange="bookFile(this)"></details>'+(custom?lbBtn('bookGo(-1)','Вернуться к своему тексту'):'');
+editor46();
 window.bookDrop=i=>{delete lib.words[Object.keys(lib.words)[i]];persist();R(1);const el=document.querySelector('.bookGrid + details + details');if(el)el.open=true};
-window.bookFile=async el=>{try{const f=el.files[0];if(!f)return;if(f.size>2097152)throw Error();const t=(await f.text()).trim();if(!t)throw Error();custom={title:f.name,pages:t.match(/[\s\S]{1,850}(?:\s+|$)|[\s\S]{1,850}/g),n:0};bookGo(-1)}catch{toast('Выберите непустой текстовый файл до 2 МБ')}};
+let draft46='',lang46='auto',file46='',source46='read';
+window.setLang46=v=>{lang46=v};window.setDraft46=v=>{draft46=v;file46=''};window.readSound46=()=>sp(custom.translations[custom.n]);
+function editor46(){
+ return '<details class="c editor46"><summary>Вставить текст или открыть файл</summary><p class="mu">Польский или русский · .txt в UTF-8 до 2 МБ. Текст доступен до перезагрузки страницы.</p>'+
+ '<label>Язык оригинала<select onchange="setLang46(this.value)">'+[['auto','Определить автоматически'],['pl','Польский'],['ru','Русский']].map(([v,l])=>'<option value="'+v+'" '+(v===lang46?'selected':'')+'>'+l+'</option>').join('')+'</select></label>'+
+ '<textarea id="paste46" rows="5" aria-label="Свой текст" placeholder="Вставьте сюда текст…" oninput="setDraft46(this.value)">'+E(draft46)+'</textarea>'+
+ '<label class="pick46">Загрузить .txt<input type="file" accept=".txt,text/plain" onchange="bookFile(this)"></label><button class="p" onclick="open46()">Читать</button><div role="status" class="mu" id="msg46"></div></details>'+
+ (custom?lbBtn('bookGo(-1)','Продолжить чтение · '+E(custom.title)):'')
+}
+function pages46(t){
+ const pages=[];let i=0;
+ while(i<t.length){
+ let end=Math.min(t.length,i+850);
+ if(end<t.length){
+ const part=t.slice(i,end);
+ const boundary=Math.max(part.lastIndexOf('\n'),part.lastIndexOf('. '),part.lastIndexOf('! '),part.lastIndexOf('? '));
+ const split=boundary>420?boundary:part.lastIndexOf(' ');
+ if(split>0)end=i+split+1;
+ else if(/[\uD800-\uDBFF]/.test(t[end-1]))end--;
+ }
+ const page=t.slice(i,end).trim();if(page)pages.push(page);i=end
+ }
+ return pages
+}
+window.bookFile=async el=>{
+ const f=el.files?.[0];if(!f)return;
+ const msg=document.getElementById('msg46'),area=document.getElementById('paste46');
+ try{
+ if(f.size>2097152)throw Error();
+ const value=(await f.text()).trim();if(!value||/[\x00\uFFFD]/.test(value))throw Error();
+ if(!el.isConnected)return;
+ area.value=draft46=value;file46=f.name;msg.textContent=f.name+' · Нажмите «Читать».'
+ }catch{msg.textContent='Выберите непустой файл .txt в UTF-8 размером до 2 МБ.'}finally{el.value=''}
+};
+window.open46=()=>{
+ const value=document.getElementById('paste46').value.trim();
+ if(!value||new Blob([value]).size>2097152){document.getElementById('msg46').textContent='Добавьте текст до 2 МБ.';return}
+ const sample=value.slice(0,4000),lang=lang46==='auto'?((sample.match(/[а-яё]/gi)||[]).length>(sample.match(/[a-ząćęłńóśźż]/gi)||[]).length?'ru':'pl'):lang46;
+ source46=tab;
+ if(custom?.original!==value||custom.lang!==lang)custom={title:file46||'Мой текст',original:value,lang,pages:pages46(value),n:0,translations:{},pending:{}};
+ bookGo(-1)
+};
+function words46(t){return wordMarkup(t).replaceAll('openPL(this.textContent)','bookTerm(this,-1)')}
+function translation46(c,n){
+ const pl=c.lang==='ru',translated=c.translations[n];
+ if(translated)return '<h2>'+(pl?'Po polsku':'Перевод на русский')+'</h2><p class="pass46" lang="'+(pl?'pl':'ru')+'">'+(pl?words46(translated):E(translated))+'</p>'+(pl?lbBtn('readSound46()','Послушать по-польски'):'')+'<small>Машинный перевод</small>';
+ return '<p class="mu">По вашему запросу эта страница будет отправлена в '+(azureHost?'Azure Translator':'MyMemory')+'. Удалите личные данные перед переводом.</p><button class="p" onclick="translate46(this)" '+(c.pending[n]?'disabled':'')+'>'+(c.pending[n]?'Перевожу…':pl?'Перевести на польский':'Перевести на русский')+'</button><p role="status" class="mu"></p>'
+}
+window.translate46=async b=>{
+ const c=custom,n=c.n,box=b.parentElement;if(c.pending[n]||c.translations[n])return;
+ c.pending[n]=true;box.innerHTML=translation46(c,n);
+ let error='';
+ try{const value=await window.readerTranslate46(c.pages[n],c.lang,true);
+ if(!value?.trim()||/MYMEMORY WARNING|QUOTA EXCEEDED/i.test(value))throw Error();
+ c.translations[n]=value
+ }catch{error='Перевод сейчас недоступен. Повторите попытку позже. Оригинал сохранён в этой вкладке.'}
+ finally{delete c.pending[n];if(tab==='reader'&&idx<0&&custom===c&&c.n===n){
+ const target=document.getElementById('translated46');if(target){target.innerHTML=translation46(c,n);if(error)target.querySelector('[role=status]').textContent=error}
+ }}
+};
+window.edit46=()=>{go(source46);const t=document.getElementById('paste46');t.closest('details').open=true;t.scrollIntoView({block:'center'})};
+function personalRead46(){
+ const c=custom,n=c.n,pl=c.lang==='pl';
+ return '<h1 style="overflow-wrap:anywhere">'+E(c.title)+'</h1><div class="mu">'+(pl?'Польский':'Русский')+' · '+(n+1)+' / '+c.pages.length+'</div>'+
+ '<div class="c"><p class="mu">Нажмите на польское слово для перевода и озвучки.</p><p class="pass46" lang="'+c.lang+'">'+(pl?words46(c.pages[n]):E(c.pages[n]))+'</p>'+
+ (pl?lbBtn('bookSpeak()','Послушать по-польски'):'')+'<section id="translated46">'+translation46(c,n)+'</section></div>'+
+ (n?lbBtn('bookGo(-1,'+(n-1)+')','← Назад'):'')+(n<c.pages.length-1?lbBtn('bookGo(-1,'+(n+1)+')','Дальше →','p'):'')+lbBtn('edit46()','Изменить текст')
+}
 window.bookGo=(i,n)=>{idx=i;if(i<0){if(!custom)return;custom.n=n??custom.n}else{const p=lib.p[i]??={n:0};p.n=n??p.n;lib.last=i;persist()}go('reader')};
 window.bookMark=()=>{const k=idx+'-'+lib.p[idx].n;if(lib.marks[k])delete lib.marks[k];else lib.marks[k]=1;persist();R(1)};
 window.bookAnswer=j=>{const p=lib.p[idx];p.a=j;p.done=true;persist();R(1)};
@@ -4578,7 +4655,7 @@ window.bookSpeak=()=>sp(pageText());
 window.bookTerm=(el,j)=>{const w=el.textContent,ru=j<0?null:shelf[idx][5].split('|')[j];openPL(w,ru);const box=document.querySelector('dialog.plPopup[open]');if(!box)return;
 const b=document.createElement('button');b.textContent='Сохранить слово';b.onclick=()=>{const v=box.querySelector('.plMeaning').textContent;if(!v||box.querySelector('.plNet button')?.textContent==='Перевести слово'||v.startsWith('Перевожу'))return toast('Сначала получите перевод');lib.words[w]=v;persist();b.textContent='✓ В словаре'};box.appendChild(b)};
 W.reader=()=>{
-if(idx<0?!custom:!lib.p[idx])return W.shelf();
+if(idx<0?!custom:!lib.p[idx])return W.shelf();if(idx<0)return personalRead46();
 const b=shelf[idx],p=b?lib.p[idx]:custom,n=p.n,N=b?3:p.pages.length;
 let h=lbBtn("go('shelf')",'← Библиотека')+(b?lbBtn('bookMark()',lib.marks[idx+'-'+n]?'✓ В закладках':'＋ Закладка'):'')+
 '<h1 style="overflow-wrap:anywhere">'+E(b?b[0]:p.title)+'</h1><div class="mu">'+(b?b[1]+' · ':'')+(idx>=8?(n===2?2:1):n+1)+' / '+(idx>=8?2:N)+'</div>';
