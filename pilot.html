@@ -76,6 +76,37 @@ body button.tile45{padding:0 0 14px;border:1px solid var(--ln);box-shadow:0 3px 
 #translated46{margin-top:12px;border-top:1px solid var(--ln)}
 #translated46 small{display:block;color:var(--mu)}
 @media(max-width:420px){.map45:has(.pop45:not([hidden])){margin-bottom:64px}.pop45{font-size:15px;padding:10px 12px}.pop45 p{font-size:14px}.pop45 b{font-size:16px}.map45 .north45{bottom:49%}.map45 .south45{top:49%}}
+</style><style>
+.landing47 header{display:flex;position:relative;align-items:center;justify-content:center;border-bottom:3px solid var(--rd);margin-bottom:12px}
+.landing47 h1{font-size:24px;letter-spacing:.15em;margin:5px 0 10px}
+.landing47 header button,.link47{background:none;border:0;color:var(--rd);margin:0;padding:5px}
+.landing47 header button{position:absolute;right:0;font-size:25px;min-width:44px}
+.hero47{border:1px solid var(--ln);border-radius:20px;background:var(--cd);overflow:hidden}
+.hero47 .cc{border:none;margin:0;border-radius:0}
+.actions47,.tools47{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.actions47{padding:10px}
+.actions47>button{flex:1;padding:6px;font-size:15px;margin:0;line-height:1.22}
+.landing47 .prep47,.landing47 .page47{margin:12px 0;padding:12px 14px}
+.landing47 h2,.family47 h2{font-size:18px;margin:0 0 6px}
+.date47{font-size:15px;padding:3px 0 8px;border-bottom:1px solid var(--ln)}
+.date47 input{min-width:0;max-width:52%;font-size:16px}
+.inside47 details,.family47 summary{cursor:pointer;padding:6px 0}
+.landing47 .page47{display:flex;align-items:center;justify-content:space-between;background:var(--cd);width:100%;text-align:left}
+.page47 small,.item47 small{display:block;color:var(--mu);font-size:14px}
+.page47 span+span{font-size:27px;color:var(--rd)}
+.family47 select,.view47 select,.view47 textarea{display:block;max-width:100%;font:inherit;font-size:16px;padding:8px;border-radius:10px;background:var(--cd);color:var(--tx);border:1px solid var(--ln);min-height:44px}
+.tools47 select{min-width:0;flex:1}
+.tools47 label{color:var(--rd);font-size:15px}
+#shelf47{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+#shelf47>p{grid-column:1/-1;margin:0}
+.item47{overflow-wrap:anywhere;font-size:15px}
+.item47 b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.item47 .preview47{display:block;padding:0;margin:0;width:100%;aspect-ratio:4/3;overflow:hidden;background:var(--bg);color:var(--rd)}
+.preview47 img{display:block;width:100%;height:100%;object-fit:cover}
+.media47 img{width:100%;max-height:32dvh;object-fit:contain}
+.view47 label,.view47 select,.view47 textarea{display:block;width:100%;margin-top:8px}
+.view47 a{color:var(--rd);font-size:15px}
+dialog.plPopup{overflow:auto}
 </style></head><body><main id="m"></main><nav></nav>
 <script src="./IMG.js"></script>
 <script src="./BANK.js"></script>
@@ -3432,7 +3463,7 @@ const saved=sv();R(1);toast(saved===false?'Не удалось сохранит�
 const toggleInterviewStages=button=>{
 const stages=document.getElementById('interview-stages');
 stages.hidden=!stages.hidden;
-button.setAttribute('aria-expanded',String(!stages.hidden));
+button.setAttribute('aria-expanded',String(!stages.hidden));if(button.closest('.prep47'))button.textContent=stages.hidden?'Подробнее':'Свернуть';
 };
 const editInterview=()=>{const input=document.getElementById('interview-date');if(!input)return;try{input.showPicker()}catch(e){input.focus();input.click()}};
 const form=()=>{const f=pf(),mins=[10,15,20,30,45,60];
@@ -3898,7 +3929,15 @@ window.storyInput=(k,v)=>{
  if(k==='pl')STORY.synced=STORY.ru.trim();
  bioPersist(k==='ru'&&STORY.pl?'Сохранено. Проверьте, нужно ли обновить перевод.':undefined)
 };
-window.stBegin=()=>{bioOpen=true;go('home');$('#bioPanel')?.scrollIntoView({block:'start'})};
+window.bio47=()=>({name:String(STORY.name||''),has:!!(STORY.ru.trim()||STORY.pl.trim()||STORY.extra.trim()||window.hasSavedStory?.())});
+window.addNote47=note=>{
+ STORY.extra=[STORY.extra.trim(),note].filter(Boolean).join('\n\n');
+ const panel=document.getElementById('bioPanel');panel.open=true;bioOpen=true;
+ const f=document.getElementById('story-extra');f.value=STORY.extra;
+ bioPersist('Подпись добавлена в новый абзац. Проверьте его перед добавлением в рассказ.');
+ f.scrollIntoView({block:'center'});f.focus()
+};
+window.stBegin=()=>{bioOpen=true;go('family47');$('#bioPanel')?.scrollIntoView({block:'start'})};
 window.bioToggle=el=>{if(el.isConnected)bioOpen=el.open};
 const joinBio=(a,b)=>[a.trim(),b.trim()].filter(Boolean).join('\n\n');
 function fixFields(){
@@ -4442,18 +4481,53 @@ window.daily45=pending=>{
  return {text:'Witaj! '+(scheduled?'Пора повторить пройденное.':'Давайте закрепим то, что пока вызывает трудности.')+' Начнём с темы «'+name+'».',n:ids.length,f:scheduled?'RT.review()':'RT.practiceWeak()'}
 };
 W.home=()=>{
-const pending=pendingHome(), diag=S.res?.kind==='diag'&&S.res.i<S.res.ids.length;
-const rv45=window.daily45(pending);const hello=CC.html({key:'home',characterId:'bobr',emotion:'happy',message:rv45?.text||'Witaj! Вместе подготовимся к собеседованию на Карту Поляка. Потренируем польский и поговорим об истории и культуре Польши.'});
-const intro='<h1 style="letter-spacing:.14em;font-size:25px;margin:0;text-align:center;border-bottom:4px solid var(--rd);padding:5px 0 8px">POLONIA</h1>'+hello;
-const check=diag?'':'<button style="width:100%;text-align:left;margin:0;font-weight:600;padding:13px 14px" onclick="'+(diag?'resQ()':'dgStart()')+'">'+(diag?'Продолжить диагностику':part()?'Продолжить диагностику':S.diag.length?'Пройти диагностику ещё раз':'Оценить свой польский в диагностике')+' <span style="color:var(--rd)">→</span></button>';
-let next=pending;
-if(!next){const step=RT.route().steps.find(x=>x.y!=='diag'&&x.f&&x.b&&(!rv45||x.y!=='review'&&x.f!==rv45.f));
-if(step)next='<div style="margin-top:6px"><b>'+E(step.t)+'</b><br><button class="p" onclick="'+E(step.f).replace(/"/g,'&quot;')+'">'+E(step.b)+'</button></div>'}
-const today=todayProgress();
-const stats=today.includes('За сегодня пока нет')&&!progressSaveError?'':today.replace(/^[\s\S]*?<\/h2>/,'<details><summary>Сегодня</summary>').replace(/<\/section>$/,'</details>');
-const progress=RT.interviewCard().replace('</ul>','</ul>'+next+stats+'<button onclick="go(&quot;prog&quot;)">Подробный прогресс →</button>').replace('<progress ','<progress onpointerenter="if(event.pointerType===&quot;mouse&quot; &amp;&amp; this.nextElementSibling.hidden)RT.toggleInterviewStages(this.previousElementSibling.querySelector(&quot;button&quot;))" onclick="RT.toggleInterviewStages(this.previousElementSibling.querySelector(&quot;button&quot;))" ');
-const more=before().replace('<b>Мой маршрут</b>','');
-return intro+(rv45?'<button class="p" onclick="'+rv45.f+'">Начать повторение</button>':'')+RT.dateCard()+storyPage().replace('font-size:19px','font-size:17px')+window.placesPanel()+check+progress+(window.plan43?.()||'')+'<details class="c" '+(ui.pf?'open':'')+'><summary style="font-weight:600;cursor:pointer">Мой маршрут и настройки</summary>'+more+'</details><details class="c"><summary>О проекте</summary><p>Polonia помогает подготовиться к собеседованию на Карту Поляка.</p><p>Обложки книг, иллюстрации энциклопедии, коллажи регионов и персонажи созданы с помощью ИИ. Портреты и исторические сцены представляют собой художественные реконструкции. В одном пейзаже могут сочетаться детали из разных мест воеводства. Костюмы и архитектура показаны приблизительно. Карта схематическая.</p></details>'+(window.poloniaPilot&&pilot.legacy?pilotPanel():'')
+ const pending=pendingHome(),pr=LS.progAll(),dg=S.diag.at(-1),bio=window.bio47();
+ const fresh=!pending&&!dg&&!pr.part&&!pr.done&&!Object.keys(S.qm||{}).length&&!S.ex.cur&&!S.ex.sess?.length;
+ const name=bio.name.trim().split(/\s/)[0].slice(0,32),hi=name?'Cześć, '+name+'!':'Witaj!';
+ const rv=window.daily45(pending),steps=RT.route().steps;
+ const step=steps.find(x=>x.y!=='diag'&&x.b&&x.f&&/Продолжить урок/.test(x.b))||steps.find(x=>x.y!=='diag'&&x.b&&x.f&&x.y!=='review');
+ const act=(fn,label,cls='p')=>'<button class="'+cls+'" onclick="'+E(fn)+'">'+E(label)+'</button>';
+ const start=act('stBegin()','Составить рассказ'),diag=act('dgStart()',part()?'Продолжить диагностику':'Пройти диагностику',fresh&&!bio.has?'o':'p');
+ let message=hi+' ',buttons='';
+ if(pending){message+='Продолжим с того места, где остановились?';buttons=pending}
+ else if(part()){message+='Завершим диагностику, чтобы подобрать следующие задания.';buttons=diag}
+ else if(fresh&&!rv){
+ message+=bio.has?'Ваш рассказ уже начат. Давайте проверим ваш польский.':'Вместе подготовимся к собеседованию на Карту Поляка. Начнём с рассказа о семье и проверим ваш польский.';
+ buttons=(bio.has?'':start)+diag
+ }else if(rv&&!step?.b.includes('Продолжить')){
+ message+=rv.text.replace(/^Witaj! /,'');buttons=act(rv.f,'Начать повторение')
+ }else if(step){
+ message+=(step.b.includes('Продолжить')?'Продолжим? ':'Сегодня в плане — ')+step.t;
+ buttons=act(step.f,step.b)+(rv?act(rv.f,'Повторить трудные темы','o'):'')
+ }else{message+='Выберите, чем займёмся сегодня.';buttons=act("go('learn')",'К занятиям')}
+ const hello=CC.html({key:'home',characterId:'bobr',emotion:'happy',message});
+ const today=todayProgress();
+ const stats=today.includes('За сегодня пока нет')&&!progressSaveError?'':today.replace(/^[\s\S]*?<\/h2>/,'<details><summary>Сегодня</summary>').replace(/<\/section>$/,'</details>');
+ const more=before().replace('<b>Мой маршрут</b>','');
+ const completed=S.diag.slice().reverse().find(x=>x.lang?.done);
+ const review=rv&&!buttons.includes(rv.f)?act(rv.f,'Повторить трудные темы','o'):'';
+ const info='<div class="inside47"><div>Уроки · '+pr.done+' из '+pr.total+' пройдено</div>'+review+stats+
+ (completed?'<details><summary>Результаты диагностики</summary>'+summaryLang(completed)+'</details>':'')+
+ act("go('prog')","Подробный прогресс →","o")+
+ '<details '+(ui.pf?'open':'')+'><summary>Мой маршрут и настройки</summary>'+more+'</details>'+
+ '<button class="link47" onclick="topics43(false)">★ Мои темы · '+window.count47()+'</button></div>';
+ const progress=RT.interviewCard().replace(/^.*?<div style=/s,'<div style=').replace('</section>','').replace('<b>Прогресс</b>','<b>Прогресс</b>').replace('>Этапы</button>','>Подробнее</button>')
+ .replace('>Диагностика</button>',dg&&!part()?'>Пройти диагностику ещё раз</button>':'>Диагностика</button>')
+ .replace('<progress ','<progress onclick="clearTimeout(this.wait47);expand47(this)" onpointerleave="clearTimeout(this.wait47)" onpointerenter="if(event.pointerType===&quot;mouse&quot;)this.wait47=setTimeout(()=>{if(this.isConnected &amp;&amp; this.nextElementSibling.hidden)expand47(this)},350)" ')
+ .replace('<ul id="interview-stages" hidden','<div id="interview-stages" hidden><ul').replace('</ul>','</ul>'+info+'</div>')
+ .replace('id="interview-stages" hidden','id="interview-stages" '+(ui.pf?'':'hidden')).replace('aria-expanded="false"','aria-expanded="'+!!ui.pf+'"');
+ const date=RT.dateCard().replace('<section class="c" style="padding:10px 14px">','<div class="date47">').replace('</section>','</div>');
+ return '<div class="landing47"><header><h1>POLONIA</h1><button aria-label="О проекте" onclick="about47()">ⓘ</button></header>'+
+ '<section class="hero47">'+hello+'<div class="actions47">'+buttons+'</div></section>'+
+ '<section class="c prep47"><h2>Моя подготовка</h2>'+date+progress+'</section>'+
+ '<button class="c page47" onclick="go(&quot;family47&quot;)"><span><b>Моя страница</b><small>Рассказ о семье · Альбом · Мои темы</small></span><span aria-hidden="true">›</span></button></div>'+
+ (window.poloniaPilot&&pilot.legacy?pilotPanel():'')
+};
+window.expand47=el=>RT.toggleInterviewStages(el.parentElement.querySelector('[aria-controls="interview-stages"]'));
+window.about47=()=>{
+ const d=document.createElement('dialog');d.className='plPopup';d.setAttribute('aria-label','О проекте');
+ d.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><h2>О проекте</h2><p>Polonia помогает подготовиться к собеседованию на Карту Поляка.</p><p>Обложки книг, иллюстрации энциклопедии, коллажи регионов и персонажи созданы с помощью ИИ. Портреты и исторические сцены представляют собой художественные реконструкции. В одном пейзаже могут сочетаться детали из разных мест воеводства. Костюмы и архитектура показаны приблизительно. Карта схематическая.</p>';
+ d.querySelector('button').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()
 };
 
 for(const key of ['quiz','les','wx']){
@@ -5093,8 +5167,8 @@ window.toggle43=b=>{
  const id=b.dataset.id,on=ids43.includes(id);
  if(!save43(on?ids43.filter(x=>x!==id):ids43.concat(id)))return;
  document.querySelectorAll('.fav43').forEach(el=>{if(el.dataset.id===id)el.outerHTML=star43(id)});
- const panel=document.querySelector('#saved43');if(panel)panel.innerHTML=saved43();
- toast(on?'Тема убрана из обучения':'Тема добавлена в ваш план на главной')
+ const panel=document.querySelector('#saved43');if(panel)panel.innerHTML=saved43();const count=document.getElementById("total47");if(count)count.textContent=chosen43().length;
+ toast(on?'Тема убрана из обучения':'Тема добавлена в «Мои темы»')
 };
 const chosen43=()=>{if(ids43.length)catalog43();return ids43.filter(id=>bank43.has(id))};
 function label43(row){
@@ -5137,6 +5211,96 @@ W.task43=()=>{
  const hit=matches[Math.floor(Math.random()*matches.length)],answer=hit[0];
  const options=[...new Set([answer,...words,...p.match(/[a-ząćęłńóśźż]{4,}/giu)||[]])].slice(0,3).sort((a,b)=>a.localeCompare(b,'pl'));
  return lbBtn("topics43(false)","← Мои темы")+'<h1 lang="pl">'+label43(row)+'</h1><div class="c">'+(pic?'<div class="thumb37">'+pic+'</div>':'')+'<details class="plHint"><summary lang="pl">'+p+'</summary><p>'+r+'</p></details><small>Коснитесь абзаца для перевода</small></div><section class="c"><b>Какое слово пропущено?</b><p lang="pl">'+p2.slice(0,hit.index)+'_____'+p2.slice(hit.index+answer.length)+'</p><div>'+options.map(x=>'<button data-ok="'+(x===answer)+'" onclick="answer43(this)">'+x+'</button>').join(' ')+'</div><div hidden aria-live="polite"><b></b><p lang="pl">'+p2+'</p><p>'+r2+'</p><p>Расскажите по-польски, почему вы выбрали эту тему. Как она связана с вами или вашей семьёй?</p>'+lbBtn("practice43(0)",chosen43().length>1?'Продолжить тренировку':'Ещё раз','p')+' '+lbBtn("go(\'home\')","На главную")+'</div></section>'
+};
+
+
+SUBT.family47='home';
+window.count47=()=>chosen43().length;
+const groups47=['Обо мне','Семья и предки','Польские традиции','Места','Документы'];
+let group47=-1,urls47=[],epoch47=0;
+const release47=()=>{epoch47++;urls47.forEach(url=>URL.revokeObjectURL(url));urls47=[]};
+const init47=()=>{
+ const box=document.getElementById('shelf47');if(!box)return;
+ release47();const tick=epoch47;
+ albumDb47('getAll').then(list=>{
+ if(tick!==epoch47||!box.isConnected)return;
+ const subset=list.reverse().filter(x=>group47===-1||x.group===group47);
+ document.querySelector('#size47').textContent=' · '+list.length;
+ box.innerHTML=subset.length?'':'<p class="mu">'+(list.length?'В этой подборке пока ничего нет.':'Добавьте фото, иллюстрации или PDF. Подпишите, кто на снимке, где и когда он сделан или какую традицию напоминает.')+'</p>';
+ for(const item of subset){
+ const url=URL.createObjectURL(item.file);urls47.push(url);
+ const el=document.createElement('article');
+ el.className='item47';
+ el.innerHTML='<button class="preview47" aria-label="Открыть материал"></button><div><small>'+groups47[item.group]+'</small><b></b><button class="link47">Изменить</button></div>';
+ const preview=el.querySelector('button');
+ if(item.file.type==='application/pdf')preview.textContent='PDF';
+ else{const img=new Image();img.loading='lazy';img.alt='Фотография';img.onerror=()=>{preview.textContent='Открыть файл'};img.src=url;preview.appendChild(img)}
+ el.querySelector('b').textContent=item.note||item.file.name;
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>view47(item,url));
+ box.appendChild(el)
+ }
+ }).catch(()=>{if(box.isConnected)box.textContent='Хранилище альбома недоступно. Проверьте, разрешено ли сохранять данные сайта.'})
+};
+function albumDb47(op,arg){
+ return new Promise((resolve,reject)=>{
+ const rq=indexedDB.open('polonia.family.v1',1);
+ rq.onupgradeneeded=()=>rq.result.createObjectStore('items',{keyPath:'id',autoIncrement:true});
+ rq.onerror=rq.onblocked=()=>reject(Error());
+ rq.onsuccess=()=>{
+ const db=rq.result;
+ try{
+ const tx=db.transaction('items',op==='getAll'?'readonly':'readwrite'),store=tx.objectStore('items');
+ let result;
+ if(op==='batch')arg.forEach(row=>store.add(row));
+ else result=arg===undefined?store[op]():store[op](arg);
+ tx.oncomplete=()=>{db.close();resolve(result?.result)};
+ tx.onabort=()=>{db.close();reject(tx.error)}
+ }catch(e){db.close();reject(e)}
+ }
+ })
+}
+const opts47=sel=>groups47.map((title,i)=>'<option value="'+i+'" '+(i===sel?'selected':'')+'>'+title+'</option>').join('');
+function view47(item,url){
+ const d=document.createElement('dialog');d.className='plPopup view47';d.setAttribute('aria-label','Материал альбома');
+ d.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><h2>Семейный альбом</h2><div class="media47"></div><a target="_blank" rel="noopener noreferrer"></a><label>Раздел<select>'+opts47(item.group)+'</select></label><label>Подпись<textarea rows="4" placeholder="Кто, где, когда? Что запомнилось?"></textarea></label><p role="status"></p><button class="p save47">Сохранить</button><button class="append47">Подпись в черновик рассказа</button><button class="link47 remove47">Удалить из альбома</button>';
+ const link=d.querySelector('a'),area=d.querySelector('textarea'),status=d.querySelector('[role=status]');
+ link.href=url;link.textContent='Открыть · '+item.file.name+' ↗';area.value=item.note;
+ if(item.file.type!=='application/pdf'){const img=new Image();img.src=url;img.alt=item.file.name;d.querySelector('.media47').appendChild(img)}
+ const submit=async mode=>{
+ const note=area.value.trim(),group=Number(d.querySelector('select').value);
+ if(mode==='append'&&!note){status.textContent='Сначала добавьте подпись.';return}
+ if(mode==='delete'&&!confirm('Удалить этот материал и подпись из альбома? Исходный файл останется на устройстве.'))return;
+ d.querySelectorAll('button').forEach(b=>b.disabled=true);
+ try{
+ if(mode==='delete')await albumDb47('delete',item.id);else await albumDb47('put',{...item,note,group});
+ d.close();init47();
+ if(mode==='append')window.addNote47(note)
+ }catch{status.textContent='Не удалось сохранить изменение. Проверьте свободное место.';d.querySelectorAll('button').forEach(b=>b.disabled=false)}
+ };
+ d.querySelector('.save47').onclick=()=>submit('save');d.querySelector('.append47').onclick=()=>submit('append');d.querySelector('.remove47').onclick=()=>submit('delete');
+ d.querySelector('.plClose').onclick=()=>d.close();d.onclose=()=>d.remove();document.body.appendChild(d);d.showModal()
+}
+window.filter47=el=>{group47=Number(el.value);init47()};
+window.files47=async el=>{
+ const files=Array.from(el.files||[]);if(!files.length)return;
+ const msg=document.querySelector('#report47');
+ el.value='';
+ if(files.some(f=>!f.size||!/^image\/(jpeg|png|gif|webp|avif|heic|heif)$|^application\/pdf$/i.test(f.type))){msg.textContent='Выберите непустые фотографии, иллюстрации или PDF. Файлы не добавлены.';return}
+ el.disabled=true;msg.textContent='Сохраняю на этом устройстве…';
+ const group=group47;
+ try{
+ await albumDb47('batch',files.map(file=>({file,group:group>=0?group:file.type==='application/pdf'?4:1,note:''})));
+ msg.textContent='Добавлено материалов · '+files.length+'. Нажмите на материал, чтобы подписать его.';if(el.isConnected)init47()
+ }catch{msg.textContent='Не удалось сохранить файлы. Проверьте свободное место и настройки браузера.'}
+ finally{el.disabled=false}
+};
+W.family47=()=>{
+ const b=window.bio47();
+ return '<div class="family47"><h1>Моя страница</h1>'+storyPage().replace('font-size:19px','font-size:17px').replace('Составьте рассказ о себе и своих польских предках',b.has?'О себе и семье · редактировать':'Рассказ о себе и польских предках')+
+ '<section class="c album47"><h2>Семейный альбом<span id="size47"></span></h2><p class="mu">Альбом хранится только в этом браузере. Их увидит любой, кто пользуется этим профилем. Очистка данных сайта удалит копии. Храните оригиналы отдельно.</p>'+
+ '<div class="tools47"><select aria-label="Подборка альбома" onchange="filter47(this)"><option value="-1">Все материалы</option>'+opts47(group47)+'</select><label class="pick46">＋ Добавить<input aria-label="Добавить фото, иллюстрации или PDF" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf" onchange="files47(this)"></label></div><div id="report47" role="status" class="mu"></div><div id="shelf47"></div></section>'+
+ window.placesPanel().replace('Узнать больше о местах из моего рассказа: как они связаны с Польшей','Места моей семьи и их связь с Польшей')+
+ '<details class="c"><summary><b>★ Мои темы · <span id="total47">'+chosen43().length+'</span></b></summary><div id="saved43">'+saved43()+'</div>'+lbBtn("topics43(true)","＋ Добавить тему")+'</details></div>'
 };
 
 const artCache=new Map();
@@ -5192,7 +5356,7 @@ if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{if(es[0].
 }
 };
 
-{const originalRender=R;R=function(k){if(tab!=="music")encMusic=false;if(playing){playing.pause();playing=null}originalRender(k);try{illustrate()}catch(e){}}}
+{const originalRender=R;R=function(k){release47();if(tab!=="music")encMusic=false;if(playing){playing.pause();playing=null}originalRender(k);if(tab==='family47')init47();try{illustrate()}catch(e){}}}
 const pilot={
   account:null, revision:0, stories:{}, pending:null, sending:null, blocked:false,
   source:null, legacy:null, message:'', cacheFailed:false
