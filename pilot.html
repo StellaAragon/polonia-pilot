@@ -160,9 +160,10 @@ dialog.plPopup.view47{padding:8px 14px;max-height:96vh;max-height:96dvh;width:mi
 .resume51 progress{display:block;height:6px;width:100%;margin-top:9px;accent-color:#ffd995}
 .lib51 .art51{display:block;aspect-ratio:2/3;background-size:400% 400%;background-repeat:no-repeat;border-radius:4px 10px 10px 4px;box-shadow:0 4px 9px #35241424,inset 5px 0 4px -3px #fff8,inset 8px 0 3px -6px #0006}
 .resume51 .art51{width:62px;flex:none}
-.cats51{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cats51{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .cats51 button{background:#f1e2ce;color:#352a27;border:0;display:flex;align-items:center;justify-content:space-between;padding:8px 6px 8px 12px;text-align:left;min-height:76px}
-.cats51 button:nth-child(2){background:#dcebe5}.cats51 button:nth-child(3){background:#dfe6f3}.cats51 button:nth-child(4){background:#f5dfdb}
+body .cats51 button{flex-direction:column-reverse;justify-content:center;text-align:center;padding:8px 2px;gap:4px}body .cats51 svg{width:48px}body .cats51 b{font-size:clamp(13px,3.7vw,18px)}
+.cats51 button:nth-child(2){background:#dfe6f3}.cats51 button:nth-child(3){background:#f5dfdb}
 .cats51 svg{width:38%;max-width:76px;flex:none}
 .cats51 b{font-size:clamp(15px,4.3vw,19px)}
 .cats51 small{display:block;font-size:13px;margin-top:3px}
@@ -295,7 +296,7 @@ const lv=p=>p<40?'A1':p<70?'A2':'A2–B1';
 const dueW=()=>vdue();
 const row=(n,a,why)=>`<div class="c"><b>${n}</b>`+(a[1]?`<div class="bar"><i style="width:${a[0]/a[1]*100}%"></i></div><div class="mu">${a[0]} из ${a[1]} верно</div>`:`<div class="mu">Нет данных. ${why||''}</div>`)+'</div>';
 function go(t){tab=t;R()}
-function R(k){$('#m').innerHTML=W[tab]();const a0=(tab=='quiz'||tab=='rev'||tab=='wx'||tab=='les')?ui.from:tab,a=SUBT[a0]||a0;$('nav').innerHTML=[['home','Dzień','Главная'],['atlas45','Encyklopedia','Энциклопедия'],['read','Biblioteka','Библиотека'],['learn','Konsul','Подготовка']].map(n=>`<button class="${n[0]==a?'on':''}" onclick="navTo('${n[0]}')">${n[1]}<br><small>${n[2]}</small></button>`).join('');if(!k)scrollTo(0,0)}
+function R(k){$('#m').innerHTML=W[tab]();const a0=(tab=='quiz'||tab=='rev'||tab=='wx'||tab=='les')?ui.from:tab,a=SUBT[a0]||a0;$('nav').innerHTML=[['home','Dzień','Главная'],['atlas45','Encyklopedia','Энциклопедия'],['read','Biblioteka','Библиотека'],['learn','Nauka','Обучение']].map(n=>`<button class="${n[0]==a?'on':''}" onclick="navTo('${n[0]}')">${n[1]}<br><small>${n[2]}</small></button>`).join('');if(!k)scrollTo(0,0)}
 function runQuiz(l,t,kind){if(tab!='quiz'&&tab!='rev'&&tab!='wx')ui.from=tab;ui.qz={l,t,kind,i:0,s:0,a:null};tab='quiz';tmE('quiz_start',{kind,n:l.length});nq();R()}
 function nq(){const z=ui.qz,q=z.l[z.i];if(q&&q[2])z.o=q[2].map((_,i)=>i).sort(()=>Math.random()-.5);z.a=null}
 function rec2(q,ok,w){const z=ui.qz;if(ok)z.s++;if(z.kind=='diag')S.dq[q[7].id]=[ok?1:0,Date.now()];else{const s=S.st[q[0]]=S.st[q[0]]||[0,0];s[1]++;if(ok)s[0]++;lg(q[0],ok);qr(q,ok);qm(q,ok,z.kind)}if(!ok)S.errs.push({w,r:q[7].correctAnswer,tag:q[5]||q[0],k:q[0],ctx:q[1],id:q[7].id,g:q[7].variantGroup,src:z.kind});sv()}
@@ -4743,15 +4744,14 @@ function cinema45(){
  return '<section class="movies45 gallery45"><h2>Польский на экране</h2><div class="tabs45">'+['Мультфильмы','Фильмы','Сериалы'].map((v,i)=>'<button aria-pressed="'+(i===0)+'" onclick="movies45(this,'+i+')">'+v+'</button>').join('')+'</div><div class="rail45" onscroll="this.nextElementSibling.children[1].textContent=(Math.round(this.scrollLeft/this.clientWidth)+1)+\' / 3\'">'+slides45(0)+'</div><div class="arrows45"><button aria-label="Предыдущая карточка" onclick="shift45(this,-1)">←</button><small>1 / 3</small><button aria-label="Следующая карточка" onclick="shift45(this,1)">→</button></div></section>'
 }
 
-SUBT.shelf=SUBT.reader=SUBT.books51=SUBT.audio51=SUBT.watch51=SUBT.mine51=SUBT.marks51=SUBT.words51='read';
+SUBT.shelf=SUBT.reader=SUBT.books51=SUBT.watch51=SUBT.mine51=SUBT.marks51=SUBT.words51='read';
 const drawings51=[
 '<g transform="rotate(-9 40 35)"><rect x="9" y="17" width="62" height="41" rx="4" fill="#a43732"/><path fill="#fff9e9" d="M12 12Q28 7 40 15Q51 7 68 12V51Q54 46 40 54Q28 46 12 51Z"/><path stroke="#b78e65" d="M40 15V53M18 22l15 1m-15 6 15 1m-15 6 15 1m14-14 15-2m-15 9 15-2m-15 9 15-2"/><path fill="#bc332f" d="M50 11l6-1v18l-3-3-3 4z"/></g>',
-'<circle cx="40" cy="38" r="27" fill="#b2d4cb"/><path d="M15 41V33a25 25 0 0150 0v8" fill="none" stroke="#24474a" stroke-width="7"/><g fill="#327268"><rect x="9" y="33" width="17" height="23" rx="7"/><rect x="54" y="33" width="17" height="23" rx="7"/></g><path fill="#ad4834" d="M36 32l16-4v6l-12 3v11a6 5 0 11-4-5z"/>',
 '<g transform="rotate(-6 40 35)"><rect x="10" y="25" width="60" height="36" rx="4" fill="#294158"/><path fill="#f5c677" d="M34 34v19l16-10z"/><path stroke="#294158" stroke-width="11" d="M10 20L70 8"/><path stroke="#fff" stroke-width="6" d="M17 13l8 9m8-12 8 9m8-12 8 9M15 29l8-8m8 8 8-8m8 8 8-8"/></g>',
 '<g transform="rotate(9 40 35)"><rect x="15" y="10" width="43" height="53" rx="4" fill="#ac584d"/><rect x="19" y="6" width="42" height="53" rx="3" fill="#fffbef"/><path stroke="#be9283" stroke-width="2" d="M26 19h26M26 27h26M26 35h17M26 43h11"/></g><path stroke="#c87e30" stroke-width="8" d="M44 49l24-35"/><path fill="#753b25" d="M41 47l6 4-8 5z"/>'
 ];
 const icon51=(i,on=false)=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(on?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="'+['M6 3h12v18l-6-4-6 4z','M3 5q4-2 9 1 5-3 9-1v15q-4-2-9 0-5-2-9 0zM12 6v14','M12 2l3 6.6 7 .8-5.2 5 1.4 7-6.2-3.6-6.2 3.6 1.4-7-5.2-5 7-.8z'][i]+'"/></svg>';
-const tabs51=()=>'<div class="cats51">'+[['Czytam','Читаю','books51'],['Słucham','Слушаю','audio51'],['Oglądam','Смотрю','watch51'],['Moje teksty','Мои тексты','mine51']].map(([pl,ru,id],i)=>lbBtn("go('"+id+"')",'<span><b lang="pl">'+pl+'</b><small>'+ru+'</small></span><svg aria-hidden="true" viewBox="0 0 80 70">'+drawings51[i]+'</svg>')).join('')+'</div>';
+const tabs51=()=>'<div class="cats51">'+[['Czytam','Читаю','books51'],['Oglądam','Смотрю','watch51'],['Moje teksty','Мои тексты','mine51']].map(([pl,ru,id],i)=>lbBtn("go('"+id+"')",'<span><b lang="pl">'+pl+'</b><small>'+ru+'</small></span><svg aria-hidden="true" viewBox="0 0 80 70">'+drawings51[i]+'</svg>')).join('')+'</div>';
 const art51=i=>'<i class="art51 bookArt" aria-hidden="true" style="background-color:'+palette[i]+';background-position:'+i%4*100/3+'% '+Math.floor(i/4)*100/3+'%"></i>';
 const easy51=[8,9,12,13,10,11,14,15],classic51=[0,1,2,3,4,5];
 const level51=i=>i<8?['B1','B1','B1','B1','B1','B1','A2','B1'][i]:shelf[i][2].slice(0,2);
@@ -4791,8 +4791,6 @@ W.read=()=>ui.tx||ui.rm?readBefore():W.shelf();
 window.practice51=i=>{ui.tx=TEXTS[i].id;ui.rm=null;go('read')};
 W.books51=()=>page51('Czytam','<h2>Тексты с вопросами</h2>'+TEXTS.map((t,i)=>row51('practice51('+i+')',t.title,t.level+' ›')).join('')+books51());
 W.watch51=()=>page51('Oglądam',cinema45());
-W.audio51=()=>page51('Słucham',row51("go('music')",'Музыка Польши')+'<h2>Рассказы на польском</h2><p class="mu">Озвучивает польский голос устройства.</p>'+easy51.map(i=>row51('listen51('+i+')',shelf[i][0],'▶ '+level51(i))).join(''));
-window.listen51=i=>{bookGo(i,0);sp(shelf[i][3])};
 W.marks51=()=>page51('Закладки',rail51('Избранное',Object.keys(lib.stars).map(Number).filter(i=>shelf[i]))+'<h2>Места в книгах</h2>'+(Object.keys(lib.marks).map(k=>{const [i,n]=k.split('-').map(Number);return row51('bookGo('+i+','+n+')',shelf[i][0],n===2?'Вопрос':n?'Упрощённый текст':'Текст')}).join('')||'<p class="mu">В книге нажмите «Закладка», чтобы вернуться к нужному месту. Звёздочка на обложке сохраняет книгу в избранном.</p>'));
 W.words51=()=>page51('Мой словарь',Object.entries(lib.words).map(([k,v],i)=>'<div class="saved51"><p style="flex:1">'+wordMarkup(k)+' · '+E(v)+'</p>'+lbBtn('bookDrop('+i+')','Удалить')+'</div>').join('')||'<p class="mu">Коснитесь слова в книге и нажмите «Сохранить слово».</p>');
 window.bookDrop=i=>{delete lib.words[Object.keys(lib.words)[i]];persist();R(1)};
@@ -5093,7 +5091,7 @@ if(i===0)all=[["Bolesław I Chrobry","W 1000 roku Bolesław przyjął w Gnieźni
 if(i===0)return rulers40(all,events);
 if(i===8)all.sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
 return '<input aria-label="Поиск по рассказам" type="search" placeholder="Слово или год · PL / RU" style="width:100%" oninput="filter37(this)"><p class="mu" aria-live="polite">Рассказов · '+(all.length+(i===8?eras44.length:0))+'</p>'+(i===8?list37(0,[],false,all):(i===1?[8,9,10,0,1,2,3,4,5,6,7].map(k=>music41(all[k],k)):i===4?all.map(authorCard52):all.map(story37)).join(''))+refs37(i)}
-W.music=()=>lbBtn(encMusic?"go('atlas45')":"go('audio51')",encMusic?'← Энциклопедия':'← Слушаю')+'<h1>Muzyka</h1>'+player41()+list37(1);
+W.music=()=>'<h1>Muzyka</h1>'+player41()+list37(1);
 W.encyclopedia=()=>{const [,title,,rows]=encItems[encId];return '<h1>'+(encId===0?'Как менялась власть в Польше':title)+'</h1>'+list37(encId,rows)+'<h2>На собеседовании</h2><div class="c"><b>'+encQA[encId][0]+'</b><details><summary>Пример ответа</summary><p>'+encQA[encId][1]+'</p></details>'+(encId===8?'<p><b>'+encQA[0][0]+'</b></p><details><summary>Пример ответа</summary><p>'+encQA[0][1]+'</p></details>':'')+'</div>'+({2:lbBtn("go('music')","Музыка"),4:lbBtn("go('shelf')","Открыть библиотеку"),6:lbBtn("go('regions')","Костюмы и ремёсла")}[encId]||'')};
 encQA[0]=['Co zmieniło się w Polsce w 1989 roku?','Po rozmowach przy Okrągłym Stole odbyły się częściowo wolne wybory do Sejmu i wolne wybory do Senatu. Opozycja mogła współtworzyć rząd.'];
 const encGrid='<section><h2>Энциклопедия</h2><div class="encGrid">'+[8,3,1,2,4,5,6,7].map(i=>[...encItems[i].slice(0,2),i]).map(([icon,title,i])=>'<button class="o" onclick="showEnc('+i+')"><span aria-hidden="true">'+icon+'</span>'+title.replace('Государственные','Государ&shy;ственные')+'</button>').join('')+'</div></section>';
@@ -5103,7 +5101,7 @@ SUBT.lessons45=SUBT.tests45=SUBT.atlas45=SUBT.say=SUBT.talk=SUBT.tr='learn';
 SUBT.ex=SUBT.gr='learn';SUBT.prog='home';SUBT.music=SUBT.atlas45='atlas45';
 const tile45=(action,pl,ru,art)=>'<button class="tile45" onclick="'+action+'"><span class="tilePic45" aria-hidden="true">'+art+'</span><b lang="pl">'+pl+'</b><span>'+ru+'</span></button>';
 const actor45=(id,m)=>'<img alt="" src="'+CC.POSES[id][CC.resolve(id,m,'learning')]+'">';
-W.learn=()=>'<h1>Konsul</h1><div class="tiles45">'+
+W.learn=()=>'<h1>Nauka</h1><div class="tiles45">'+
 tile45("go('lessons45')","Lekcje","Уроки и грамматика",actor45('aist','reading'))+
 tile45("navTo('say')","Rozmowa","Разговорная практика",actor45('zubr','happy'))+
 tile45("go('tests45')","Testy","Тесты по темам",actor45('bobr','thinking'))+
