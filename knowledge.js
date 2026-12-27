@@ -24,7 +24,9 @@ window.POLONIA_KB = {
       "related": [
         "L039",
         "CU015"
-      ]
+      ],
+      "variant": "Proszę podać nazwiska kilku kompozytorów z Polski.",
+      "reportedAs": "pytanie"
     },
     {
       "id": "grave",
@@ -42,7 +44,9 @@ window.POLONIA_KB = {
         "https://reportaz.polskieradio.pl/artykul/1526665%2CTajemnica-serca-Chopina-ukrytego-w-kosciele"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Jak nazywa się paryski cmentarz, na którym spoczywa Chopin?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "heart",
@@ -61,7 +65,9 @@ window.POLONIA_KB = {
         "https://reportaz.polskieradio.pl/artykul/1526665%2CTajemnica-serca-Chopina-ukrytego-w-kosciele"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "W którym warszawskim kościele jest serce Chopina?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "gre",
@@ -80,7 +86,9 @@ window.POLONIA_KB = {
         "https://www.polskieradio.pl/13/11465/Artykul/3052329%2Cjan-kanty-pawluskiewicz-80-urodziny-legendy-polskiej-muzyki"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Co można powiedzieć o twórczości Marka Grechuty?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "poem",
@@ -96,10 +104,12 @@ window.POLONIA_KB = {
       "hint": "Различайте поэта, композитора и исполнителя.",
       "sources": [
         "https://www.polskieradio.pl/13/11465/Artykul/3052329%2Cjan-kanty-pawluskiewicz-80-urodziny-legendy-polskiej-muzyki",
-        "https://www.polskieradio.pl/399/7980/artykul/3619167%2C80-lat-temu-urodzil-sie-marek-grechuta-piosenkarz-poeta-i-kompozytor"
+        "https://akademiapolskiegofilmu.pl/pl/historia-polskiego-filmu/kompozytorzy/jan-kanty-pawluskiewicz/398"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Czyje słowa słyszymy w piosence „Niepewność”?",
+      "reportedAs": "temat"
     },
     {
       "id": "san",
@@ -117,7 +127,9 @@ window.POLONIA_KB = {
         "https://cgm.pl/news/sanah-spiewa-poezyje-premiera-albumu-i-wyjatkowe-wyroznienia/"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Jakie wiersze polskich poetów śpiewa sanah?",
+      "reportedAs": "temat"
     },
     {
       "id": "nob",
@@ -137,7 +149,9 @@ window.POLONIA_KB = {
       "topic": "",
       "related": [
         "L045"
-      ]
+      ],
+      "variant": "Proszę wymienić laureatów Nagrody Nobla z Polski wraz z dziedzinami.",
+      "reportedAs": "pytanie"
     },
     {
       "id": "quo",
@@ -157,7 +171,9 @@ window.POLONIA_KB = {
       "topic": "",
       "related": [
         "L044"
-      ]
+      ],
+      "variant": "Jak przetłumaczyć „Quo vadis” na język polski?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "tri",
@@ -175,7 +191,9 @@ window.POLONIA_KB = {
         "https://culture.pl/en/artist/henryk-sienkiewicz"
       ],
       "topic": "1655",
-      "related": []
+      "related": [],
+      "variant": "Z jakich trzech części składa się Trylogia Sienkiewicza?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "lech",
@@ -197,7 +215,9 @@ window.POLONIA_KB = {
       "topic": "1980",
       "related": [
         "HI037"
-      ]
+      ],
+      "variant": "Dlaczego Lech Wałęsa otrzymał Pokojową Nagrodę Nobla?",
+      "reportedAs": "temat"
     },
     {
       "id": "ship",
@@ -217,7 +237,9 @@ window.POLONIA_KB = {
       "topic": "1980",
       "related": [
         "L031"
-      ]
+      ],
+      "variant": "Co łączy Stocznię Gdańską z narodzinami Solidarności?",
+      "reportedAs": "temat"
     },
     {
       "id": "dir",
@@ -232,10 +254,13 @@ window.POLONIA_KB = {
       "more": "Każdy z nich w inny sposób opowiadał o ludzkich wyborach.",
       "hint": "Затем назовите конкретные фильмы.",
       "sources": [
-        "https://culture.pl/pl/artykul/mistrzowie-kina-w-miniaturze"
+        "https://culture.pl/pl/artykul/mistrzowie-kina-w-miniaturze",
+        "https://culture.pl/pl/artykul/dr-jasina-pamiec-o-ii-wojnie-nieodwolalnie-przesuwa-sie-do-popkultury-rozmowa"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Proszę wymienić kilku twórców polskiego kina.",
+      "reportedAs": "pytanie"
     },
     {
       "id": "movies",
@@ -250,10 +275,13 @@ window.POLONIA_KB = {
       "more": "„Katyń” opowiada także o rodzinach, które czekają na wiadomości o bliskich.",
       "hint": "Выберите один фильм и объясните, о чём он.",
       "sources": [
-        "https://culture.pl/pl/artykul/mistrzowie-kina-w-miniaturze"
+        "https://culture.pl/pl/artykul/mistrzowie-kina-w-miniaturze",
+        "https://culture.pl/pl/artykul/dr-jasina-pamiec-o-ii-wojnie-nieodwolalnie-przesuwa-sie-do-popkultury-rozmowa"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Jakie tytuły można przypisać każdemu z tych reżyserów?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "food",
@@ -271,7 +299,9 @@ window.POLONIA_KB = {
         "https://www.poland.travel/en/wp-content/uploads/sites/17/2025/12/Kulinaria_EN.pdf#page=4"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Co podać na przystawkę, na drugie danie i na deser? Proszę o trzy przykłady w każdej grupie.",
+      "reportedAs": "pytanie"
     },
     {
       "id": "parts",
@@ -286,14 +316,17 @@ window.POLONIA_KB = {
       "more": "Po trzecim rozbiorze Rzeczpospolita zniknęła z mapy Europy.",
       "hint": "Австрия не участвовала во втором разделе.",
       "sources": [
-        "https://zpe.gov.pl/watek/LP6A43JBQH/35/a/unicestwienie-rzeczypospolitej-obojga-narodow/DAVDOMLGU"
+        "https://zpe.gov.pl/watek/LP6A43JBQH/35/a/unicestwienie-rzeczypospolitej-obojga-narodow/DAVDOMLGU",
+        "https://zpe.gov.pl/a/przyczyny-wewnetrzne-i-zewnetrzne-upadku-rzeczypospolitej/DLlcQ6toH"
       ],
       "topic": "1772",
       "related": [
         "L029",
         "HI016",
         "R019"
-      ]
+      ],
+      "variant": "Proszę podać daty rozbiorów i wymienić zaborców za każdym razem.",
+      "reportedAs": "pytanie"
     },
     {
       "id": "king",
@@ -308,10 +341,13 @@ window.POLONIA_KB = {
       "more": "Elekcja odbyła się 7 września, a koronacja 25 listopada.",
       "hint": "Избрание и коронация состоялись в одном году.",
       "sources": [
-        "https://dzieje.pl/aktualnosci/250-lat-temu-zostal-wybrany-ostatni-krol-polski-stanislaw-august-poniatowski"
+        "https://dzieje.pl/aktualnosci/250-lat-temu-zostal-wybrany-ostatni-krol-polski-stanislaw-august-poniatowski",
+        "https://zpe.gov.pl/a/przeczytaj/D18kWkkzD"
       ],
       "topic": "1764",
-      "related": []
+      "related": [],
+      "variant": "Kiedy wybrano ostatniego króla Polski?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "fam",
@@ -326,10 +362,13 @@ window.POLONIA_KB = {
       "more": "Kandydaturę Poniatowskiego popierała także caryca Katarzyna II.",
       "hint": "«Фамилия» — политическая группировка Чарторыйских.",
       "sources": [
-        "https://dzieje.pl/aktualnosci/250-lat-temu-zostal-wybrany-ostatni-krol-polski-stanislaw-august-poniatowski"
+        "https://dzieje.pl/aktualnosci/250-lat-temu-zostal-wybrany-ostatni-krol-polski-stanislaw-august-poniatowski",
+        "https://zpe.gov.pl/a/przeczytaj/D18kWkkzD"
       ],
       "topic": "1764",
-      "related": []
+      "related": [],
+      "variant": "Które ugrupowanie magnatów popierało ostatniego króla Polski?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "kos",
@@ -349,7 +388,9 @@ window.POLONIA_KB = {
       "topic": "1794",
       "related": [
         "HI018"
-      ]
+      ],
+      "variant": "O niepodległość jakich krajów walczył Kościuszko?",
+      "reportedAs": "pytanie"
     },
     {
       "id": "uprise",
@@ -361,14 +402,16 @@ window.POLONIA_KB = {
       "pl": "Kiedy wybuchło powstanie kościuszkowskie i co do niego doprowadziło?",
       "ru": "Когда началось восстание Костюшко и почему?",
       "short": "Po drugim rozbiorze Polacy podjęli próbę ratowania państwa. 24 marca 1794 roku Kościuszko złożył przysięgę w Krakowie.",
-      "more": "Po klęsce powstania w 1795 roku nastąpił trzeci rozbiór.",
+      "more": "Powstanie upadło jesienią 1794 roku. Rok później nastąpił trzeci rozbiór.",
       "hint": "Порядок событий — второй раздел, восстание и его поражение, третий раздел в 1795 году.",
       "sources": [
-        "https://zpe.gov.pl/watek/LP6A43JBQH/35/a/unicestwienie-rzeczypospolitej-obojga-narodow/DAVDOMLGU",
-        "https://www.muzeumkrakowa.pl/lekcje/tadeusz-kosciuszko-zolnierz-wolnosci"
+        "https://zpe.gov.pl/a/przyczyny-wewnetrzne-i-zewnetrzne-upadku-rzeczypospolitej/DLlcQ6toH",
+        "https://jedynka.polskieradio.pl/artykul/1926180%2CDlaczego-Tadeusz-Ko%C5%9Bciuszko-zosta%C5%82-przyw%C3%B3dc%C4%85-powstania"
       ],
       "topic": "1794",
-      "related": []
+      "related": [],
+      "variant": "Jak doszło do insurekcji kościuszkowskiej i kiedy się zaczęła?",
+      "reportedAs": "temat"
     },
     {
       "id": "ind",
@@ -390,7 +433,9 @@ window.POLONIA_KB = {
       "related": [
         "L010",
         "R020"
-      ]
+      ],
+      "variant": "Co wydarzyło się 11 listopada 1918 roku?",
+      "reportedAs": "temat"
     },
     {
       "id": "flag",
@@ -411,7 +456,9 @@ window.POLONIA_KB = {
       "topic": "1791",
       "related": [
         "L005"
-      ]
+      ],
+      "variant": "Jakie święta przypadają na drugi i trzeci dzień maja?",
+      "reportedAs": "temat"
     },
     {
       "id": "army",
@@ -429,7 +476,9 @@ window.POLONIA_KB = {
         "https://www.gov.pl/web/gios/15-sierpnia-uroczyscie-obchodzimy-swieto-wojska-polskiego"
       ],
       "topic": "1920",
-      "related": []
+      "related": [],
+      "variant": "Jakie zwycięstwo upamiętnia Święto Wojska Polskiego?",
+      "reportedAs": "temat"
     },
     {
       "id": "ash",
@@ -447,7 +496,9 @@ window.POLONIA_KB = {
         "https://episkopat.pl/doc_pr/185604.rzecznik-episkopatu-w-srode-popielcowa-obowiazuje-post-scisly"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Kiedy zaczyna się Wielki Post i co wtedy robi kapłan?",
+      "reportedAs": "temat"
     },
     {
       "id": "nov",
@@ -470,7 +521,9 @@ window.POLONIA_KB = {
       "related": [
         "L036",
         "L010"
-      ]
+      ],
+      "variant": "Jakie ważne dni przypadają na początek listopada i jedenastego listopada?",
+      "reportedAs": "temat"
     },
     {
       "id": "dziady",
@@ -489,7 +542,9 @@ window.POLONIA_KB = {
         "https://episkopat.pl/doc_pr/185088.rzecznik-episkopatu-modlmy-sie-za-naszych-bliskich-zmarlych-w-domach"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Czy obrzęd z drugiej części „Dziadów” to to samo co Zaduszki?",
+      "reportedAs": "temat"
     },
     {
       "id": "adv",
@@ -507,7 +562,9 @@ window.POLONIA_KB = {
         "https://episkopat.pl/doc/175597.dzis-rozpoczyna-sie-adwent-czas-oczekiwania-na-przyjscie-zbawiciela"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Czy pierwsza niedziela Adwentu może wypaść w grudniu?",
+      "reportedAs": "temat"
     },
     {
       "id": "rivers",
@@ -528,7 +585,9 @@ window.POLONIA_KB = {
       "related": [
         "L008",
         "L040"
-      ]
+      ],
+      "variant": "Proszę podać przykłady rzek i pasm górskich w Polsce.",
+      "reportedAs": "temat"
     },
     {
       "id": "sport",
@@ -546,7 +605,9 @@ window.POLONIA_KB = {
         "https://www.fcbarcelona.com/en/card/4526738/robert-lewandowski"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Jaką rolę na boisku pełni Robert Lewandowski?",
+      "reportedAs": "temat"
     },
     {
       "id": "M6",
@@ -562,7 +623,9 @@ window.POLONIA_KB = {
       "hint": "Расскажите о том, что знаете. Не выдумывайте место или дату.",
       "sources": [],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Proszę opowiedzieć o historii swojej rodziny.",
+      "reportedAs": "temat"
     },
     {
       "id": "M7",
@@ -578,7 +641,9 @@ window.POLONIA_KB = {
       "hint": "Если в семье не соблюдали польских традиций, можно так и сказать.",
       "sources": [],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Czy w domu rodzinnym pielęgnowano polskie zwyczaje?",
+      "reportedAs": "temat"
     },
     {
       "id": "E5",
@@ -596,7 +661,9 @@ window.POLONIA_KB = {
         "https://meetings.poland.travel/wigilia-in-poland-unesco-christmas-eve-traditions-and-festive-incentive-travel-experiences/"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Jak wyglądają u Państwa święta Bożego Narodzenia?",
+      "reportedAs": "temat"
     },
     {
       "id": "boots",
@@ -614,7 +681,9 @@ window.POLONIA_KB = {
         "https://trojka.polskieradio.pl/artykul/280276%2Czapraszamy-do-trojki-ranek-6-grudnia-2010"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Z jakim dniem kojarzą się upominki wkładane dzieciom do butów?",
+      "reportedAs": "temat"
     },
     {
       "id": "wars",
@@ -630,12 +699,14 @@ window.POLONIA_KB = {
       "hint": "Важно назвать и даты, и участников, и цели.",
       "sources": [
         "https://www.polin.pl/pl/powstanie-w-getcie-warszawskim",
-        "https://www.1944.pl/kalendarz-powstania/01-08%2C5.html"
+        "https://www.1944.pl/index.php/artykul/liczby-powstania-warszawskiego%2C5669.html"
       ],
       "topic": "1944",
       "related": [
         "L030"
-      ]
+      ],
+      "variant": "Proszę porównać powstania w Warszawie w 1943 i 1944 roku.",
+      "reportedAs": "temat"
     },
     {
       "id": "katyn",
@@ -653,7 +724,9 @@ window.POLONIA_KB = {
         "https://edukacja.ipn.gov.pl/edu/oben/krakow/wystawy-w-regionie/regionalne-wystawy-elem/106871%2CZbrodnia-Katynska-1940-Zaglada-polskich-elit.html"
       ],
       "topic": "1939e",
-      "related": []
+      "related": [],
+      "variant": "Kto odpowiadał za zbrodnię katyńską i kto był jej ofiarą?",
+      "reportedAs": "temat"
     },
     {
       "id": "symbols",
@@ -675,7 +748,9 @@ window.POLONIA_KB = {
         "L006",
         "L007",
         "L046"
-      ]
+      ],
+      "variant": "Jak wyglądają godło i flaga Polski? Jaki tytuł nosi hymn?",
+      "reportedAs": "temat"
     },
     {
       "id": "cities",
@@ -697,7 +772,9 @@ window.POLONIA_KB = {
       "related": [
         "CU022",
         "CU024"
-      ]
+      ],
+      "variant": "Jakie miejsca poleca Pani lub Pan w Warszawie i Krakowie?",
+      "reportedAs": "temat"
     },
     {
       "id": "wawel",
@@ -715,7 +792,9 @@ window.POLONIA_KB = {
         "https://www.bip.krakow.pl/zarzadzenia/2016/1998/X19UUF9fNDA2MjQ%3D/Plan_dzialan_na_rzecz_rozwoju_turystyki_religijnej_w_Krakowie_do_2020_roku_wersja_29.03.16_SWPU.docx.pdf#page=45"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Czyje groby można zobaczyć na Wawelu?",
+      "reportedAs": "temat"
     },
     {
       "id": "pres",
@@ -733,7 +812,9 @@ window.POLONIA_KB = {
         "https://www.prezydent.pl/aktualnosci/wydarzenia/zaprzysiezenie-prezydenta-rp-karola-nawrockiego-%2C104583"
       ],
       "topic": "1989e",
-      "related": []
+      "related": [],
+      "variant": "Proszę wymienić kolejnych wybranych prezydentów Polski, zaczynając od Wałęsy.",
+      "reportedAs": "temat"
     },
     {
       "id": "legend",
@@ -751,7 +832,9 @@ window.POLONIA_KB = {
         "https://media.krakow.travel/get/45036#page=10"
       ],
       "topic": "",
-      "related": []
+      "related": [],
+      "variant": "Proszę przedstawić jedną z polskich legend.",
+      "reportedAs": "temat"
     }
   ]
 };
