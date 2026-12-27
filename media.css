@@ -21,3 +21,4 @@
 .pol-card[hidden]{display:none}
 .pol-card,.pol-media{scroll-margin-top:85px}
 @media(max-width:350px){.pol-row{grid-template-columns:1fr}}
+[data-kfilter=mode]{grid-column:1/-1}

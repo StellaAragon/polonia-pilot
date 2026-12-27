@@ -53,9 +53,10 @@ def test():
         ev("go('ex')")
         click('[data-kop=open]')
         assert p.locator('[data-kcard]').count()==39
-        for city,count in [('S',27),('M',15)]:
-            p.select_option('[data-kfilter=city]',city)
-            assert p.locator('[data-kcard]').count()==count
+        assert p.locator('#m h1').first.inner_text()=='Беседы'
+        assert p.locator('[data-kfilter]').count()==4
+        p.select_option('[data-kfilter=group]','Muzyka')
+        assert p.locator('[data-kcard]').count()==6
         click('[data-kop=reset]')
         ev("document.querySelectorAll('[data-kcard]').forEach(c=>c.open=true)")
         fits()
