@@ -112,6 +112,13 @@ body button.tile45{padding:0 0 14px;border:1px solid var(--ln);box-shadow:0 3px 
 #find48{width:100%;font:inherit;font-size:16px;color:var(--tx);background:var(--cd);border:1px solid var(--ln);border-radius:10px;margin-top:8px;padding:10px}
 .album47>summary{font-size:18px;font-weight:700}
 .album47 .mu{font-size:14px}
+.familyShare47{max-height:90dvh;overflow:auto;width:min(92vw,520px);box-sizing:border-box}
+.familyShare47 textarea{display:block;width:100%;box-sizing:border-box;font:inherit;border:1px solid var(--ln);border-radius:10px;padding:10px;background:var(--cd);color:var(--tx)}
+.familyChoices47{max-height:32dvh;overflow:auto;border:1px solid var(--ln);border-radius:10px;padding:8px}
+.familyChoices47 label{display:flex;gap:10px;align-items:flex-start;padding:10px 4px;border-bottom:1px solid var(--ln);overflow-wrap:anywhere;font-size:15px}
+.familyChoices47 input{width:20px;height:20px;flex:none}
+.familyActions47{display:flex;gap:6px;flex-wrap:wrap}
+.familyShare47 .mu{font-size:14px}
 .tools47 select{flex:1 1 130px}
 .media47 img{width:100%;max-height:32dvh;object-fit:contain}
 .view47 label,.view47 select,.view47 textarea{display:block;width:100%;margin-top:8px}
@@ -3832,9 +3839,9 @@ else if(sel==='set')d='<label class="mu" style="display:block;margin:6px 0"><inp
 return h+'<div id="wd">'+(d||'<div class="mu" style="margin:8px 0">Нажмите на шаг, чтобы открыть его.</div>')+'</div>'}}
 /* ---- Tłumacz: личные пары, отдельный ключ, без связи с S/PLE/SRS ---- */
 const TRK='polonia_tr',TR={dir:'ru',src:'',dst:'',msg:'',busy:0,rec:null};
-const trLoad=()=>{try{const a=JSON.parse((window.poloniaPilot?pilot.stories[TRK]:localStorage.getItem(TRK))||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
+const trLoad=()=>{try{const a=JSON.parse(localStorage.getItem(TRK)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 window.hasSavedStory=()=>trLoad().some(x=>String(x.p||'').trim());
-const trSave=a=>{try{if(window.poloniaPilot){pilot.stories[TRK]=JSON.stringify(a);return pilotSave()?1:0}localStorage.setItem(TRK,JSON.stringify(a));return 1}catch(e){TR.msg='Не удалось сохранить в браузере (режим приватности или полная память).';return 0}};
+const trSave=a=>{try{localStorage.setItem(TRK,JSON.stringify(a));return 1}catch(e){TR.msg='Не удалось сохранить в браузере (режим приватности или полная память).';return 0}};
 W.tr=function(){const ru=TR.dir==='ru',a=trLoad();
 const qb=TR.q&&TR.q.length?'<div class="c"><b>Мой рассказ: фраза '+((TR.qi||0)+1)+' из '+TR.q.length+'</b><div class="mu">Переведите фразу и сохраните пару — появится следующая.</div><button onclick="trSkip()">Пропустить фразу</button></div>':'';
 return privacyButton+'<h1>Tłumacz</h1>'+qb+'<div class="mu">Личный словарик для рассказа. Пары хранятся только на этом устройстве, отдельно от прогресса.</div>'
@@ -4003,8 +4010,8 @@ const QS=[
 ['Чем вы занимаетесь (работа, учёба)?','Czym się Pan/Pani zajmuje?','Pracuję jako …'],
 ['Почему вы хотите получить Kartę Polaka?','Dlaczego chce Pan/Pani otrzymać Kartę Polaka?','Chcę otrzymać Kartę Polaka, ponieważ …'],
 ['Какие у вас планы, связанные с Польшей?','Jakie ma Pan/Pani plany związane z Polską?','W przyszłości chcę …']];
-const stLoad=()=>{try{const o=JSON.parse((window.poloniaPilot?pilot.stories[SK]:localStorage.getItem(SK))||'null');if(o&&Array.isArray(o.a))return o}catch(e){}return{m:null,a:[],i:0}};
-const stSave=o=>{try{if(window.poloniaPilot){pilot.stories[SK]=JSON.stringify(o);pilotSave()}else localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
+const stLoad=()=>{try{const o=JSON.parse(localStorage.getItem(SK)||'null');if(o&&Array.isArray(o.a))return o}catch(e){}return{m:null,a:[],i:0}};
+const stSave=o=>{try{localStorage.setItem(SK,JSON.stringify(o))}catch(e){}};
 const BIOKEY='polonia_bio_v1';
 const baseStory=trLoad().find(x=>x.fullStory)||{};
 let draft={};
@@ -4133,7 +4140,7 @@ const privacyButton='<button type="button" class="bioInfo" aria-label="Как х
 window.bioPrivacy=()=>{
  const box=document.createElement('dialog');
  box.className='plPopup';box.setAttribute('aria-labelledby','bioInfoTitle');
- box.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><strong id="bioInfoTitle">Ваши данные</strong><p>Мы не собираем ваши персональные данные из анкеты и рассказа. Анкета, рассказ и прогресс сохраняются в браузере на вашем устройстве.</p><p>При онлайн-переводе выбранное слово или текст передаётся в '+(azureHost?'Azure Translator':'MyMemory')+'. Перед переводом удалите личные сведения.</p><p class="mu">При диктовке и озвучке браузер или устройство могут использовать внешние речевые сервисы. Если очистить данные сайта, сохранённые материалы могут исчезнуть.</p>';
+ box.innerHTML='<button class="plClose" aria-label="Закрыть">×</button><strong id="bioInfoTitle">Ваши данные</strong><p>Анкета, семейный рассказ, фотографии, документы и подписи сохраняются в браузере на вашем устройстве. Они не отправляются на сервер при сохранении или экспорте. При использовании аккаунта учебный прогресс может синхронизироваться отдельно.</p><p>При онлайн-переводе выбранное слово или текст передаётся в '+(azureHost?'Azure Translator':'MyMemory')+'. Перед переводом удалите личные сведения.</p><p class="mu">При диктовке и озвучке браузер или устройство могут использовать внешние речевые сервисы. Если очистить данные сайта, сохранённые материалы могут исчезнуть.</p>';
  box.querySelector('button').onclick=()=>box.close();box.onclose=()=>box.remove();
  box.onclick=e=>{if(e.target===box){const r=box.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)box.close()}};
  document.body.appendChild(box);box.showModal()
@@ -5521,11 +5528,84 @@ window.files47=async el=>{
  }catch{msg.textContent='Не удалось сохранить файлы. Проверьте свободное место и настройки браузера.'}
  finally{el.disabled=false}
 };
+
+const familyStory47=()=>[STORY.ru&&'Рассказ на русском:\n'+STORY.ru,STORY.pl&&'Рассказ на польском:\n'+STORY.pl,STORY.extra&&'Дополнение:\n'+STORY.extra].filter(Boolean).join('\n\n');
+function familyFiles47(rows,story){
+ const notes=rows.map((x,i)=>[i+1+'. '+x.file.name,groups47[x.group]||'Материал',x.note||''].filter(Boolean).join('\n')).join('\n\n');
+ const body=[story.trim(),notes?'Материалы:\n\n'+notes:''].filter(Boolean).join('\n\n');
+ return [...rows.map(x=>x.file),...(body?[new File([body],'Polonia-family-story.txt',{type:'text/plain'})]:[])]
+}
+// ZIP with original files and UTF-8 names; created entirely on device.
+async function zipFamily47(files){
+ const enc=new TextEncoder(),parts=[],central=[],used=new Set();
+ const table=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let k=0;k<8;k++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+ let offset=0,centralSize=0;
+ if(files.length>65535||files.reduce((n,f)=>n+f.size,0)>0xffffffff-1048576)throw Error('Архив слишком большой. Выберите меньше материалов.');
+ for(const file of files){
+  const base=(file.name||'file').replace(/[/\\\u0000-\u001f]/g,'_').replace(/^\.+/,'_')||'file';
+  let name=base,n=1;while(used.has(name))name=(++n)+'-'+base;used.add(name);
+  const raw=enc.encode(name),bytes=new Uint8Array(await file.arrayBuffer());
+  let crc=0xffffffff;for(const byte of bytes)crc=table[(crc^byte)&255]^(crc>>>8);crc=(crc^0xffffffff)>>>0;
+  const local=new Uint8Array(30+raw.length),l=new DataView(local.buffer);
+  l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(12,33,true);
+  l.setUint32(14,crc,true);l.setUint32(18,file.size,true);l.setUint32(22,file.size,true);l.setUint16(26,raw.length,true);local.set(raw,30);
+  const entry=new Uint8Array(46+raw.length),c=new DataView(entry.buffer);
+  c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint16(14,33,true);
+  c.setUint32(16,crc,true);c.setUint32(20,file.size,true);c.setUint32(24,file.size,true);c.setUint16(28,raw.length,true);c.setUint32(42,offset,true);entry.set(raw,46);
+  parts.push(local,file);central.push(entry);offset+=local.length+file.size;centralSize+=entry.length
+ }
+ const end=new Uint8Array(22),e=new DataView(end.buffer);
+ if(offset+centralSize+22>0xffffffff)throw Error('Архив слишком большой. Выберите меньше материалов.');
+ e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,centralSize,true);e.setUint32(16,offset,true);
+ return new Blob([...parts,...central,end],{type:'application/zip'})
+}
+window.shareAlbum47=async()=>{
+ const d=document.createElement('dialog');d.className='plPopup familyShare47';d.setAttribute('aria-label','Поделиться семейными материалами');
+ d.innerHTML='<div class="head49"><h2>Поделиться материалами</h2><button type="button" class="plClose" aria-label="Закрыть">×</button></div><p class="mu">Отметьте только то, что готовы передать. Вы сами выбираете получателя и отправляете материалы через своё приложение. Polonia ничего не отправляет.</p><div class="familyChoices47" aria-label="Выбор материалов">Загрузка…</div><button type="button" class="familyAll47">Отметить все файлы</button><label for="familyStory47"><b>Рассказ к выбранным материалам</b> (необязательно)</label><textarea id="familyStory47" rows="4" placeholder="Напишите отдельный рассказ или вставьте свой."></textarea><button type="button" class="familyInsert47">Вставить мой рассказ</button><p class="mu">Проверьте согласие других людей на передачу их сведений. Доставка из российских почтовых сервисов зарубежным получателям не подтверждена: возможны ограничения и почтовые фильтры. Polonia не контролирует доставку. Проверьте адрес, размер вложений и подтверждение получения в своей почте.</p><div class="familyActions47"><button type="button" class="p familyNative47">Поделиться</button><button type="button" class="familyExport47">Скачать ZIP</button></div><p class="mu">Если системное меню недоступно, скачайте ZIP и прикрепите его в обычной почте. Для резервной копии отметьте все файлы и вставьте рассказ. ZIP не зашифрован — храните его в безопасном месте.</p><p role="status" aria-live="polite" class="mu"></p>';
+ const box=d.querySelector('.familyChoices47'),story=d.querySelector('textarea'),status=d.querySelector('[role=status]'),share=d.querySelector('.familyNative47'),exp=d.querySelector('.familyExport47'),all=d.querySelector('.familyAll47');
+ let rows=[],checks=[],ready=false,busy=false;
+ const selected=()=>rows.filter((r,i)=>checks[i].checked);
+ const update=()=>{const n=selected().length,ok=ready&&!busy&&(n>0||!!story.value.trim());share.disabled=exp.disabled=!ok;all.disabled=!ready||!rows.length;all.textContent=rows.length&&n===rows.length?'Снять выбор со всех файлов':'Отметить все файлы'};
+ d.querySelector('.plClose').onclick=()=>d.close();d.onclose=()=>d.remove();
+ story.oninput=update;all.onclick=()=>{const on=checks.some(c=>!c.checked);checks.forEach(c=>c.checked=on);update()};
+ d.querySelector('.familyInsert47').onclick=()=>{const t=familyStory47();if(!t){status.textContent='Сохранённого рассказа пока нет.';return}if(story.value&&!confirm('Заменить текст в этом окне своим рассказом?'))return;story.value=t;update()};
+ const current=()=>familyFiles47(selected(),story.value);
+ share.onclick=async()=>{
+  const files=current();if(!files.length)return;
+  try{
+   if(!navigator.share||!navigator.canShare?.({files})){status.textContent='Передача файлов через системное меню недоступна. Нажмите «Скачать ZIP», затем прикрепите архив в своей почте.';return}
+   await navigator.share({files,title:'Семейные материалы'});
+   status.textContent='Системное меню завершено. Отправку и доставку проверяйте самостоятельно.';
+  }catch(e){if(e.name!=='AbortError')status.textContent='Не удалось открыть передачу файлов. Скачайте ZIP и прикрепите его в своей почте.'}
+ };
+ exp.onclick=async()=>{
+  const files=current();if(!files.length)return;
+  busy=true;update();status.textContent='Подготавливаю архив на устройстве…';
+  try{
+   const blob=await zipFamily47(files);if(!d.isConnected)return;const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='Polonia-family-'+new Date().toISOString().slice(0,10)+'.zip';document.body.appendChild(a);a.click();a.remove();
+   setTimeout(()=>URL.revokeObjectURL(url),60000);
+   status.textContent='Архив подготовлен. Проверьте сохранённый файл. В нём только выбранные материалы и текст.';
+  }catch(e){status.textContent=e.message||'Не удалось подготовить архив. Попробуйте выбрать меньше файлов.'}
+  finally{busy=false;update()}
+ };
+ update();document.body.appendChild(d);d.showModal();
+ try{
+  rows=await albumDb47('getAll');if(!d.isConnected)return;box.textContent=rows.length?'':'В альбоме пока нет файлов. Можно поделиться только рассказом.';
+  for(const item of rows){
+   const label=document.createElement('label'),check=document.createElement('input'),desc=document.createElement('span');
+   check.type='checkbox';check.onchange=update;checks.push(check);desc.textContent=(item.note?item.note+' · ':'')+item.file.name+' · '+(groups47[item.group]||'Материал');
+   label.append(check,desc);box.append(label)
+  }
+  ready=true;update()
+ }catch{box.textContent='Не удалось открыть локальный альбом. Можно подготовить рассказ.';rows=[];checks=[];ready=true;update()}
+};
+
 W.family47=()=>{
  const b=window.bio47();
  return '<div class="family47"><h1>Моя страница</h1>'+storyPage().replace('font-size:19px','font-size:17px').replace('Составьте рассказ о себе и своих польских предках',b.has?'О себе и семье · редактировать':'Рассказ о себе и польских предках')+
- '<details open class="c album47"><summary>Мой альбом<span id="size47"></span></summary><p class="mu">Файлы видны всем, кто пользуется этим профилем браузера. Очистка данных сайта удалит копии. Храните оригиналы отдельно.</p>'+
- '<div class="tools47"><select aria-label="Подборка альбома" onchange="filter47(this)"><option value="-1">Все материалы</option>'+opts47(group47)+'</select><label class="pick46">＋ Добавить<input aria-label="Добавить фото, иллюстрации или PDF" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf" onchange="files47(this)"></label></div><input type="search" id="find48" hidden autocomplete="off" aria-label="Поиск в альбоме" placeholder="Подпись или имя файла"><div id="report47" role="status" class="mu"></div><div id="shelf47" role="region" aria-label="Материалы альбома" aria-roledescription="карусель" onscroll="sync48(this)" onkeydown="if(event.key===&quot;ArrowRight&quot;||event.key===&quot;ArrowLeft&quot;){event.preventDefault();slide48(event.key===&quot;ArrowRight&quot;?1:-1)}"></div><div id="controls48" hidden><button aria-label="Предыдущий материал" onclick="slide48(-1)">←</button><span aria-live="polite"></span><button aria-label="Следующий материал" onclick="slide48(1)">→</button></div></details>'+
+ '<details open class="c album47"><summary>Мой альбом<span id="size47"></span></summary><p class="mu">Ваш семейный архив приватен: файлы и подписи хранятся в этом браузере, не на сервере Polonia. Они доступны другим пользователям этого профиля браузера. Очистка данных сайта может удалить копии. Храните оригиналы и резервную копию отдельно.</p>'+
+ '<div class="tools47"><select aria-label="Подборка альбома" onchange="filter47(this)"><option value="-1">Все материалы</option>'+opts47(group47)+'</select><label class="pick46">＋ Добавить<input aria-label="Добавить фото, иллюстрации или PDF" type="file" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,application/pdf" onchange="files47(this)"></label></div><input type="search" id="find48" hidden autocomplete="off" aria-label="Поиск в альбоме" placeholder="Подпись или имя файла"><div id="report47" role="status" class="mu"></div><div id="shelf47" role="region" aria-label="Материалы альбома" aria-roledescription="карусель" onscroll="sync48(this)" onkeydown="if(event.key===&quot;ArrowRight&quot;||event.key===&quot;ArrowLeft&quot;){event.preventDefault();slide48(event.key===&quot;ArrowRight&quot;?1:-1)}"></div><div id="controls48" hidden><button aria-label="Предыдущий материал" onclick="slide48(-1)">←</button><span aria-live="polite"></span><button aria-label="Следующий материал" onclick="slide48(1)">→</button></div><button class="p" type="button" onclick="shareAlbum47()">Поделиться / экспорт</button></details>'+
  window.placesPanel().replace('Узнать больше о местах из моего рассказа: как они связаны с Польшей','Места моей семьи и их связь с Польшей')+
  '<details class="c"><summary><b>★ Мои темы · <span id="total47">'+chosen43().length+'</span></b></summary><div id="saved43">'+saved43()+'</div>'+lbBtn("topics43(true)","＋ Добавить тему")+'</details></div>'
 };
@@ -5600,7 +5680,7 @@ const originalRender=R;R=function(k){
  previous52=key;
  release47();if(tab!=="music")encMusic=false;if(playing){playing.pause();playing=null}originalRender(k);if(tab==='family47')init47();try{illustrate()}catch(e){}}}
 const pilot={
-  account:null, revision:0, stories:{}, pending:null, sending:null, blocked:false,
+  account:null, revision:0, pending:null, sending:null, blocked:false,
   source:null, legacy:null, message:'', cacheFailed:false
 };
 function pilotStatus(message){
@@ -5618,7 +5698,7 @@ function pilotCache(){
 }
 function pilotSave(){
   if(!pilot.account)return false;
-  pilot.pending=JSON.parse(JSON.stringify({progress:S,stories:pilot.stories}));
+  pilot.pending=JSON.parse(JSON.stringify({progress:S,stories:{}}));
   pilotCache();
   if(pilot.blocked)return !pilot.cacheFailed;
   pilotStatus('Сохраняю в аккаунте…');
@@ -5657,7 +5737,6 @@ function pilotSync(){
 function pilotTransfer(){
   if(!pilot.legacy||pilot.revision||pilot.pending)return;
   S=mig(pilot.legacy.progress);
-  pilot.stories=pilot.legacy.stories;
   pilot.legacy=null;
   pilotSave();
   R(1);
@@ -5677,9 +5756,9 @@ async function pilotLogout(){
 function pilotPanel(){
   const title=pilot.source==='pilot'?'Бесплатный доступ · пилот':'Доступ к курсу';
   return '<section class="c" aria-label="Аккаунт"><b>'+title+'</b>'+
-    '<div class="mu">Цель, прогресс и сохранённый рассказ привязаны к аккаунту.</div>'+
+    '<div class="mu">Цель и учебный прогресс привязаны к аккаунту. Семейный рассказ и альбом остаются в этом браузере.</div>'+
     '<div id="pilot-sync" role="status" class="mu">'+E(pilot.message)+'</div>'+
-    (pilot.legacy?'<button onclick="pilotTransfer()">Перенести прогресс и рассказ из этого браузера</button>':'')+
+    (pilot.legacy?'<button onclick="pilotTransfer()">Перенести учебный прогресс из этого браузера</button>':'')+
     '<button onclick="pilotSync()">Синхронизировать</button><button onclick="pilotLogout()">Выйти</button></section>';
 }
 async function pilotBoot(){
@@ -5708,18 +5787,28 @@ async function pilotBoot(){
     if(!remote.revision&&!draft){
       try{
         const progress=JSON.parse(localStorage.getItem(PROGRESS_KEY)||'null');
-        const stories={};
-        for(const key of ['polonia_tr','polonia_story']){
-          const raw=localStorage.getItem(key);
-          if(raw!==null)stories[key]=raw;
-        }
-        if(isProgress(progress))pilot.legacy={progress,stories};
-        else if(Object.keys(stories).length)pilot.legacy={progress:mig({}),stories};
+        if(isProgress(progress))pilot.legacy={progress};
       }catch(e){}
     }
     const data=draft?.data||remote.data;
     S=mig(data?.progress||{});
-    pilot.stories=data?.stories||{};
+    // Recover old synced records locally before excluding them from future sync.
+    for(const [label,legacy] of [['server',remote.data?.stories],['draft',draft?.data?.stories]]){
+      if(!legacy||typeof legacy!=='object')continue;
+      for(const key of [TRK,SK]){
+        const raw=legacy[key];if(typeof raw!=='string')continue;
+        try{
+          const existing=localStorage.getItem(key);
+          if(existing===null)localStorage.setItem(key,raw);
+          else if(existing!==raw)localStorage.setItem('polonia_legacy_'+label+'_'+pilot.account+'_'+key,raw);
+        }catch(e){pilot.blocked=true;pilotStatus('Старые записи не удалось сохранить локально. Синхронизация остановлена, чтобы не потерять данные.');}
+      }
+    }
+    if(!STORY.ru&&!STORY.pl){
+      const saved=trLoad().find(x=>x.fullStory);
+      if(saved){STORY.ru=saved.r||'';STORY.pl=saved.p||'';STORY.synced=STORY.ru;bioPersist()}
+    }
+    if(pilot.pending&&!pilot.blocked){pilot.pending={progress:pilot.pending.progress,stories:{}};pilotCache()}
     progressSaveError=false;
     if(remote.data&&!draft)pilotStatus('Прогресс загружен из аккаунта.');
     R();
