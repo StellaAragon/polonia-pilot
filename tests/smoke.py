@@ -52,7 +52,7 @@ def test():
         assert p.locator('[data-field=episode]').first.input_value()=='7'
         ev("go('ex')")
         click('[data-kop=open]')
-        assert p.locator('[data-kcard]').count()==39
+        assert p.locator('[data-kcard]').count()==45
         assert p.locator('#m h1').first.inner_text()=='Беседы'
         assert p.locator('[data-kfilter]').count()==4
         p.select_option('[data-kfilter=group]','Muzyka')
@@ -74,6 +74,24 @@ def test():
         click('[data-kop=repeat]')
         assert 'kompozytorów' in p.locator('#m').text_content()
         print(width,'ok')
+    ev("showEnc(5)")
+    assert p.locator('[data-trad-star]').count()==47
+    click('[data-trad-star=wigilia]')
+    assert p.locator('[data-trad-star=wigilia]').get_attribute('aria-pressed')=='true'
+    click('[data-trad-filter]')
+    assert p.locator('[data-trad-star]').count()==1
+    click('[data-trad-profile]')
+    assert 'Wigilia' in p.locator('.family-trad-profile').text_content()
+    ev("document.querySelector('#bioPanel').open=true;document.querySelector('.family-trad-hints').open=true;document.querySelector('.family-trad-prompt').open=true")
+    p.locator('[data-trad-answer]').first.fill('LOCALFAMILYTEST')
+    click('[data-trad-append]')
+    assert 'LOCALFAMILYTEST' in p.locator('#story-ru').input_value()
+    fits()
+    p.reload()
+    ev("showEnc(5)")
+    assert p.locator('[data-trad-star=wigilia]').get_attribute('aria-pressed')=='true'
+    click('[data-trad-star=wigilia]')
+    assert p.locator('[data-trad-star=wigilia]').get_attribute('aria-pressed')=='false'
     p.reload()
     ev("go('knowledge')")
     p.select_option('[data-kfilter=mode]','weak')

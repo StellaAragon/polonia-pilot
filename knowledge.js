@@ -672,6 +672,96 @@ window.POLONIA_KB = {
       "topic": "",
       "related": [],
       "variant": "Czy pierwsza niedziela Adwentu może wypaść w grudniu?"
+    },
+    {
+      "id": "wigilia-customs",
+      "group": "Święta",
+      "level": "A2",
+      "pl": "Jakie zwyczaje są związane z Wigilią?",
+      "ru": "Какие обычаи связаны с сочельником?",
+      "short": "Rodziny spotykają się przy stole, dzielą opłatkiem i składają życzenia.",
+      "more": "Niektóre czekają na pierwszą gwiazdkę i zostawiają dodatkowe nakrycie.",
+      "hint": "Назовите два-три обычая.",
+      "sources": [
+        "https://culture.pl/en/article/polish-christmas-eve-traditions"
+      ],
+      "topic": "",
+      "related": []
+    },
+    {
+      "id": "wigilia-food",
+      "group": "Święta",
+      "level": "A2",
+      "pl": "Jakie potrawy podaje się na Wigilię?",
+      "ru": "Какие блюда подают на сочельник?",
+      "short": "Na przykład barszcz z uszkami, pierogi z kapustą i grzybami, karpia i makowiec.",
+      "more": "Tradycyjnie mówi się o dwunastu potrawach, ale menu różni się w zależności od rodziny.",
+      "hint": "Единого обязательного списка блюд нет.",
+      "sources": [
+        "https://culture.pl/en/article/the-12-dishes-of-polish-christmas"
+      ],
+      "topic": "",
+      "related": []
+    },
+    {
+      "id": "easter-customs",
+      "group": "Święta",
+      "level": "A2",
+      "pl": "Jakie tradycje wielkanocne zna Pan/Pani?",
+      "ru": "Какие пасхальные традиции вы знаете?",
+      "short": "Malowanie pisanek, święcenie pokarmów i śmigus-dyngus.",
+      "more": "W Wielką Sobotę święci się koszyk z pokarmami.",
+      "hint": "Писанки, освящение корзинки, обливание в понедельник.",
+      "sources": [
+        "https://culture.pl/en/article/polish-easter-traditions"
+      ],
+      "topic": "",
+      "related": []
+    },
+    {
+      "id": "harvest-customs",
+      "group": "Święta",
+      "level": "A2",
+      "pl": "Co to są dożynki?",
+      "ru": "Что такое Дожинки?",
+      "short": "To święto zakończenia żniw i podziękowania za plony.",
+      "more": "Jednym z symboli jest wieniec dożynkowy.",
+      "hint": "Праздник урожая; венок из колосьев.",
+      "sources": [
+        "https://zpe.gov.pl/a/sztuka-ludowa-kalendarz-swiat---oprawa-plastyczna-wybranych-obrzedow-i-zwyczajow-ludowych/D1HtoZKxV"
+      ],
+      "topic": "",
+      "related": []
+    },
+    {
+      "id": "andrzejki-customs",
+      "group": "Święta",
+      "level": "A2",
+      "pl": "Kiedy i jak obchodzi się andrzejki?",
+      "ru": "Когда и как отмечают Анджейки?",
+      "short": "Wieczorem 29 listopada. Ludzie bawią się i wróżą, na przykład z wosku.",
+      "more": "Dziś to najczęściej zabawa.",
+      "hint": "Вечер накануне дня святого Андрея.",
+      "sources": [
+        "https://culture.pl/en/article/predicting-your-future-husband-the-polish-tradition-of-andrzejki"
+      ],
+      "topic": "",
+      "related": []
+    },
+    {
+      "id": "heritage-customs",
+      "group": "Święta",
+      "level": "B1",
+      "pl": "Jakie polskie tradycje wpisano na listę UNESCO w grudniu 2026 roku?",
+      "ru": "Какие польские традиции вошли в список ЮНЕСКО в декабре 2026 года?",
+      "short": "Tradycje Wigilii, Barbórka i tradycje górnicze oraz polski redyk w ramach transhumancji.",
+      "more": "Są to wpisy międzynarodowe lub rozszerzenia wcześniejszego wpisu.",
+      "hint": "Совместные международные записи нематериального наследия.",
+      "sources": [
+        "https://www.gov.pl/web/dyplomacja/obchody-wigilii-barborka-i-tradycje-pasterskie-na-liscie-niematerialnego-dziedzictwa-unesco"
+      ],
+      "topic": "",
+      "related": []
     }
   ]
 };
